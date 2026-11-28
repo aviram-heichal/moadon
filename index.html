@@ -113,7 +113,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-a77346dcf1.bin","home":"c-f1673ef847.bin","morah/p1":"c-9dcfe92cbc.bin","morah/p2":"c-ccd6d841a2.bin","morah/p3":"c-d90647bf00.bin","morah/p4":"c-a63d06c6f7.bin","p1":"c-bff0357ae1.bin","p2":"c-6322f062c3.bin","p3":"c-8719cd5bb4.bin","p4":"c-fa235fcc4b.bin","p5":"c-c9164ee32f.bin"};
+  var CBIN = {"all":"c-a77346dcf1.bin","home":"c-f1673ef847.bin","morah/p1":"c-9dcfe92cbc.bin","morah/p2":"c-ccd6d841a2.bin","morah/p3":"c-a9e918ac1c.bin","morah/p4":"c-a63d06c6f7.bin","p1":"c-bff0357ae1.bin","p2":"c-6322f062c3.bin","p3":"c-8719cd5bb4.bin","p4":"c-fa235fcc4b.bin","p5":"c-c9164ee32f.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   function clubOk() { var a = store.get('club-acct'); return !!(a && /^(aviram@a-h\.co\.il|orit@a-h\.co\.il|benheichal@gmail\.com)$/.test(String(a.email || '').toLowerCase())); }
