@@ -80,6 +80,14 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .who2 i { font-style: normal; font-size: 40px }
 .bye { font-size: 18px }
 </style>
+<!-- 📚 28.11 (אבירם): במעבר בין מסכים של המועדון (?c=) לא מראים את מסך הכניסה, רק רקע נקי וסימן טעינה. מסך הכניסה חוזר רק כשבאמת צריך להתחבר -->
+<script>if(/[?&]c=[\w\/-]+/.test(location.search)&&!/[#&]k=/.test(location.hash))document.documentElement.className+=' clubload';</script>
+<style>
+html.clubload body > *{visibility:hidden}
+html.clubload body{background:#eef1f7!important;background-image:none!important}
+html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:4px solid #d5dbe8;border-top-color:#c9a13b;animation:clubspin .8s linear infinite;visibility:visible}
+@keyframes clubspin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -118,6 +126,8 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
   var KEY_PARENT_H = 24, KEY_KID_D = 7;
 
   var card = document.getElementById('card');
+  function unhide() { document.documentElement.className = document.documentElement.className.replace(/\s*clubload/g, ''); }
+  setTimeout(unhide, 12000); // רשת: אם משהו נתקע, לא נשארים מול מסך ריק
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -171,7 +181,7 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
   function run(key) {
     var useFirst = firstMode && !kidMode;
     var useClub = clubMode && !kidMode && !useFirst;
-    if (useClub && !clubOk()) {
+    if (useClub && !clubOk()) { unhide();
       card.innerHTML = '<h2>ההדרכות של המועדון בדרך 🔒</h2><p>האזור הזה עוד בבדיקה, ונפתח בקרוב לכל חברי המועדון.</p><button class="go" type="button" id="toGen">→ לתרגול החשבון</button>';
       document.getElementById('toGen').onclick = function () { location.href = location.href.split(/[?#]/)[0]; };
       return Promise.resolve();
@@ -280,7 +290,7 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
       store.set('club-key', { k: r.key, at: Date.now(), kt: kt }); return roomMode ? room(r.key) : run(r.key);
     }).catch(kidFail);
   }
-  function kidFail(r) {
+  function kidFail(r) { unhide();
     if (r && r.why === 'kiddev') { card.innerHTML = '<h2>הקישור כבר פתוח במכשירים אחרים 📱</h2><p>אפשר לפתוח את האימון עד 2 מכשירים לכל ילד.</p><p class="muted">הורים: במחולל האימונים, ב"הגדרות נוספות", יש כפתור "איפוס מכשירים". לוחצים, ופותחים את הקישור כאן שוב.</p>'; return; }
     card.innerHTML = '<h2>הקישור הזה כבר לא פעיל 🙈</h2><p>בקשו מאמא או מאבא קישור חדש לאימון.</p>';
   }
@@ -316,14 +326,14 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 
   // ---------- המסכים ----------
   function loading(t) { card.innerHTML = '<div class="load"><div class="spin" aria-hidden="true"></div><p>' + esc(t) + '</p></div>'; }
-  function netRetry(fn) {
+  function netRetry(fn) { unhide();
     card.innerHTML = '<p class="err">' + MSG.net + '</p><button class="go" type="button" id="again">לנסות שוב</button>';
     document.getElementById('again').onclick = fn;
   }
   function busy(form, on) { var b = form.querySelector('.go'); b.disabled = on; if (on) b.dataset.t = b.textContent, b.textContent = 'רגע...'; else if (b.dataset.t) b.textContent = b.dataset.t; }
-  function show(html) { var e = card.querySelector('.err'); if (e) { e.innerHTML = html.replace(/^<p class="err">|<\/p>$/g, ''); e.hidden = false; } }
+  function show(html) { unhide(); var e = card.querySelector('.err'); if (e) { e.innerHTML = html.replace(/^<p class="err">|<\/p>$/g, ''); e.hidden = false; } }
 
-  function askEmail(email, why) {
+  function askEmail(email, why) { unhide();
     card.innerHTML =
       '<h2>כניסה למנויי המועדון</h2>' +
       '<p class="muted">כתבו את המייל שאיתו נרשמתם למועדון.</p>' +
