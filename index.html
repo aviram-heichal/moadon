@@ -73,7 +73,7 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .road .d { background: var(--ok); border-color: var(--ok); color: #fff }
 .road .t { background: var(--gold-btn); border-color: var(--gold-btn); color: #14203d; transform: scale(1.12) }
 .ktivhome h2{text-align:center}
-.kbig{display:block;text-align:center;background:var(--ok);color:#fff;font-weight:800;font-size:22px;border-radius:16px;padding:16px;text-decoration:none;margin:14px 0 6px}
+.kbig{display:block;text-align:center;background:var(--ok);color:#fff;font-weight:900;font-size:27px;border-radius:18px;padding:22px 16px;text-decoration:none;margin:18px 0 14px;box-shadow:0 6px 0 #1d7a45}
 .kbig small{display:block;font-weight:600;font-size:16px;opacity:.92}
 .kh{margin:18px 0 8px;font-size:20px}
 .kparts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
@@ -148,13 +148,11 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     card.className = 'card ktivhome';
     card.innerHTML = '<h2>ברוכים הבאים לקורס! ✍️</h2>' +
       '<p class="muted">מתחילים מחלק 1, חלק אחד בכל פעם.<br>בסוף כל חלק יש משימה קצרה לילד.</p>' +
-      '<a class="kbig" href="' + R + '?c=ktiv/tool">🎮 תרגול הכתיב לילד<small>5 דקות ביום, בדיוק על מה שצריך</small></a>' +
-      '<h3 class="kh">📚 ההדרכה להורה: 7 חלקים</h3><div class="kparts">' +
+            '<h3 class="kh">📚 ההדרכה להורה: 7 חלקים</h3><div class="kparts">' +
       KTIV_PARTS.map(function (p, i) { return '<a href="' + R + '?c=ktiv/p' + (i + 1) + '"><i>' + (i + 1) + '</i><span>' + esc(p.t) + '<small>' + esc(p.min) + '</small></span></a>'; }).join('') + '</div>' +
-      (only ? '' : '<button class="go" type="button" id="kGen">→ חזרה למחולל האימונים</button>') +
+      '<a class="kbig" href="' + R + '?c=ktiv/tool">🚀 מתחילים לתרגל את הילד<small>אפליקציית התרגול: 5 דקות ביום, בדיוק על מה שצריך</small></a>' +
       '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button>' +
       '<p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p>';
-    var g = document.getElementById('kGen'); if (g) g.onclick = function () { location.href = R; };
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
     return Promise.resolve();
   }
@@ -375,7 +373,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
 
   function askEmail(email, why) { unhide();
     card.innerHTML =
-      (ktivPage ? '<h2>כניסה לקורס</h2><p class="muted">כתבו את המייל שאיתו רכשתם את הקורס.<br>(חברי המועדון: המייל של המועדון)</p>' : '<h2>כניסה למנויי המועדון</h2>' +
+      (ktivPage ? '<h2>כניסה לקורס</h2><p class="muted">כתבו את המייל שאיתו רכשתם את הקורס.</p>' : '<h2>כניסה למנויי המועדון</h2>' +
       '<p class="muted">כתבו את המייל שאיתו נרשמתם למועדון.</p>') +
       (GOOGLE_ID ? '<div id="gbtn"></div><div class="or">או עם המייל</div>' : '') +
       '<form id="fe" novalidate><label for="em">המייל שלכם</label>' +
