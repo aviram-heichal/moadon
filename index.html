@@ -99,6 +99,8 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .kdup{display:block;text-align:center;background:linear-gradient(#8a6be0,#6a4cc8);color:#fff;font-weight:900;font-size:21px;border-radius:16px;padding:16px 14px;text-decoration:none;margin:12px 0;box-shadow:0 5px 0 #4b2fa8}
 .kdup small{display:block;font-weight:600;font-size:15px;opacity:.95}
 .kshare{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.kshb{background:#fff;border:2px solid #d5dbe8;border-radius:999px;padding:9px 14px;text-decoration:none;color:#14203d;font-weight:700;font-size:16px}
+.kstart{font-size:24px;padding:18px 14px}
+.khere{display:inline-block;background:#c9a13b;color:#14203d;border-radius:999px;padding:1px 10px;margin-inline-start:6px;font-size:14px}
 .kagain{margin-top:10px}.kagain summary{cursor:pointer;font-weight:700;color:#1d7a45;font-size:17px}
 .kgo2{background:#fff;color:#1d7a45;border:2px solid #2e9e5b;box-shadow:none}
 
@@ -305,18 +307,18 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       return ''; }
     function stepsHtml() { return '<ol class="ksteps">' + STEPS.map(function (s, i) {
         var st = F.done[i] ? 'done' : i === cur ? 'now' : 'lock';
-        return '<li class="ks ' + st + '"' + (i === 2 ? ' id="k-step3"' : '') + '><div class="ksh"><i>' + (st === 'done' ? '✓' : st === 'lock' ? '🔒' : i + 1) + '</i><div><span class="ksn">צעד ' + (i + 1) + '</span><b>' + s[0] + ' ' + s[1] + '</b><small>' + s[2] + '</small></div></div>' +
+        return '<li class="ks ' + st + '"' + (i === 2 ? ' id="k-step3"' : '') + '><div class="ksh"><i>' + (st === 'done' ? '✓' : st === 'lock' ? '🔒' : i + 1) + '</i><div><span class="ksn">צעד ' + (i + 1) + (st === 'now' ? ' <span class="khere">👈 אתם כאן</span>' : '') + '</span><b>' + s[0] + ' ' + s[1] + '</b><small>' + s[2] + '</small></div></div>' +
           (st === 'now' ? '<div class="ksb">' + body(i) + '</div>' : st === 'done' ? '<details class="kagain"' + (i === 2 && openChk ? ' open' : '') + '><summary>↺ לפתוח שוב</summary>' + again(i) + '</details>' : '') + '</li>';
       }).join('') + '</ol>'; }
     var openChk = false;
     // 📌 הסבר בהתחלה: איך לומדים, איפה הכל נמצא, איך מקבלים את הקישורים
-    var intro = '<details class="kintro"' + (v.flow.intro ? '' : ' open') + '><summary>📌 איך לומדים בקורס? 4 דברים קצרים</summary><ol>' +
-      '<li><b>🏠 הכול נמצא בדף הזה.</b> כל פעם נכנסים מאותו קישור, עם המייל שלכם:<br><a href="' + HOME + '" dir="ltr">' + HOME.replace(/^https?:\/\//, '') + '</a><br>📬 הקישור נשלח אליכם לווטסאפ וגם למייל. מחפשים בווטסאפ או במייל <b>"שגיאות כתיב"</b>, ושם הוא נמצא.</li>' +
+    // 1.12 (אבירם): בלי "לשלוח לעצמכם את הקישור". אומרים איפה הוא נמצא, וכפתור התחלה ברור
+    var intro = '<details class="kintro"' + (v.flow.intro ? '' : ' open') + '><summary>📌 איך לומדים בקורס? 3 דברים קצרים</summary><ol>' +
+      '<li><b>🏠 הכול נמצא בדף הזה.</b> כל פעם נכנסים מהקישור ששלחנו לכם לווטסאפ ולמייל. מחפשים בווטסאפ או במייל <b>"שגיאות כתיב"</b>, ושם הוא נמצא.</li>' +
       '<li><b>🪜 צעד אחרי צעד.</b> כל צעד נפתח אחרי הקודם, והדף תמיד אומר מה עושים עכשיו. כל מה שכבר עשיתם נשאר כאן, ואפשר לפתוח אותו שוב.</li>' +
-      '<li><b>⏱️ 5 דקות ביום.</b> הילד מתרגל לבד באפליקציה, ואתם רואים מה השתנה.</li>' +
-      '<li><b>📤 שולחים לעצמכם בלחיצה:</b> כל דבר שעושים עם הילד (הבדיקה, התוכנית) אפשר לשלוח לעצמכם למייל או לווטסאפ.</li></ol>' +
-      '<p class="kn">💡 טיפ: בטלפון, בתפריט של הדפדפן, "הוספה למסך הבית", והקורס נפתח כמו אפליקציה.</p>' + shareRow('link') +
-      (v.flow.intro ? '' : '<button class="kgo" type="button" id="kIntroOk">הבנתי, מתחילים ←</button>') + '</details>';
+      '<li><b>⏱️ 5 דקות ביום.</b> הילד מתרגל לבד באפליקציה, ואתם רואים מה השתנה.</li></ol>' +
+      '<p class="kn">💡 טיפ: בטלפון, בתפריט של הדפדפן, "הוספה למסך הבית", והקורס נפתח כמו אפליקציה.</p></details>' +
+      (v.flow.intro ? '' : '<button class="kgo kstart" type="button" id="kIntroOk">▶ מתחילים: צעד ' + (cur < 0 ? 1 : cur + 1) + ' ←</button>');
     var h = '<h2>ברוכים הבאים לקורס! ✍️</h2>' + intro + dupToday();
     if (cur < 0) { // 5 הצעדים הושלמו: שני מסלולים במקביל
       var nx = 0; for (var n = 2; n <= 7; n++) if (!partPassed(n)) { nx = n; break; }
@@ -365,7 +367,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     card.querySelectorAll('[data-again]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); v.flow.chk = v.flow.chk || {}; delete v.flow.chk[b.dataset.again]; kSet(v);
       ktivHome(); var s3 = document.getElementById('k-step3'); if (s3) { var d = s3.querySelector('details'); if (d) d.open = true; s3.scrollIntoView({ behavior: 'smooth' }); } }; });
     var cg = document.getElementById('kChkGo'); if (cg) cg.onclick = function () { v.flow.chkGo = true; kSet(v); ktivHome(); window.scrollTo(0, 0); };
-    var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); window.scrollTo(0, 0); };
+    var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); var n = card.querySelector('.ks.now'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo(0, 0); };
     var vk = document.getElementById('kVidOk'); if (vk) vk.onclick = function () { v.flow.vid = true; kSet(v); ktivHome(); window.scrollTo(0, 0); };
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
     return Promise.resolve();
