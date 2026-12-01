@@ -72,6 +72,17 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .road span { flex: 1; max-width: 52px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 18px; background: var(--surface); border: 3px solid var(--line); color: var(--muted) }
 .road .d { background: var(--ok); border-color: var(--ok); color: #fff }
 .road .t { background: var(--gold-btn); border-color: var(--gold-btn); color: #14203d; transform: scale(1.12) }
+.ktivhome h2{text-align:center}
+.kbig{display:block;text-align:center;background:var(--ok);color:#fff;font-weight:800;font-size:22px;border-radius:16px;padding:16px;text-decoration:none;margin:14px 0 6px}
+.kbig small{display:block;font-weight:600;font-size:16px;opacity:.92}
+.kh{margin:18px 0 8px;font-size:20px}
+.kparts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.kparts a{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #d5dbe8;border-radius:14px;padding:12px 14px;text-decoration:none;color:#14203d;font-weight:700;font-size:18px}
+.kparts a:hover{border-color:#c9a13b}
+.kparts i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:#c9a13b;color:#14203d;display:grid;place-items:center;font-weight:900}
+.kparts small{display:block;font-weight:500;font-size:15px;color:#55637a}
+.kout{display:block;margin:14px auto 0;background:none;border:2px solid #d5dbe8;border-radius:999px;padding:10px 20px;font:inherit;font-size:17px;cursor:pointer;color:#14203d}
+.ksup{text-align:center;margin-top:14px}
 .go.big { font-size: 24px; min-height: 64px; background: var(--ok); color: #fff }
 .rnote { color: var(--muted); font-size: 16px; margin: 0 }
 .who2 { display: grid; gap: 12px }
@@ -113,14 +124,40 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-58e1b90c0e.bin","boker/p1":"c-aeef0b4f8f.bin","boker/p2":"c-0925217ff8.bin","boker/p3":"c-c1784b2c76.bin","boker/p4":"c-31fc1c0593.bin","boker/p5":"c-70831efad1.bin","home":"c-505612868d.bin","lib":"c-af8b2b8cc2.bin","mahsom/p1":"c-16ca094b21.bin","mahsom/p2":"c-bb4fee7380.bin","mahsom/p3":"c-b9434b8230.bin","morah/p1":"c-2e2992d275.bin","morah/p2":"c-0faa968e24.bin","morah/p3":"c-daa833aba1.bin","morah/p4":"c-1313bd2501.bin","p1":"c-0874f41f97.bin","p2":"c-d60aa48880.bin","p3":"c-fecd3c21e9.bin","p4":"c-86d448692f.bin","p5":"c-04cbc7db11.bin"};
+  var CBIN = {"all":"c-e4fcd6ea51.bin","boker/p1":"c-ca688989c9.bin","boker/p2":"c-735e984c53.bin","boker/p3":"c-47e989a70b.bin","boker/p4":"c-593b12b58b.bin","boker/p5":"c-08348d0974.bin","home":"c-61478e6089.bin","ktiv/grab":"c-2d1ab581b5.bin","ktiv/p1":"c-f9df3beb6a.bin","ktiv/p2":"c-ea00377a39.bin","ktiv/p3":"c-26cd6e7795.bin","ktiv/p4":"c-aa0b285500.bin","ktiv/p5":"c-3a74c01dd9.bin","ktiv/p6":"c-d033031e3a.bin","ktiv/p7":"c-c21c723585.bin","ktiv/print":"c-f1906db917.bin","ktiv/tool":"c-1d3cc813a5.bin","lib":"c-a1edf7db57.bin","mahsom/p1":"c-6f48bece11.bin","mahsom/p2":"c-b01a9b347b.bin","mahsom/p3":"c-d5035ff726.bin","morah/p1":"c-7fe00715f0.bin","morah/p2":"c-d413b7eade.bin","morah/p3":"c-985ddb4e9e.bin","morah/p4":"c-336ab9c811.bin","p1":"c-35a39ede78.bin","p2":"c-a670fd607a.bin","p3":"c-0ea4c587f9.bin","p4":"c-bcb6de6e3a.bin","p5":"c-31fb51cf20.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
+  // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
+  // רוכש הקורס בלבד (acct.ktiv) רואה רק את הקורס. כל מי שמחובר (מנוי/מורה/בודק) יכול לפתוח אותו.
+  var KTIV_PARTS = [{"t":"פתיחה: קודם כל שכפול","min":"12 דק'"},{"t":"העתקה מהלוח בלי שגיאות","min":"16 דק'"},{"t":"מילים שלא הובנו","min":"15 דק'"},{"t":"מחברת המילים","min":"11 דק'"},{"t":"\"ביצפר\" במקום \"בית ספר\", וסוגי מילים","min":"7 דק'"},{"t":"תבניות: אותיות איתן והתפעל","min":"16 דק'"},{"t":"משפחות מילים, וסיכום","min":"11 דק'"}];
+  var ktivPage = /^ktiv(\/|$)/.test(clubPage);
+  function ktivOnly() { var a = store.get('club-acct'); return !!(a && a.ktiv); }
   function clubOk() { var a = store.get('club-acct'); return !!(a && /^(aviram@a-h\.co\.il|orit@a-h\.co\.il|benheichal@gmail\.com)$/.test(String(a.email || '').toLowerCase())); }
   // כפתור קבוע במחולל: חזרה להדרכות של המועדון (רק למי שהאפליקציה פתוחה לו)
   var CLUB_BTN = '<script>(function(){try{var a=JSON.parse(localStorage.getItem("club-acct")||"null");if(!a||!/^(aviram@a-h\\.co\\.il|orit@a-h\\.co\\.il|benheichal@gmail\\.com)$/.test(String(a.email||"").toLowerCase()))return;' +
     'var R=location.href.split(/[?#]/)[0],o=document.getElementById("topOut"),b=document.createElement("a");b.href=R+"?c=home";b.className="topOut";b.id="toClub";b.textContent="📚 ההדרכות שלי במועדון";b.style.textDecoration="none";b.style.display="inline-flex";b.style.alignItems="center";' +
     'if(o&&o.parentNode)o.parentNode.insertBefore(b,o);else{b.style.cssText+=";position:fixed;top:10px;left:10px;z-index:99;background:#13294b";document.body.appendChild(b)}}catch(e){}})();<\/script>';
+  // כפתור במחולל לקורס שגיאות הכתיב (לכל מי שמחובר)
+  var KTIV_BTN = '<script>(function(){try{var R=location.href.split(/[?#]/)[0],o=document.getElementById("topOut"),b=document.createElement("a");b.href=R+"?c=ktiv";b.className="topOut";b.id="toKtiv";b.textContent="✍️ קורס שגיאות כתיב";b.style.textDecoration="none";b.style.display="inline-flex";b.style.alignItems="center";' +
+    'if(o&&o.parentNode)o.parentNode.insertBefore(b,o);else{b.style.cssText+=";position:fixed;top:56px;left:10px;z-index:99;background:#13294b;color:#fff;padding:8px 14px;border-radius:999px";document.body.appendChild(b)}}catch(e){}})();<\/script>';
+  function ktivHome() { unhide();
+    var R = location.href.split(/[?#]/)[0], only = ktivOnly();
+    document.title = 'מחסלים שגיאות כתיב · אבירם היכל';
+    heroSay('מחסלים שגיאות כתיב', 'הדרכה להורה + תרגול לילד, 5 דקות ביום');
+    if (location.search !== '?c=ktiv') history.replaceState(null, '', R + '?c=ktiv');
+    card.className = 'card ktivhome';
+    card.innerHTML = '<h2>ברוכים הבאים לקורס! ✍️</h2>' +
+      '<p class="muted">מתחילים מחלק 1, חלק אחד בכל פעם.<br>בסוף כל חלק יש משימה קצרה לילד.</p>' +
+      '<a class="kbig" href="' + R + '?c=ktiv/tool">🎮 תרגול הכתיב לילד<small>5 דקות ביום, בדיוק על מה שצריך</small></a>' +
+      '<h3 class="kh">📚 ההדרכה להורה: 7 חלקים</h3><div class="kparts">' +
+      KTIV_PARTS.map(function (p, i) { return '<a href="' + R + '?c=ktiv/p' + (i + 1) + '"><i>' + (i + 1) + '</i><span>' + esc(p.t) + '<small>' + esc(p.min) + '</small></span></a>'; }).join('') + '</div>' +
+      (only ? '' : '<button class="go" type="button" id="kGen">→ חזרה למחולל האימונים</button>') +
+      '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button>' +
+      '<p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p>';
+    var g = document.getElementById('kGen'); if (g) g.onclick = function () { location.href = R; };
+    document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
+    return Promise.resolve();
+  }
   function firstOk() { var a = store.get('club-acct'); return !!(a && (a.teacher || /^(aviram@a-h\.co\.il|orit@a-h\.co\.il|benheichal@gmail\.com)$/.test(String(a.email || '').toLowerCase()))); }
   var GOOGLE_ID = "";   // ריק = בלי כפתור גוגל
   var KEY_PARENT_H = 24, KEY_KID_D = 7;
@@ -154,6 +191,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     kicked: 'נותקתם במכשיר הזה, כי נכנסו לחשבון ממכשיר אחר. אפשר להיכנס בכל מכשיר עד 3 מכשירים, ומכשיר רביעי מנתק את הישן ביותר.',
   };
   function notMember(r) {
+    if (ktivPage) return 'המייל הזה לא מופיע אצלנו ברשימת רוכשי הקורס.<br>אולי רכשתם עם מייל אחר? נסו אותו.<br>צריכים עזרה? כתבו לנו: service@a-h.co.il';
     return 'המייל הזה לא מופיע אצלנו ברשימת המנויים של המועדון.<br>' +
       'אולי נרשמתם עם מייל אחר? נסו אותו.<br>' +
       'צריכים עזרה? כתבו לנו בקבוצת הווטסאפ האישית שלכם.' +
@@ -181,7 +219,8 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function run(key) {
     var useFirst = firstMode && !kidMode;
     var useClub = clubMode && !kidMode && !useFirst;
-    if (useClub && !clubOk()) { unhide();
+    if (!kidMode && (clubPage === 'ktiv' || (ktivOnly() && !(useClub && ktivPage)))) return ktivHome();
+    if (useClub && !ktivPage && !clubOk()) { unhide();
       card.innerHTML = '<h2>ההדרכות של המועדון בדרך 🔒</h2><p>האזור הזה עוד בבדיקה, ונפתח בקרוב לכל חברי המועדון.</p><button class="go" type="button" id="toGen">→ לתרגול החשבון</button>';
       document.getElementById('toGen').onclick = function () { location.href = location.href.split(/[?#]/)[0]; };
       return Promise.resolve();
@@ -200,7 +239,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     }).then(function (html) {
       if (stop) return;
-      if (!useClub && !useFirst) html += CLUB_BTN; // בסוף הקובץ (בתוך המחולל יש מחרוזות של </body>)
+      if (!useClub && !useFirst) html += CLUB_BTN + KTIV_BTN; // בסוף הקובץ (בתוך המחולל יש מחרוזות של </body>)
       document.open(); document.write(html); document.close();
     });
   }
@@ -309,12 +348,12 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   }
   function revalidate() {
     post({ a: 'me', t: acct.t }).then(function (r) {
-      if (r.ok) { var a = store.get('club-acct') || acct; a.kt = r.kt; a.fam = r.fam || ''; a.devs = r.devs; a.devMax = r.devMax; a.teacher = !!r.teacher; store.set('club-acct', a); store.set('club-key', { k: r.key, at: Date.now() }); return; }
+      if (r.ok) { var a = store.get('club-acct') || acct; a.kt = r.kt; a.fam = r.fam || ''; a.devs = r.devs; a.devMax = r.devMax; a.teacher = !!r.teacher; a.ktiv = !!r.ktiv; store.set('club-acct', a); store.set('club-key', { k: r.key, at: Date.now() }); return; }
       if (closed(r)) { store.set('club-why', { why: r.why, join: r.join, email: acct.email }); signOut(); reload(); }
     }, function () {});
   }
   function keep(r, t) {
-    acct = { api: API, t: t, email: r.email, kids: r.kids || [], kt: r.kt, fam: r.fam || '', devs: r.devs, devMax: r.devMax, teacher: !!r.teacher };
+    acct = { api: API, t: t, email: r.email, kids: r.kids || [], kt: r.kt, fam: r.fam || '', devs: r.devs, devMax: r.devMax, teacher: !!r.teacher, ktiv: !!r.ktiv };
     store.set('club-acct', acct); store.set('club-key', { k: r.key, at: Date.now() });
   }
   function signOut() { store.del('club-acct'); store.del('club-key'); acct = null; }
@@ -335,8 +374,8 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
 
   function askEmail(email, why) { unhide();
     card.innerHTML =
-      '<h2>כניסה למנויי המועדון</h2>' +
-      '<p class="muted">כתבו את המייל שאיתו נרשמתם למועדון.</p>' +
+      (ktivPage ? '<h2>כניסה לקורס</h2><p class="muted">כתבו את המייל שאיתו רכשתם את הקורס.<br>(חברי המועדון: המייל של המועדון)</p>' : '<h2>כניסה למנויי המועדון</h2>' +
+      '<p class="muted">כתבו את המייל שאיתו נרשמתם למועדון.</p>') +
       (GOOGLE_ID ? '<div id="gbtn"></div><div class="or">או עם המייל</div>' : '') +
       '<form id="fe" novalidate><label for="em">המייל שלכם</label>' +
       '<input class="ltr" id="em" type="email" inputmode="email" autocomplete="email" dir="ltr" required value="' + esc(email || '') + '">' +
@@ -440,7 +479,8 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     return;
   }
   if (firstMode && !kidMode) { document.title = 'השיעור הראשון בחשבון · למורים'; heroSay('השיעור הראשון בחשבון', 'כניסה למורים, עם המשתמש של המחולל'); }
-  if (clubMode && !kidMode) { document.title = 'מועדון הדור הבא · ההדרכות שלי'; heroSay('ההדרכות שלי במועדון', 'נכנסים עם המייל של המועדון'); }
+  if (clubMode && !kidMode && !ktivPage) { document.title = 'מועדון הדור הבא · ההדרכות שלי'; heroSay('ההדרכות שלי במועדון', 'נכנסים עם המייל של המועדון'); }
+  if (ktivPage && !kidMode) { document.title = 'מחסלים שגיאות כתיב · אבירם היכל'; heroSay('מחסלים שגיאות כתיב', 'הדרכה להורה + תרגול לילד, 5 דקות ביום'); }
   if (kidMode) kidStart(); else parentStart();
 })();
 </script>
