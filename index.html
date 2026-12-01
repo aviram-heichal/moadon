@@ -240,6 +240,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     }).then(function (html) {
       if (stop) return;
       if (!useClub && !useFirst) html += CLUB_BTN + KTIV_BTN; // בסוף הקובץ (בתוך המחולל יש מחרוזות של </body>)
+      if (useClub && ktivOnly()) html += '<style>#genBtn,#genPop{display:none!important}</style>'; // רוכש הקורס בלבד: בלי כפתור המחולל
       document.open(); document.write(html); document.close();
     });
   }
