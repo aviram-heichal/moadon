@@ -112,6 +112,7 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .kplay{align-self:flex-start;background:#7c5cd6;color:#fff;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:800}
 .kdup{display:block;text-align:center;background:linear-gradient(#8a6be0,#6a4cc8);color:#fff;font-weight:900;font-size:21px;border-radius:16px;padding:16px 14px;text-decoration:none;margin:12px 0;box-shadow:0 5px 0 #4b2fa8}
 .kdup small{display:block;font-weight:600;font-size:15px;opacity:.95}
+.krem{display:flex;flex-direction:column;gap:6px;background:#f4f7ff;border:2px solid #d5dbe8;border-radius:16px;padding:14px;margin:14px 0;font-size:18px}.krem span{color:#56607a;font-size:16px}.krem small{font-size:16px;font-weight:700;color:#1d7a45;min-height:1.2em}.kremh{display:flex;flex-wrap:wrap;gap:6px}.kremh button{font:inherit;font-size:17px;font-weight:700;border:2px solid #d5dbe8;background:#fff;color:#14203d;border-radius:999px;padding:7px 13px;cursor:pointer}.kremh button[aria-pressed=true]{background:#13294b;color:#fff;border-color:#13294b}
 .kshare{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.kshb{background:#fff;border:2px solid #d5dbe8;border-radius:999px;padding:9px 14px;text-decoration:none;color:#14203d;font-weight:700;font-size:16px}
 .kstart{font-size:24px;padding:18px 14px;position:sticky;bottom:12px;z-index:5;box-shadow:0 5px 0 #1d7a45,0 10px 30px -6px rgba(0,0,0,.45)}
 .khere{display:inline-block;background:#c9a13b;color:#14203d;border-radius:999px;padding:1px 10px;margin-inline-start:6px;font-size:14px}
@@ -186,12 +187,12 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-7045a2151f.bin","boker/p1":"c-8361ad8703.bin","boker/p2":"c-f15f713b6c.bin","boker/p3":"c-2e2d09a2c5.bin","boker/p4":"c-16048153ad.bin","boker/p5":"c-a45671b473.bin","home":"c-193da3004f.bin","ktiv/grab":"c-516e251751.bin","ktiv/p1":"c-50ea86bff5.bin","ktiv/p2":"c-fe704c8695.bin","ktiv/p3":"c-d6c2e5b4f8.bin","ktiv/p4":"c-2a868ba719.bin","ktiv/p5":"c-71a2657b96.bin","ktiv/p6":"c-8c28400f91.bin","ktiv/p7":"c-f9dd6910d4.bin","ktiv/print":"c-ae66a24cf8.bin","ktiv/tool":"c-cd760297db.bin","lib":"c-307f0e74d7.bin","mahsom/p1":"c-700904c74f.bin","mahsom/p2":"c-8a58043b35.bin","mahsom/p3":"c-f3c48d4082.bin","morah/p1":"c-7142e3d14b.bin","morah/p2":"c-2d668b5929.bin","morah/p3":"c-b9d42e4474.bin","morah/p4":"c-5684d5e231.bin","p1":"c-5c915d084f.bin","p2":"c-2849e50105.bin","p3":"c-6cb2de9a18.bin","p4":"c-c364214350.bin","p5":"c-9907a35b74.bin"};
+  var CBIN = {"all":"c-7045a2151f.bin","boker/p1":"c-8361ad8703.bin","boker/p2":"c-f15f713b6c.bin","boker/p3":"c-2e2d09a2c5.bin","boker/p4":"c-16048153ad.bin","boker/p5":"c-a45671b473.bin","home":"c-193da3004f.bin","ktiv/grab":"c-516e251751.bin","ktiv/p1":"c-50ea86bff5.bin","ktiv/p2":"c-fe704c8695.bin","ktiv/p3":"c-d6c2e5b4f8.bin","ktiv/p4":"c-2a868ba719.bin","ktiv/p5":"c-71a2657b96.bin","ktiv/p6":"c-8c28400f91.bin","ktiv/p7":"c-f9dd6910d4.bin","ktiv/print":"c-ae66a24cf8.bin","ktiv/tool":"c-ef7882cd30.bin","lib":"c-307f0e74d7.bin","mahsom/p1":"c-700904c74f.bin","mahsom/p2":"c-8a58043b35.bin","mahsom/p3":"c-f3c48d4082.bin","morah/p1":"c-7142e3d14b.bin","morah/p2":"c-2d668b5929.bin","morah/p3":"c-b9d42e4474.bin","morah/p4":"c-5684d5e231.bin","p1":"c-5c915d084f.bin","p2":"c-2849e50105.bin","p3":"c-6cb2de9a18.bin","p4":"c-c364214350.bin","p5":"c-9907a35b74.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
   // רוכש הקורס בלבד (acct.ktiv) רואה רק את הקורס. כל מי שמחובר (מנוי/מורה/בודק) יכול לפתוח אותו.
-  var KTIV_PARTS = [{"t":"🎁 בונוס חשוב לפני שמתחילים: שכפול","min":"12 דק'"},{"t":"העתקה מהלוח בלי שגיאות","min":"16 דק'"},{"t":"מילים שלא הובנו","min":"15 דק'"},{"t":"מחברת המילים","min":"11 דק'"},{"t":"\"ביצפר\" במקום \"בית ספר\", וסוגי מילים","min":"7 דק'"},{"t":"תבניות: אותיות איתן והתפעל","min":"16 דק'"},{"t":"משפחות מילים, וסיכום","min":"11 דק'"}];
+  var KTIV_PARTS = '__KTIV_PARTS__';
   var ktivPage = /^ktiv(\/|$)/.test(clubPage);
   function ktivOnly() { var a = store.get('club-acct'); return !!(a && a.ktiv); }
   function clubOk() { var a = store.get('club-acct'); return !!(a && /^(aviram@a-h\.co\.il|orit@a-h\.co\.il|benheichal@gmail\.com)$/.test(String(a.email || '').toLowerCase())); }
@@ -323,6 +324,10 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         kids.map(function (k) { var s = kidSt(k.id), n = (s.prog && s.prog.n) || 0, td = !!(s.prog && s.prog.last === kDay());
           return '<a class="kbig' + (td ? ' kdone' : '') + '" href="' + tool(k) + '">' + (s.diag ? (td ? '✅ ' : '⭐ ') : '▶ ') + 'התרגול של ' + esc(k.name) +
             '<small>' + (!s.diag ? 'פעם ראשונה: הכתבה קצרה, ונבנית תוכנית' : td ? 'האימון של היום הושלם! מחר יום חדש 🎁' : 'יום ' + ((n % 6) + 1) + ' מתוך 6 · 5 דקות') + '</small></a>'; }).join('') +
+        (function () { var rh = Number((v.flow.rem || {}).h) || 0, HS = [7, 8, 14, 15, 16, 17, 18, 19, 20];
+          return '<div class="krem"><b>⏰ תזכורת יומית לתרגול</b><span>באיזו שעה נוח לכם? נשלח מייל קצר, רק אם הילד עוד לא התאמן באותו יום.</span>' +
+            '<div class="kremh">' + HS.map(function (h) { return '<button type="button" data-remh="' + h + '" aria-pressed="' + (rh === h) + '">' + h + ':00</button>'; }).join('') +
+            '<button type="button" data-remh="0" aria-pressed="' + (!rh) + '">בלי תזכורת</button></div><small id="kRemMsg">' + (rh ? '✅ התזכורת נקבעה לשעה ' + rh + ':00 (לא בשבת ובחג)' : '') + '</small></div>'; })() +
         '<p class="kn">🎁 בתוך התרגול יש גם משחקי זיכרון, כבונוס.</p><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else {
       h = top + '<h2>👨‍👩‍👧 הילדים</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
@@ -363,6 +368,13 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     if (KTAB === 'tasks') { v.flow.seen = v.flow.seen || {}; var ch = false; TASKS.forEach(function (x) { if (!x.done && !v.flow.seen[x.id]) { v.flow.seen[x.id] = kDay(); ch = true; } }); if (ch) kSet(v); }
     card.querySelectorAll('[data-tdone],[data-tundo]').forEach(function (b) { b.onclick = function () { v.flow.tdone = v.flow.tdone || {}; if (b.dataset.tdone) v.flow.tdone[b.dataset.tdone] = kDay(); else delete v.flow.tdone[b.dataset.tundo]; kSet(v); var y = window.scrollY; ktivHome(); window.scrollTo(0, y); }; });
     var sz = document.getElementById('kSnooze'); if (sz) sz.onclick = function () { v.flow.snooze = kDay(); kSet(v); ktivHome(); };
+    card.querySelectorAll('[data-remh]').forEach(function (b) { b.onclick = function () { var h = Number(b.dataset.remh) || 0, a = store.get('club-acct'), msg = document.getElementById('kRemMsg');
+      card.querySelectorAll('[data-remh]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      if (msg) msg.textContent = 'שומרים...';
+      if (!a || !a.t) { if (msg) msg.textContent = 'צריך להתחבר מחדש כדי לקבוע תזכורת'; return; }
+      post({ a: 'ktivRemind', t: a.t, h: h, kids: kids.map(function (k) { return { id: k.id, name: k.name, g: k.g }; }) }).then(function (r) {
+        if (r && r.ok) { v.flow.rem = { h: h, at: kDay() }; kSet(v); if (msg) msg.textContent = h ? '✅ התזכורת נקבעה לשעה ' + h + ':00 (לא בשבת ובחג)' : '✅ בלי תזכורת יומית'; }
+        else if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }).catch(function () { if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }); }; });
     var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); };
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
     return Promise.resolve();
