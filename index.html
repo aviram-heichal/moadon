@@ -83,6 +83,20 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .kparts small{display:block;font-weight:500;font-size:15px;color:#55637a}
 .kout{display:block;margin:14px auto 0;background:none;border:2px solid #d5dbe8;border-radius:999px;padding:10px 20px;font:inherit;font-size:17px;cursor:pointer;color:#14203d}
 .ksup{text-align:center;margin-top:14px}
+.ksteps2{margin:10px 0;padding-inline-start:22px;font-size:17px;line-height:1.6}.ksteps2 li{margin-bottom:6px}
+.ktop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid #eef1f6}
+.ktb{font:inherit;font-weight:800;font-size:16px;padding:9px 14px;border-radius:999px;border:2px solid #d5dbe8;background:#fff;color:#14203d;cursor:pointer}
+.ktb.on{background:#13294b;border-color:#13294b;color:#fff}.ktb i{font-style:normal;background:#e0703a;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:4px}
+.kprog{margin:10px 0 4px}.kbar{height:12px;background:#eef1f6;border-radius:99px;overflow:hidden;margin-top:6px}.kbar i{display:block;height:100%;background:linear-gradient(90deg,#2e9e5b,#c9a13b)}
+.kcont{font-size:23px;padding:18px 14px}
+.ktask{display:block;width:100%;font:inherit;font-weight:800;font-size:18px;text-align:center;background:#f3efff;border:2px solid #7c5cd6;color:#4b2fa8;border-radius:14px;padding:12px;margin:6px 0 14px;cursor:pointer}
+.kask{background:#f3efff;border:3px solid #7c5cd6;border-radius:16px;padding:14px;margin:6px 0 14px;display:flex;flex-direction:column;gap:6px;font-size:18px}
+.kaskb{display:flex;gap:8px;flex-wrap:wrap}.kaskb button{flex:1;font:inherit;font-weight:800;font-size:17px;padding:11px;border-radius:12px;border:2px solid #7c5cd6;background:#fff;color:#4b2fa8;cursor:pointer}
+.kaskb button:first-child{background:#7c5cd6;color:#fff}
+.kparts a.know{border-color:#c9a13b;box-shadow:0 0 0 3px rgba(201,161,59,.25)}
+.ktk{display:block;background:#fff;border:2px solid #d5dbe8;border-radius:16px;padding:14px;margin:12px 0;text-decoration:none;color:#14203d}.ktk.done{background:#f1faf4;border-color:#9fd8b5}
+.ktkh b{display:block;font-size:19px}.ktkh small{color:#55637a;font-size:15px}
+
 .kintro{background:#fff8e6;border:2px solid #e0b23a;border-radius:16px;padding:12px 14px;margin:12px 0}.kintro summary{font-weight:800;font-size:19px;cursor:pointer}
 .kintro ol{margin:10px 0;padding-inline-start:20px;font-size:17px;line-height:1.6}.kintro li{margin-bottom:8px}.kintro a{word-break:break-all}
 .kchk{background:#f3efff;border:3px solid #7c5cd6;border-radius:16px;padding:14px;margin:10px 0}.kct{display:block;font-size:20px;color:#4b2fa8;margin-bottom:6px}
@@ -172,7 +186,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-7045a2151f.bin","boker/p1":"c-8361ad8703.bin","boker/p2":"c-f15f713b6c.bin","boker/p3":"c-2e2d09a2c5.bin","boker/p4":"c-16048153ad.bin","boker/p5":"c-a45671b473.bin","home":"c-193da3004f.bin","ktiv/grab":"c-516e251751.bin","ktiv/p1":"c-b5a6481b69.bin","ktiv/p2":"c-29e3389e7c.bin","ktiv/p3":"c-32b6544fca.bin","ktiv/p4":"c-abbcf61551.bin","ktiv/p5":"c-a50413e009.bin","ktiv/p6":"c-4723e3324f.bin","ktiv/p7":"c-1115de9c60.bin","ktiv/print":"c-ae66a24cf8.bin","ktiv/tool":"c-c867b5ca7b.bin","lib":"c-307f0e74d7.bin","mahsom/p1":"c-700904c74f.bin","mahsom/p2":"c-8a58043b35.bin","mahsom/p3":"c-f3c48d4082.bin","morah/p1":"c-7142e3d14b.bin","morah/p2":"c-2d668b5929.bin","morah/p3":"c-b9d42e4474.bin","morah/p4":"c-5684d5e231.bin","p1":"c-5c915d084f.bin","p2":"c-2849e50105.bin","p3":"c-6cb2de9a18.bin","p4":"c-c364214350.bin","p5":"c-9907a35b74.bin"};
+  var CBIN = {"all":"c-7045a2151f.bin","boker/p1":"c-8361ad8703.bin","boker/p2":"c-f15f713b6c.bin","boker/p3":"c-2e2d09a2c5.bin","boker/p4":"c-16048153ad.bin","boker/p5":"c-a45671b473.bin","home":"c-193da3004f.bin","ktiv/grab":"c-516e251751.bin","ktiv/p1":"c-50ea86bff5.bin","ktiv/p2":"c-fe704c8695.bin","ktiv/p3":"c-d6c2e5b4f8.bin","ktiv/p4":"c-2a868ba719.bin","ktiv/p5":"c-71a2657b96.bin","ktiv/p6":"c-8c28400f91.bin","ktiv/p7":"c-f9dd6910d4.bin","ktiv/print":"c-ae66a24cf8.bin","ktiv/tool":"c-d78b8807f8.bin","lib":"c-307f0e74d7.bin","mahsom/p1":"c-700904c74f.bin","mahsom/p2":"c-8a58043b35.bin","mahsom/p3":"c-f3c48d4082.bin","morah/p1":"c-7142e3d14b.bin","morah/p2":"c-2d668b5929.bin","morah/p3":"c-b9d42e4474.bin","morah/p4":"c-5684d5e231.bin","p1":"c-5c915d084f.bin","p2":"c-2849e50105.bin","p3":"c-6cb2de9a18.bin","p4":"c-c364214350.bin","p5":"c-9907a35b74.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
@@ -215,54 +229,39 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function chkDone(v, id) { var c = chkOf(v, id); return !!(c && c.r && c.r.length === 3 && c.r.every(function (x) { return x === 0 || x === 1; })); }
   function chkOk(v, id) { var c = chkOf(v, id); return chkDone(v, id) && c.r.every(function (x) { return x === 1; }); }
   function dupDay(v, id) { var c = chkOf(v, id); if (!c || !c.at) return 1; return Math.max(1, Math.floor((Date.parse(kDay()) - Date.parse(c.at)) / 864e5) + 1); }
-  function ktivFlow() { var v = kGet(), f = v.flow, kids = v.kids;
-    var s1 = kids.length > 0 && kids.every(function (k) { return k.name && k.g && k.k; });
-    var s2 = s1 && partPassed(1);
-    var s3 = s2 && kids.every(function (k) { return chkDone(v, k.id); }) && !!f.chkGo;
-    var s4 = s3 && !!f.vid;
-    var s5 = s4 && kids.every(function (k) { return !!kidSt(k.id).diag; });
-    var d = [s1, s2, s3, s4, s5];
-    return { v: v, done: d, cur: d.indexOf(false) };
-  }
-  // אין דילוג: חלק 1 אחרי צעד 1, חלק 2 ומעלה אחרי בדיקת השכפול (צעד 3) + החלק הקודם, התרגול אחרי ההדרכה על שכפול
-  function ktivAllowed(page) { var F = ktivFlow(), m = page.match(/^ktiv\/p(\d)$/);
-    if (m) { var n = +m[1]; if (n === 1) return F.done[0]; return F.done[2] && partPassed(n - 1); }
-    if (page === 'ktiv/tool') return F.done[1];
-    return F.done[3];
-  }
+  // 📚 1.12 ערב (אבירם): "ההורה לומד את הקורס. לילד יש תרגול כשרוצים להיכנס לתרגול."
+  // כמו קורס במועדון: שאלון קצר על הילדים בהתחלה, ואז מסך הקורס עם תפריט: הקורס (חלק אחרי חלק), המשימות שלי עם הילד, תרגולים לילד, הילדים.
+  // בלי קפיצות בין הקורס לתרגול: התרגול נפתח רק כשההורה לוחץ עליו. ההורה מתקדם בלימודים בלי לחכות לילד.
+  function kidsOk(v) { return v.kids.length > 0 && v.kids.every(function (k) { return k.name && k.g && k.k; }); }
+  function partDone(n) { var v = store.get('club-ktiv-p' + n + '-family-v1'); if (!v || !v.m) return false; for (var id in v.m) if (v.m[id] && v.m[id].done) return true; return false; }
+  function partOpen(v, n) { return kidsOk(v) && (n === 1 || partPassed(n - 1)); }
+  function ktivFlow() { var v = kGet(); return { v: v, ok: kidsOk(v) }; }
+  function ktivAllowed(page) { var v = kGet(), m = page.match(/^ktiv\/p(\d)$/); if (m) return partOpen(v, +m[1]); return kidsOk(v); }
+  var KTASKS = {"p2":{"t":"תרגיל הלוח: מעתיקים מילה שלמה","steps":["כותבים על לוח, או על דף שתלוי על הקיר, משפט קצר. למשל: \"הכלב הקטן רץ לגינה\".","אומרים לילד: \"קוראים מילה שלמה, ורק אז כותבים אותה.\"","אחרי כל מילה: אצבע על הדף, מסתכלים שוב בלוח, וממשיכים מהאצבע.","בודקים יחד: יש רווחים? אין שגיאות? הצליח, אז בפעם הבאה משפט קצת יותר ארוך."]},"p3":{"t":"מלמדים מילה אחת ב-4 צעדים","steps":["בוחרים מילה שהילד מתבלבל בה, למשל \"אם\", ונותנים הגדרה פשוטה: \"אם = אולי, בתנאי ש...\".","הילד חוזר על ההגדרה במילים שלו.","נותנים 2 דוגמאות, ואז הילד ממציא דוגמאות משלו. אפשר לעזור עם חצי משפט.","כותבים במחברת: איך כותבים נכון (אם) ואיך לא נכון (עם)."]},"p4":{"t":"פותחים את מחברת המילים","steps":["פותחים מחברת חדשה, ושמים לה שם: \"המילון של\" והשם של הילד.","מילה ראשונה: הגדרה פשוטה, וציור או תמונה שלה.","הילד כותב 5-6 משפטים עם המילה.","בסוף העמוד: איך כותבים נכון, ואיך לא נכון. וביום שישי, הכתבה קצרה על מילות השבוע."]},"p5":{"t":"הכתבה קצרה של סוג מילים אחד","steps":["בוחרים סוג מילים אחד. למשל: מילים \"רטובות\" כותבים עם ט (טיפה, מטר, טל, רטוב).","מספרים לילד את הטריק.","הכתבה של 5 מילים מהסוג הזה, ובודקים יחד.","שואלים: \"מילים רטובות כותבים עם...?\". בשבוע הבא: סוג חדש."]},"p6":{"t":"הכתבה קצרה של תבנית אחת","steps":["בוחרים תבנית אחת. למשל: אני = א (אני אשמור), הוא = י (הוא ישמור).","הכתבה של 5 מילים בתבנית הזאת.","בודקים יחד, ומחמיאים על כל מילה נכונה.","מילה שיצאה לא נכון? כותבים אותה שוב, נכון, ליד הלא נכונה."]},"p7":{"t":"משפחת מילים והכתבה שבועית","steps":["בוחרים שורש אחד. למשל כ.ת.ב: כתב, מכתב, כתיבה, הכתבה.","הילד מחפש עוד מילים מאותה משפחה.","כל מילה שנכתבה לא נכון נכנסת למחברת המילים.","ביום שישי: הכתבה קצרה על כל מילות השבוע. ככה ממשיכים כל שבוע."]}};
+  var KTAB = 'course';
   function ktivHome() { unhide();
     var R = location.href.split(/[?#]/)[0];
+    if (/#tasks/.test(location.hash)) KTAB = 'tasks'; else if (/#kids/.test(location.hash)) KTAB = 'kids'; else if (/#practice/.test(location.hash)) KTAB = 'practice';
     document.title = 'מחסלים שגיאות כתיב · אבירם היכל';
-    heroSay('מחסלים שגיאות כתיב', 'הדרכה להורה + תרגול לילד, 5 דקות ביום');
-    if (location.search !== '?c=ktiv') history.replaceState(null, '', R + '?c=ktiv');
+    heroSay('מחסלים שגיאות כתיב', 'הקורס שלכם, חלק אחרי חלק');
+    if (location.search !== '?c=ktiv' || location.hash) history.replaceState(null, '', R + '?c=ktiv');
     card.className = 'card ktivhome';
-    var F = ktivFlow(), v = F.v, kids = v.kids, cur = F.cur, KN = ['', "א'", "ב'", "ג'", "ד'", "ה'", "ו'"];
-    var tool = function (k, extra) { return R + '?c=ktiv/tool&kid=' + encodeURIComponent(k.id) + (extra || ''); };
-    var names = kids.map(function (k) { return esc(k.name); }).join(' ו');
-    var many = kids.length > 1;
-    var STEPS = [
-      ['👨‍👩‍👧', 'מי הילדים?', 'שם, בן או בת, וכיתה. עד 2 ילדים'],
-      ['🎁', 'בונוס חשוב לפני שמתחילים עם שגיאות הכתיב: שכפול', 'הדרכה להורה, חובה לפני הכול · ' + esc(KTIV_PARTS[0].min)],
-      ['🔍', 'השלב הבא: בודקים שכפול עם ' + (names || 'הילד'), 'דקה אחת, 3 שורות של מספרים. ככה יודעים אם צריך תרגילי שכפול'],
-      ['🎬', 'סרטון: איך עובד תרגול הכתיב', 'מה הילד עושה בכל יום, ואיך המערכת לומדת אותו'],
-      ['🚀', (names || 'הילד') + (many ? ' מתחילים' : ' מתחיל') + ' לתרגל', 'הכתבה קצרה לפי הכיתה, ונבנית תוכנית אישית']
-    ];
-    function body(i) {
-      if (i === 0) return '<div id="kKids"></div>';
-      if (i === 1) return '<a class="kgo" href="' + R + '?c=ktiv/p1">▶ לצפות בהדרכה על שכפול</a><p class="kn">הצעד הבא נפתח אחרי שצפיתם בהדרכה וענינו על השאלות.</p>';
-      if (i === 2) { var all = kids.every(function (k) { return chkDone(v, k.id); });
-        return kids.map(function (k) { return chkDone(v, k.id) ? resBox(k) : chkBox(k); }).join('') +
-          shareRow('chk') +
-          (all ? '<button class="kgo" type="button" id="kChkGo">ממשיכים לשלב הבא ←</button>' : ''); }
-      if (i === 3) return (KTIV_VID ? '<div class="kvid"><iframe src="https://player.vimeo.com/video/' + esc(KTIV_VID) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>' :
-        '<ul class="kli"><li>⭐ כל יום: אימון אחד של 5 דקות</li><li>👂 המערכת מכתיבה, הילד כותב, ומיד רואה אם צדק</li><li>🔁 מילה שטעה בה חוזרת, עד שהוא כותב אותה נכון פעמיים</li><li>🔒 משחק חדש נפתח כל יום, וסקוויש חדש על כל יום שהושלם</li><li>📊 ואתם רואים דוח: מה הילד כבר יודע, ועל מה עוד מתאמנים</li></ul>') +
-        '<button class="kgo" type="button" id="kVidOk">✓ ' + (KTIV_VID ? 'צפיתי' : 'הבנתי') + ', ממשיכים</button>';
-      if (i === 4) return kids.map(function (k) { var d = !!kidSt(k.id).diag; return '<a class="kgo" href="' + tool(k) + '">' + (d ? '✓ ' : '🔍 ') + esc(k.name) + ': ' + (d ? 'המבדק הושלם' : 'מתחילים במבדק קצר') + '</a>'; }).join('');
-      return '';
-    }
+    var v = kGet(), kids = v.kids, KN = ['', "א'", "ב'", "ג'", "ד'", "ה'", "ו'"], HOME = R + '?c=ktiv', mail = (store.get('club-acct') || {}).email || '';
     var KG = function (k, b, g) { return k.g === 'g' ? g : b; };
-    var HOME = R + '?c=ktiv', mail = (store.get('club-acct') || {}).email || '';
-    // 🔍 בדיקת השכפול: 3 שורות, ההורה אומר, הילד חוזר, ההורה מסמן
+    var tool = function (k, extra) { return R + '?c=ktiv/tool&kid=' + encodeURIComponent(k.id) + (extra || ''); };
+    var NP = KTIV_PARTS.length, passed = 0; for (var i = 1; i <= NP; i++) if (partPassed(i)) passed = i; else break;
+    var nextPart = passed < NP ? passed + 1 : 0;
+    // ---- המשימות עם הילד (נפתחות לפי ההתקדמות בקורס) ----
+    function dupTaskDone() { return kids.length && kids.every(function (k) { return chkDone(v, k.id); }); }
+    var TASKS = [];
+    if (partPassed(1)) TASKS.push({ id: 'dup', p: 1, t: '🔍 בדיקת שכפול של דקה עם ' + kids.map(function (k) { return k.name; }).join(' ו'), done: dupTaskDone() });
+    for (var n = 2; n <= NP; n++) if (partPassed(n)) TASKS.push({ id: 'p' + n, p: n, t: '📋 ' + (KTASKS['p' + n] ? KTASKS['p' + n].t : 'המשימה של חלק ' + n), steps: (KTASKS['p' + n] || {}).steps || [], done: !!(v.flow.tdone || {})['p' + n] });
+    var openT = TASKS.filter(function (x) { return !x.done; }).length;
+    // 📧 משימה חדשה = מייל מסודר להורה (פעם אחת לכל משימה; בענן: task.gs, מצב בדיקה עד אישור אבירם)
+    (function () { var a = store.get('club-acct'); if (!a || !a.t) return; v.flow.mailed = v.flow.mailed || {};
+      TASKS.forEach(function (x) { if (x.done || v.flow.mailed[x.id]) return; v.flow.mailed[x.id] = kDay(); kSet(v);
+        post({ a: 'ktivTask', t: a.t, id: x.id, title: x.t, steps: x.steps || [], kids: kids.map(function (k) { return { name: k.name, g: k.g }; }) }).catch(function () {}); }); })();
+    // ---- בדיקת השכפול (משימה של חלק 1) ----
     function chkBox(k) { var c = chkOf(v, k.id) || { r: [] };
       return '<div class="kchk" data-kid="' + esc(k.id) + '"><b class="kct">🔍 בודקים שכפול עם ' + esc(k.name) + '</b>' +
         '<p>אומרים ל' + esc(k.name) + ':<span class="say">"אני אגיד 3 מספרים, ו' + KG(k, 'אתה תחזור', 'את תחזרי') + ' אחריי בדיוק."</span></p>' +
@@ -271,67 +270,63 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
           return '<div class="kcrow"><span class="kbign">' + row + '</span><div class="kcbtn">' +
             '<button type="button" data-r="' + i + '" data-v="1" aria-pressed="' + (x === 1) + '">✅ ' + KG(k, 'חזר', 'חזרה') + ' נכון</button>' +
             '<button type="button" data-r="' + i + '" data-v="0" aria-pressed="' + (x === 0) + '">❌ ' + KG(k, 'התבלבל', 'התבלבלה') + ' / ' + KG(k, 'ביקש', 'ביקשה') + ' "עוד פעם"</button></div></div>'; }).join('') + '</div>'; }
-    function planList(k) { var d = dupDay(v, k.id);
-      return '<ol class="kplan">' + DUP_PLAN.map(function (p, i) { var n = i + 1, st = n < d ? 'd' : n === d ? 't' : '';
-        return '<li class="' + st + '"><b>יום ' + n + ': ' + p.e + ' ' + p.t + (n < d ? ' ✓' : n === d ? ' ⭐ היום' : '') + '</b><span>' + p.d + '</span>' +
-          (p.go ? '<a class="kplay" href="' + tool(k, '&go=' + p.go + '&only=mem') + '">▶ לשחק עכשיו</a>' : '') + '</li>'; }).join('') + '</ol>'; }
-    function resBox(k) { var ok = chkOk(v, k.id), d = dupDay(v, k.id);
-      return ok ? '<div class="kres ok"><b>✅ השכפול של ' + esc(k.name) + ' תקין!</b><span>לא צריך תרגילי שכפול. ממשיכים לשלב הבא.</span><button class="klink" type="button" data-again="' + esc(k.id) + '">↺ לבדוק שוב</button></div>'
-        : '<div class="kres need"><b>🧠 ' + esc(k.name) + ' ' + KG(k, 'צריך', 'צריכה') + ' לחזק את השכפול</b><span>זה לא קשור לכמה ' + KG(k, 'הוא חכם', 'היא חכמה') + '. שכפול מתרגלים, וזה משתפר מהר.</span>' +
-          '<span class="kpl">התוכנית: משחק שכפול אחד ביום, 5 דקות, 7 ימים. ' + (d > 7 ? '<b>עבר שבוע: בודקים שוב 🔍</b>' : 'אחרי שבוע בודקים שוב.') + '</span>' + planList(k) +
-          '<button class="klink" type="button" data-again="' + esc(k.id) + '">🔍 לבדוק שוב</button></div>'; }
-    // 🧠 משחק השכפול של היום (רק למי שצריך לחזק), גלוי תמיד בראש הדף אחרי הבדיקה
-    function dupToday() { var need = kids.filter(function (k) { return chkDone(v, k.id) && !chkOk(v, k.id) && v.flow.chkGo; });
-      return need.map(function (k) { var d = dupDay(v, k.id);
-        if (d > 7) return '<a class="kdup" href="#" data-again="' + esc(k.id) + '">🔍 ' + esc(k.name) + ': עבר שבוע, בודקים שוב את השכפול<small>דקה אחת</small></a>';
-        var p = DUP_PLAN[d - 1];
-        return '<a class="kdup" href="' + (p.go ? tool(k, '&go=' + p.go + '&only=mem') : '#k-step3') + '">🧠 משחק השכפול של היום, ' + esc(k.name) + ': ' + p.e + ' ' + p.t + '<small>יום ' + d + ' מתוך 7 · 5 דקות' + (p.go ? '' : ' · ' + p.d) + '</small></a>'; }).join(''); }
-    // 📧📱 שולחים לעצמכם: הבדיקה או התוכנית, גם בלי האפליקציה
-    function shareText(kind) {
-      if (kind === 'link') return 'קורס מחסלים שגיאות כתיב: נכנסים מכאן, עם המייל שלכם\n' + HOME;
-      if (kind === 'chk') return 'בדיקת שכפול עם הילד (דקה אחת)\n\nאומרים לילד: "אני אגיד 3 מספרים, ואתה תחזור אחריי בדיוק."\nאומרים כל שורה פעם אחת:\n1) ' + DUP_ROWS.join('\n2) ').replace('\n2) 24', '\n3) 24') + '\n\nחזר על השלוש בלי לבלבל = השכפול תקין.\nהתבלבל או ביקש "עוד פעם" = צריך לחזק שכפול.\n\nמסמנים את התוצאה בקורס: ' + HOME;
-      var t = '';
-      kids.forEach(function (k) { if (chkDone(v, k.id) && !chkOk(v, k.id)) t += 'תוכנית משחקי השכפול של ' + k.name + ' (5 דקות ביום):\n' + DUP_PLAN.map(function (p, i) { return 'יום ' + (i + 1) + ': ' + p.t + ' - ' + p.d; }).join('\n') + '\nאחרי שבוע בודקים שוב.\n\n'; });
-      return (t || 'השכפול תקין, לא צריך תוכנית.\n\n') + 'המשחקים נמצאים בקורס: ' + HOME; }
-    function shareRow(kind) { var sub = kind === 'chk' ? 'מחסלים שגיאות כתיב: בדיקת שכפול עם הילד' : kind === 'plan' ? 'מחסלים שגיאות כתיב: תוכנית משחקי השכפול' : 'מחסלים שגיאות כתיב: הקישור לקורס';
-      var lab = kind === 'chk' ? 'את הבדיקה' : kind === 'plan' ? 'את התוכנית' : 'את הקישור';
-      return '<div class="kshare"><a class="kshb" href="mailto:' + esc(mail) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(shareText(kind)) + '">📧 לשלוח לי ' + lab + ' למייל</a>' +
-        '<a class="kshb" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(sub + '\n\n' + shareText(kind)) + '">📱 לשלוח לי ' + lab + ' לווטסאפ</a></div>'; }
-    // ↺ כל צעד שהושלם אפשר לפתוח שוב
-    function again(i) {
-      if (i === 0) return '<button class="klink" type="button" id="kEdit">👨‍👩‍👧 לשנות פרטי ילדים</button><div id="kKids"></div>';
-      if (i === 1) return '<a class="kgo kgo2" href="' + R + '?c=ktiv/p1">▶ לצפות שוב בהדרכה על שכפול</a>';
-      if (i === 2) return kids.map(function (k) { return chkDone(v, k.id) ? resBox(k) : chkBox(k); }).join('') + shareRow(kids.some(function (k) { return chkDone(v, k.id) && !chkOk(v, k.id); }) ? 'plan' : 'chk');
-      if (i === 3) return KTIV_VID ? '<div class="kvid"><iframe src="https://player.vimeo.com/video/' + esc(KTIV_VID) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>' : body(3).replace(/<button[^>]*id="kVidOk"[^>]*>.*?<\/button>/, '');
-      if (i === 4) return kids.map(function (k) { return '<a class="kgo kgo2" href="' + tool(k) + '">✍️ לתרגול הכתיב של ' + esc(k.name) + '</a>'; }).join('');
-      return ''; }
-    function stepsHtml() { return '<ol class="ksteps">' + STEPS.map(function (s, i) {
-        var st = F.done[i] ? 'done' : i === cur ? 'now' : 'lock';
-        return '<li class="ks ' + st + '"' + (i === 2 ? ' id="k-step3"' : '') + '><div class="ksh"><i>' + (st === 'done' ? '✓' : st === 'lock' ? '🔒' : i + 1) + '</i><div><span class="ksn">צעד ' + (i + 1) + (st === 'now' ? ' <span class="khere">👈 אתם כאן</span>' : '') + '</span><b>' + s[0] + ' ' + s[1] + '</b><small>' + s[2] + '</small></div></div>' +
-          (st === 'now' ? '<div class="ksb">' + body(i) + '</div>' : st === 'done' ? '<details class="kagain"' + (i === 2 && openChk ? ' open' : '') + '><summary>↺ לפתוח שוב</summary>' + again(i) + '</details>' : '') + '</li>';
-      }).join('') + '</ol>'; }
-    var openChk = false;
-    // 📌 הסבר בהתחלה: איך לומדים, איפה הכל נמצא, איך מקבלים את הקישורים
-    // 1.12 (אבירם): בלי "לשלוח לעצמכם את הקישור". אומרים איפה הוא נמצא, וכפתור התחלה ברור
-    var intro = '<details class="kintro"' + (v.flow.intro ? '' : ' open') + '><summary>📌 איך לומדים בקורס? 3 דברים קצרים</summary><ol>' +
-      '<li><b>🏠 הכול נמצא בדף הזה.</b> כל פעם נכנסים מהקישור ששלחנו לכם לווטסאפ ולמייל. מחפשים בווטסאפ או במייל <b>"שגיאות כתיב"</b>, ושם הוא נמצא.</li>' +
-      '<li><b>🪜 צעד אחרי צעד.</b> כל צעד נפתח אחרי הקודם, והדף תמיד אומר מה עושים עכשיו. כל מה שכבר עשיתם נשאר כאן, ואפשר לפתוח אותו שוב.</li>' +
-      '<li><b>⏱️ 5 דקות ביום.</b> הילד מתרגל לבד באפליקציה, ואתם רואים מה השתנה.</li></ol>' +
-      '<p class="kn">💡 טיפ: בטלפון, בתפריט של הדפדפן, "הוספה למסך הבית", והקורס נפתח כמו אפליקציה.</p></details>' +
-      (v.flow.intro ? '' : '<button class="kgo kstart" type="button" id="kIntroOk">▶ מתחילים: צעד ' + (cur < 0 ? 1 : cur + 1) + ' ←</button>');
-    var h = '<h2>ברוכים הבאים לקורס! ✍️</h2>' + intro + dupToday();
-    if (cur < 0) { // 5 הצעדים הושלמו: שני מסלולים במקביל
-      var nx = 0; for (var n = 2; n <= 7; n++) if (!partPassed(n)) { nx = n; break; }
-      h += '<h3 class="kh">✍️ האימון של היום</h3>' + kids.map(function (k) { var s = kidSt(k.id), td = !!(s.prog && s.prog.last === kDay());
-          return '<a class="kbig' + (td ? ' kdone' : '') + '" href="' + tool(k) + '">' + (td ? '✅ ' : '⭐ ') + esc(k.name) + (td ? ': האימון של היום הושלם!' : ': האימון של היום') + '<small>' + (td ? 'מחר נפתח יום חדש וסקוויש חדש 🎁' : '5 דקות · יום ' + (((s.prog && s.prog.n) || 0) + 1) + ' בתוכנית') + '</small></a>'; }).join('');
+    function resBox(k) { var ok = chkOk(v, k.id);
+      return ok ? '<div class="kres ok"><b>✅ השכפול של ' + esc(k.name) + ' תקין!</b><span>לא צריך משחקי זיכרון מיוחדים. ממשיכים בקורס.</span><button class="klink" type="button" data-again="' + esc(k.id) + '">↺ לבדוק שוב</button></div>'
+        : '<div class="kres need"><b>🧠 ' + esc(k.name) + ' ' + KG(k, 'צריך', 'צריכה') + ' לחזק את הזיכרון</b><span>זה לא קשור לכמה ' + KG(k, 'הוא חכם', 'היא חכמה') + '. זה מתרגלים, וזה משתפר מהר.</span>' +
+          '<span class="kpl">מה עכשיו? מערכת התרגול של ' + esc(k.name) + ' מוסיפה לבד משחק זיכרון קצר בכל יום תרגול 🎁. ובנוסף, כמה דקות ביום יחד איתכם:</span>' +
+          '<ol class="kplan">' + DUP_PLAN.filter(function (p) { return !p.go; }).map(function (p) { return '<li><b>' + p.e + ' ' + p.t + '</b><span>' + p.d + '</span></li>'; }).join('') + '</ol>' +
+          '<span class="kn">אחרי שבוע בודקים שוב.</span><button class="klink" type="button" data-again="' + esc(k.id) + '">🔍 לבדוק שוב</button></div>'; }
+    function shareText() { return 'בדיקת שכפול עם הילד (דקה אחת)\n\nאומרים לילד: "אני אגיד 3 מספרים, ואתה תחזור אחריי בדיוק."\nאומרים כל שורה פעם אחת:\n1) 20, 80, 60\n2) 20, 82, 40\n3) 24, 32, 53\n\nחזר על השלוש בלי לבלבל = הכל תקין.\nהתבלבל או ביקש "עוד פעם" = מחזקים את הזיכרון.\n\nמסמנים את התוצאה בקורס, בתפריט "המשימות שלי": ' + HOME; }
+    function shareRow() { var sub = 'מחסלים שגיאות כתיב: המשימה עם הילד';
+      return '<div class="kshare"><a class="kshb" href="mailto:' + esc(mail) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(shareText()) + '">📧 לשלוח לי את המשימה למייל</a>' +
+        '<a class="kshb" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(sub + '\n\n' + shareText()) + '">📱 לשלוח לי לווטסאפ</a></div>'; }
+    // ---- תפריט עליון ----
+    var top = '<div class="ktop">' +
+      '<button type="button" class="ktb' + (KTAB === 'course' ? ' on' : '') + '" data-tab="course">📚 הקורס</button>' +
+      '<button type="button" class="ktb' + (KTAB === 'tasks' ? ' on' : '') + '" data-tab="tasks">📋 המשימות שלי' + (openT ? ' <i>' + openT + '</i>' : '') + '</button>' +
+      '<button type="button" class="ktb' + (KTAB === 'practice' ? ' on' : '') + '" data-tab="practice">🧒 תרגולים לילד</button>' +
+      '<button type="button" class="ktb' + (KTAB === 'kids' ? ' on' : '') + '" data-tab="kids">👨‍👩‍👧 הילדים</button></div>';
+    var h = '';
+    if (!kidsOk(v)) { // שאלון קצר בהתחלה, כמו בכניסה למועדון
+      h = '<h2>ברוכים הבאים לקורס! ✍️</h2><p class="muted">לפני שמתחילים, ספרו לנו בקצרה על הילדים. ככה ההדרכות והתרגול מותאמים להם.</p><div id="kKids"></div>';
+    } else if (KTAB === 'course') {
+      var pct = Math.round(passed / NP * 100);
+      h = top + '<h2>📚 הקורס שלכם</h2><p class="muted">לומדים חלק אחרי חלק, בקצב שלכם. כל חלק נפתח אחרי הקודם.</p>' +
+        '<div class="kprog"><div><b>סיימתם ' + passed + ' מתוך ' + NP + ' חלקים</b></div><div class="kbar"><i style="width:' + pct + '%"></i></div></div>' +
+        (nextPart ? '<a class="kgo kcont" href="' + R + '?c=ktiv/p' + nextPart + '">▶ ' + (passed ? 'ממשיכים' : 'מתחילים') + ': חלק ' + nextPart + '<small>' + esc(KTIV_PARTS[nextPart - 1].t) + ' · ' + esc(KTIV_PARTS[nextPart - 1].min) + '</small></a>' : '<p class="kres ok"><b>🏆 סיימתם את כל הקורס!</b></p>') +
+        (function () { var t = TASKS.filter(function (x) { return !x.done; })[0]; if (!t) return '';
+          // 1.12 (אבירם): "בפעם הבאה שנכנס - מציין אם עשה את המשימות או לא". שאלה אחת פשוטה, ואפשר להמשיך ללמוד בכל מקרה
+          if ((v.flow.seen || {})[t.id] && (v.flow.seen || {})[t.id] < kDay() && v.flow.snooze !== kDay())
+            return '<div class="kask"><b>📋 בפעם הקודמת קיבלתם משימה עם הילד:</b><span>' + esc(t.t) + '</span><b>עשיתם?</b><div class="kaskb"><button type="button" data-tab="tasks">✅ כן, לסמן מה יצא</button><button type="button" id="kSnooze">⏳ עוד לא</button></div></div>';
+          return '<button type="button" class="ktask" data-tab="tasks">📋 משימה עם הילד: ' + esc(t.t) + ' ←</button>'; })() +
+        '<div class="kparts">' + KTIV_PARTS.map(function (p, i) { var n = i + 1, ok = partOpen(v, n), dn = partPassed(n);
+          return ok ? '<a href="' + R + '?c=ktiv/p' + n + '" class="' + (n === nextPart ? 'know' : '') + '"><i>' + (dn ? '✓' : n) + '</i><span>' + esc(p.t) + '<small>' + esc(p.min) + (dn ? ' · ✓ אפשר לצפות שוב' : n === nextPart ? ' · ⭐ החלק הבא שלכם' : '') + '</small></span></a>'
+            : '<div class="klock"><i>🔒</i><span>' + esc(p.t) + '<small>נפתח אחרי חלק ' + (n - 1) + '</small></span></div>'; }).join('') + '</div>' +
+        '<details class="kintro"' + (v.flow.intro ? '' : ' open') + '><summary>📌 איך לומדים בקורס?</summary><ol>' +
+        '<li><b>📚 הקורס הוא בשבילכם, ההורים.</b> צופים בהדרכות לפי הסדר, חלק אחרי חלק.</li>' +
+        '<li><b>📋 משימות עם הילד:</b> כשיש משימה, היא נכנסת ל"המשימות שלי", ואפשר לחזור אליה מתי שרוצים.</li>' +
+        '<li><b>🧒 תרגולים לילד:</b> לילד יש מערכת תרגול משלו, 5 דקות ביום. פותחים אותה מהתפריט למעלה כשרוצים לתרגל.</li>' +
+        '<li><b>🏠 נכנסים כל פעם מהקישור ששלחנו לכם לווטסאפ ולמייל.</b> מחפשים "שגיאות כתיב", ושם הוא נמצא.</li></ol>' +
+        (v.flow.intro ? '' : '<button class="klink" type="button" id="kIntroOk">הבנתי ✓</button>') + '</details>';
+    } else if (KTAB === 'tasks') {
+      h = top + '<h2>📋 המשימות שלי עם הילד</h2><p class="muted">כל משימה נפתחת אחרי החלק בקורס שמסביר אותה. אפשר לחזור לכל משימה מתי שרוצים.</p>' +
+        (TASKS.length ? TASKS.map(function (x) {
+          if (x.id === 'dup') return '<div class="ktk' + (x.done ? ' done' : '') + '" id="t-dup"><div class="ktkh"><b>' + (x.done ? '✅ ' : '') + esc(x.t) + '</b><small>מחלק 1 · דקה אחת</small></div>' +
+            kids.map(function (k) { return chkDone(v, k.id) ? resBox(k) : chkBox(k); }).join('') + shareRow() + '</div>';
+          return '<div class="ktk' + (x.done ? ' done' : '') + '"><div class="ktkh"><b>' + (x.done ? '✅ ' : '') + esc(x.t) + '</b><small>מחלק ' + x.p + ' · כמה דקות</small></div>' +
+            '<ol class="ksteps2">' + x.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol>' +
+            (x.done ? '<button type="button" class="klink" data-tundo="' + x.id + '">↺ לסמן שעוד לא</button>' : '<button type="button" class="kgo" data-tdone="' + x.id + '">✅ עשינו את המשימה</button>') + '</div>'; }).join('')
+          : '<p class="kres"><b>עוד אין משימות.</b><span>המשימה הראשונה נפתחת אחרי חלק 1 בקורס.</span></p>') +
+        '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
+    } else if (KTAB === 'practice') {
+      h = top + '<h2>🧒 תרגולים לילד</h2><p class="muted">לכל ילד יש מערכת תרגול משלו: 5 דקות ביום. המערכת בונה 6 ימי תרגול, וכשמסיימים, את 6 הימים הבאים. מתחילים בהכתבה קצרה לפי הכיתה.</p>' +
+        kids.map(function (k) { var s = kidSt(k.id), n = (s.prog && s.prog.n) || 0, td = !!(s.prog && s.prog.last === kDay());
+          return '<a class="kbig' + (td ? ' kdone' : '') + '" href="' + tool(k) + '">' + (s.diag ? (td ? '✅ ' : '⭐ ') : '▶ ') + 'התרגול של ' + esc(k.name) +
+            '<small>' + (!s.diag ? 'פעם ראשונה: הכתבה קצרה, ונבנית תוכנית' : td ? 'האימון של היום הושלם! מחר יום חדש 🎁' : 'יום ' + ((n % 6) + 1) + ' מתוך 6 · 5 דקות') + '</small></a>'; }).join('') +
+        '<p class="kn">🎁 בתוך התרגול יש גם משחקי זיכרון, כבונוס.</p><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
+    } else {
+      h = top + '<h2>👨‍👩‍👧 הילדים</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     }
-    if (cur < 0 || F.done[2]) { var nx2 = 0; for (var n2 = 2; n2 <= 7; n2++) if (!partPassed(n2)) { nx2 = n2; break; }
-      h += '<h3 class="kh">📚 ההדרכה הבאה שלכם</h3>' + (nx2 ? '<a class="kgo" href="' + R + '?c=ktiv/p' + nx2 + '">▶ חלק ' + nx2 + ' מתוך 7: ' + esc(KTIV_PARTS[nx2 - 1].t) + '<small>' + esc(KTIV_PARTS[nx2 - 1].min) + '</small></a><p class="kn">חלק אחד בכל פעם. החלק הבא נפתח אחרי שסיימתם את זה.</p>' : '<p class="kn">🏆 סיימתם את כל 7 החלקים של ההדרכה!</p>');
-    }
-    if (cur < 0) h += '<details class="kpast"><summary>✓ 5 הצעדים הראשונים (אפשר לפתוח שוב)</summary>' + stepsHtml() + '</details>';
-    else h += '<p class="muted">צעד אחרי צעד. כל צעד נפתח אחרי הקודם.</p>' + stepsHtml();
-    h += '<details class="kpast"><summary>📚 כל 7 החלקים של ההדרכה</summary><div class="kparts">' +
-      KTIV_PARTS.map(function (p, i) { var ok = i === 0 ? F.done[0] : (F.done[2] && partPassed(i)), dn = partPassed(i + 1); return ok ? '<a href="' + R + '?c=ktiv/p' + (i + 1) + '"><i>' + (dn ? '✓' : i + 1) + '</i><span>' + esc(p.t) + '<small>' + esc(p.min) + (dn ? ' · ✓ צפיתם, אפשר לצפות שוב' : '') + '</small></span></a>' : '<div class="klock"><i>🔒</i><span>' + esc(p.t) + '<small>' + (i === 0 ? 'נפתח אחרי צעד 1' : i === 1 ? 'נפתח אחרי בדיקת השכפול' : 'נפתח אחרי חלק ' + i) + '</small></span></div>'; }).join('') + '</div></details>';
     h += '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p>';
     card.innerHTML = h;
     function showKids() { var box = document.getElementById('kKids'); if (!box) return;
@@ -343,7 +338,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
           '<div class="krow"><span class="kkl">כיתה:</span>' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" data-k="' + n + '" aria-pressed="' + (+k.k === n) + '">' + KN[n] + '</button>'; }).join('') + '</div>' +
           (i ? '<button class="klink" type="button" data-del>✕ להסיר</button>' : '') + '</div>'; }).join('') +
           (list.length < 2 ? '<button class="klink" type="button" id="kAdd">➕ יש עוד ילד (עד 2)</button>' : '') +
-          '<button class="kgo" type="button" id="kSave">שמירה וממשיכים ←</button><p class="kn kwarn" id="kMsg"></p>';
+          '<button class="kgo" type="button" id="kSave">' + (kidsOk(v) ? 'שמירה ✓' : 'שמירה, ומתחילים את הקורס ←') + '</button><p class="kn kwarn" id="kMsg"></p>';
         box.querySelectorAll('.kkid').forEach(function (el) { var k = list[+el.dataset.i];
           el.querySelector('.kin').oninput = function (e) { k.name = e.target.value.trim(); };
           el.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
@@ -353,22 +348,22 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         document.getElementById('kSave').onclick = function () {
           list.forEach(function (k) { k.name = String(k.name || '').trim(); });
           if (!list.every(function (k) { return k.name && k.g && k.k; })) { document.getElementById('kMsg').textContent = 'חסר משהו: לכל ילד צריך שם, בן או בת, וכיתה.'; return; }
-          v.kids = list; v.cur = list[0].id; kSet(v); ktivHome(); window.scrollTo(0, 0); };
+          v.kids = list; v.cur = list[0].id; kSet(v); KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); };
       }
       paint();
     }
-    if (cur === 0) showKids();
-    var ed = document.getElementById('kEdit'); if (ed) ed.onclick = function () { ed.hidden = true; showKids(); };
-    // 🔍 סימון בדיקת השכפול
+    showKids();
+    card.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { KTAB = b.dataset.tab; ktivHome(); window.scrollTo(0, 0); }; });
     card.querySelectorAll('.kchk').forEach(function (box) { box.onclick = function (e) { var b = e.target.closest('button[data-r]'); if (!b) return;
       var id = box.dataset.kid; v.flow.chk = v.flow.chk || {}; var c = v.flow.chk[id] || { r: [] }; c.r = c.r.slice(); c.r[+b.dataset.r] = +b.dataset.v;
       if (c.r.length === 3 && c.r.every(function (x) { return x === 0 || x === 1; })) c.at = kDay();
       v.flow.chk[id] = c; kSet(v); var y = window.scrollY; ktivHome(); window.scrollTo(0, y); }; });
-    card.querySelectorAll('[data-again]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); v.flow.chk = v.flow.chk || {}; delete v.flow.chk[b.dataset.again]; kSet(v);
-      ktivHome(); var s3 = document.getElementById('k-step3'); if (s3) { var d = s3.querySelector('details'); if (d) d.open = true; s3.scrollIntoView({ behavior: 'smooth' }); } }; });
-    var cg = document.getElementById('kChkGo'); if (cg) cg.onclick = function () { v.flow.chkGo = true; kSet(v); ktivHome(); window.scrollTo(0, 0); };
-    var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); var n = card.querySelector('.ks.now'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo(0, 0); };
-    var vk = document.getElementById('kVidOk'); if (vk) vk.onclick = function () { v.flow.vid = true; kSet(v); ktivHome(); window.scrollTo(0, 0); };
+    card.querySelectorAll('[data-again]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); v.flow.chk = v.flow.chk || {}; delete v.flow.chk[b.dataset.again]; kSet(v); ktivHome(); }; });
+    // משימה שההורה ראה היום נשמרת, וממחר שואלים "עשיתם?"
+    if (KTAB === 'tasks') { v.flow.seen = v.flow.seen || {}; var ch = false; TASKS.forEach(function (x) { if (!x.done && !v.flow.seen[x.id]) { v.flow.seen[x.id] = kDay(); ch = true; } }); if (ch) kSet(v); }
+    card.querySelectorAll('[data-tdone],[data-tundo]').forEach(function (b) { b.onclick = function () { v.flow.tdone = v.flow.tdone || {}; if (b.dataset.tdone) v.flow.tdone[b.dataset.tdone] = kDay(); else delete v.flow.tdone[b.dataset.tundo]; kSet(v); var y = window.scrollY; ktivHome(); window.scrollTo(0, y); }; });
+    var sz = document.getElementById('kSnooze'); if (sz) sz.onclick = function () { v.flow.snooze = kDay(); kSet(v); ktivHome(); };
+    var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); };
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
     return Promise.resolve();
   }
