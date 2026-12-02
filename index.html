@@ -84,6 +84,9 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .kout{display:block;margin:14px auto 0;background:none;border:2px solid #d5dbe8;border-radius:999px;padding:10px 20px;font:inherit;font-size:17px;cursor:pointer;color:#14203d}
 .ksup{text-align:center;margin-top:14px}
 .klead{font-size:clamp(19px,2.4vw,23px)!important;font-weight:600;color:#14203d!important;line-height:1.5}
+.ktivmode .hero{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 16px!important;text-align:right}.ktivmode .hero .logo{width:44px!important;height:44px!important;margin:0!important;padding:2px;box-shadow:0 0 0 2px #e6bb52}.ktivmode .hero .club{display:none}.ktivmode .hero h1{font-size:clamp(22px,3vw,28px)!important;margin:0!important}.ktivmode .hero p{display:none}
+.ktivhome h2{margin:4px 0 6px}.ktivhome .klead{margin:0 0 8px}
+.kintro0{background:#fff8e6;border:3px solid #e0b23a;border-radius:18px;padding:16px;margin:14px 0;display:flex;flex-direction:column;gap:10px}.ki0t{font-size:clamp(21px,2.6vw,26px);text-align:center}.kintro0 video,.kintro0s video{width:100%;max-width:620px;margin:0 auto;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}.ki0l{margin:0;padding-right:20px;font-size:18px;line-height:1.6}.ki0l li{margin:4px 0}.kintro0 .kgo{align-self:center;max-width:420px;width:100%}.kintro0s{margin:14px 0;background:#f6f8fb;border:1px solid #dfe5ee;border-radius:14px;padding:10px 14px;font-size:17px}.kintro0s summary{cursor:pointer;font-weight:700}.kintro0s video{margin-top:10px}
 .kcopy{text-align:center;font-size:14px;color:#7a8499;margin:10px 0 0}.ksfoot .kcopy{color:#aebbd0}
 .ksteps2{margin:10px 0;padding-inline-start:22px;font-size:17px;line-height:1.6}.ksteps2 li{margin-bottom:6px}
 .ktop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid #eef1f6}
@@ -214,7 +217,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-7045a2151f.bin","boker/p1":"c-8361ad8703.bin","boker/p2":"c-f15f713b6c.bin","boker/p3":"c-2e2d09a2c5.bin","boker/p4":"c-16048153ad.bin","boker/p5":"c-a45671b473.bin","home":"c-193da3004f.bin","ktiv/grab":"c-50b57eccb8.bin","ktiv/p1":"c-50ea86bff5.bin","ktiv/p2":"c-fe704c8695.bin","ktiv/p3":"c-d6c2e5b4f8.bin","ktiv/p4":"c-2a868ba719.bin","ktiv/p5":"c-71a2657b96.bin","ktiv/p6":"c-8c28400f91.bin","ktiv/p7":"c-f9dd6910d4.bin","ktiv/print":"c-394b58107f.bin","ktiv/tool":"c-291b2ad562.bin","lib":"c-307f0e74d7.bin","mahsom/p1":"c-700904c74f.bin","mahsom/p2":"c-8a58043b35.bin","mahsom/p3":"c-f3c48d4082.bin","morah/p1":"c-7142e3d14b.bin","morah/p2":"c-2d668b5929.bin","morah/p3":"c-b9d42e4474.bin","morah/p4":"c-5684d5e231.bin","p1":"c-5c915d084f.bin","p2":"c-2849e50105.bin","p3":"c-6cb2de9a18.bin","p4":"c-c364214350.bin","p5":"c-9907a35b74.bin"};
+  var CBIN = {"all":"c-ff65a7f3d3.bin","boker/p1":"c-2ede84aa29.bin","boker/p2":"c-264c12b073.bin","boker/p3":"c-f6fd764ab4.bin","boker/p4":"c-115d5868d5.bin","boker/p5":"c-8f93fd976f.bin","home":"c-00a31fddce.bin","ktiv/grab":"c-50b57eccb8.bin","ktiv/p1":"c-5b214d7b25.bin","ktiv/p2":"c-a9e3e7fa92.bin","ktiv/p3":"c-2eb1c5ab68.bin","ktiv/p4":"c-7ce9c91b20.bin","ktiv/p5":"c-ac34fd8a30.bin","ktiv/p6":"c-2f1947463c.bin","ktiv/p7":"c-b51c8cfeed.bin","ktiv/print":"c-394b58107f.bin","ktiv/tool":"c-291b2ad562.bin","lib":"c-fe3b5ef646.bin","mahsom/p1":"c-a8583ab4b8.bin","mahsom/p2":"c-a48404fcaa.bin","mahsom/p3":"c-e41a8f0140.bin","morah/p1":"c-0679fb965c.bin","morah/p2":"c-7a6284526d.bin","morah/p3":"c-587e202c2a.bin","morah/p4":"c-0e150623a6.bin","p1":"c-b5d8418c89.bin","p2":"c-7f21cfc5e4.bin","p3":"c-de748fd5dd.bin","p4":"c-73756b62b9.bin","p5":"c-4186654c9c.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
@@ -270,11 +273,11 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function ktivFresh() { try { if (!/[?&]fresh=1/.test(location.search)) return; Object.keys(localStorage).forEach(function (k) { if (/^(club-ktiv-|ktiv-kids-v1|ktiv-kid-v1)/.test(k)) localStorage.removeItem(k); }); } catch (e) {} }
   function ktivHome() { unhide(); ktivFresh();
     var R = location.href.split(/[?#]/)[0];
-    if (/#tasks/.test(location.hash)) KTAB = 'tasks'; else if (/#kids/.test(location.hash)) KTAB = 'kids'; else if (/#practice/.test(location.hash)) KTAB = 'practice';
+    if (/#tasks/.test(location.hash)) KTAB = 'tasks'; else if (/#kids/.test(location.hash)) KTAB = 'kids'; else if (/#practice/.test(location.hash)) KTAB = 'practice'; else if (/#intro/.test(location.hash)) KTAB = 'intro';
     document.title = 'מחסלים שגיאות כתיב · אבירם היכל';
     heroSay('מחסלים שגיאות כתיב', 'הקורס שלכם, חלק אחרי חלק');
     if (location.search !== '?c=ktiv' || location.hash) history.replaceState(null, '', R + '?c=ktiv');
-    card.className = 'card ktivhome';
+    card.className = 'card ktivhome'; document.documentElement.classList.add('ktivmode'); (function () { var hh = document.querySelector('.hero'); if (hh && !hh.dataset.home) { hh.dataset.home = 1; hh.style.cursor = 'pointer'; hh.title = 'לדף הבית של הקורס'; hh.onclick = function () { KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); }; } })();
     var v = kGet(), kids = v.kids, KN = ['', "א'", "ב'", "ג'", "ד'", "ה'", "ו'"], HOME = R + '?c=ktiv', mail = (store.get('club-acct') || {}).email || '';
     var KG = function (k, b, g) { return k.g === 'g' ? g : b; };
     var tool = function (k, extra) { return R + '?c=ktiv/tool&kid=' + encodeURIComponent(k.id) + (extra || ''); };
@@ -316,22 +319,33 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<button type="button" class="ktb' + (KTAB === 'practice' ? ' on' : '') + '" data-tab="practice">🧒 תרגולים לילד</button>' +
       '<button type="button" class="ktb' + (KTAB === 'kids' ? ' on' : '') + '" data-tab="kids">👨‍👩‍👧 הילדים</button></div>';
     var h = '';
+    // 👋 2.12 (אבירם): סרטון הפתיחה ראשון - מאיפה ההדרכה (מועדון ההורים), מי האנשים בהקלטות, ומה הקורס. היה חבוי בתוך חלק 1
+    function introBox(big) { var vu = R + 'v/club/ktiv/p1/ktiv-1a.mp4', pu = R + 'v/club/ktiv/p1/ktiv-1a.jpg';
+      if (!big) return '<details class="kintro0s"><summary>👋 סרטון הפתיחה: מה הקורס, ומאיפה ההדרכה · ↺ לצפות שוב</summary><video controls playsinline preload="none" poster="' + pu + '" src="' + vu + '"></video></details>';
+      return '<div class="kintro0"><b class="ki0t">👋 מתחילים כאן: סרטון פתיחה של דקה</b>' +
+        '<video id="kIntroVid" controls playsinline preload="metadata" poster="' + pu + '" src="' + vu + '"></video>' +
+        '<ul class="ki0l"><li>🎥 <b>ההדרכה צולמה בזום, בהדרכה חיה</b> להורים של מועדון ההורים שלנו, "הדור הבא".</li>' +
+        '<li>👨‍👩‍👧 <b>ההורים שרואים ושומעים בהקלטות</b> הם הורים מהמועדון, ששואלים שאלות אמיתיות על הילדים שלהם.</li>' +
+        '<li>✍️ <b>מה בקורס:</b> הדרכה קצרה להורה בכל חלק, ותרגול לילד באפליקציה, 5 דקות ביום.</li></ul>' +
+        '<button type="button" class="kgo" id="kIntroSeen">✅ צפיתי, ממשיכים ←</button></div>'; }
     if (!kidsOk(v)) { // שאלון קצר בהתחלה, כמו בכניסה למועדון
       h = '<h2>ברוכים הבאים לקורס! ✍️</h2><p class="muted">לפני שמתחילים, ספרו לנו בקצרה על הילדים. ככה ההדרכות והתרגול מותאמים להם.</p><div id="kKids"></div>';
+    } else if (KTAB === 'intro') {
+      h = top + introBox(true) + '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else if (KTAB === 'course') {
       var pct = Math.round(passed / NP * 100);
       h = top + '<h2>📚 הקורס שלכם</h2><p class="muted klead">לומדים חלק אחרי חלק, בקצב שלכם. כל חלק נפתח אחרי הקודם.</p>' +
         '<div class="kprog"><div><b>סיימתם ' + passed + ' מתוך ' + NP + ' חלקים</b></div><div class="kbar"><i style="width:' + pct + '%"></i></div></div>' +
-        (nextPart ? '<a class="kgo kcont" href="' + R + '?c=ktiv/p' + nextPart + '">▶ ' + (passed ? 'ממשיכים' : 'מתחילים') + ': חלק ' + nextPart + '<small>' + esc(KTIV_PARTS[nextPart - 1].t) + ' · ' + esc(KTIV_PARTS[nextPart - 1].min) + '</small></a>' : '<p class="kres ok"><b>🏆 סיימתם את כל הקורס!</b></p>') +
+        (!v.flow.vintro ? '<button type="button" class="kgo kcont" data-tab="intro">▶ מתחילים: הקדמה חשובה<small>דקה אחת · מה הקורס, ומאיפה ההדרכה</small></button>' : nextPart ? '<a class="kgo kcont" href="' + R + '?c=ktiv/p' + nextPart + '">▶ ' + (passed ? 'ממשיכים' : 'מתחילים') + ': חלק ' + nextPart + '<small>' + esc(KTIV_PARTS[nextPart - 1].t) + ' · ' + esc(KTIV_PARTS[nextPart - 1].min) + '</small></a>' : '<p class="kres ok"><b>🏆 סיימתם את כל הקורס!</b></p>') +
         (function () { var t = TASKS.filter(function (x) { return !x.done; })[0]; if (!t) return '';
           // 1.12 (אבירם): "בפעם הבאה שנכנס - מציין אם עשה את המשימות או לא". שאלה אחת פשוטה, ואפשר להמשיך ללמוד בכל מקרה
           if ((v.flow.seen || {})[t.id] && (v.flow.seen || {})[t.id] < kDay() && v.flow.snooze !== kDay())
             return '<div class="kask"><b>📋 בפעם הקודמת קיבלתם משימה עם הילד:</b><span>' + esc(t.t) + '</span><b>עשיתם?</b><div class="kaskb"><button type="button" data-tab="tasks">✅ כן, לסמן מה יצא</button><button type="button" id="kSnooze">⏳ עוד לא</button></div></div>';
           return '<button type="button" class="ktask" data-tab="tasks">📋 משימה עם הילד: ' + esc(t.t) + ' ←</button>'; })() +
-        '<div class="kparts">' + KTIV_PARTS.map(function (p, i) { var n = i + 1, ok = partOpen(v, n), dn = partPassed(n);
-          return ok ? '<a href="' + R + '?c=ktiv/p' + n + '" class="' + (n === nextPart ? 'know' : '') + '"><i>' + (dn ? '✓' : n) + '</i><span>' + esc(p.t) + '<small>' + esc(p.min) + (dn ? ' · ✓ אפשר לצפות שוב' : n === nextPart ? ' · ⭐ החלק הבא שלכם' : '') + '</small></span></a>'
+        '<div class="kparts"><a href="#intro" data-tab="intro" class="' + (v.flow.vintro ? '' : 'know') + '"><i>' + (v.flow.vintro ? '✓' : '👋') + '</i><span>הקדמה חשובה: מה הקורס, ומאיפה ההדרכה<small>דקה אחת' + (v.flow.vintro ? ' · ✓ אפשר לצפות שוב' : ' · ⭐ מתחילים כאן') + '</small></span></a>' + KTIV_PARTS.map(function (p, i) { var n = i + 1, ok = partOpen(v, n), dn = partPassed(n);
+          return ok ? '<a href="' + R + '?c=ktiv/p' + n + '" class="' + (n === nextPart && v.flow.vintro ? 'know' : '') + '"><i>' + (dn ? '✓' : n) + '</i><span>' + esc(p.t) + '<small>' + esc(p.min) + (dn ? ' · ✓ אפשר לצפות שוב' : n === nextPart && v.flow.vintro ? ' · ⭐ החלק הבא שלכם' : '') + '</small></span></a>'
             : '<div class="klock"><i>🔒</i><span>' + esc(p.t) + '<small>נפתח אחרי חלק ' + (n - 1) + '</small></span></div>'; }).join('') + '</div>' +
-        '<details class="kintro"' + (v.flow.intro ? '' : ' open') + '><summary>📌 איך לומדים בקורס?</summary><ol>' +
+        '<details class="kintro"><summary>📌 איך לומדים בקורס?</summary><ol>' +
         '<li><b>📚 הקורס הוא בשבילכם, ההורים.</b> צופים בהדרכות לפי הסדר, חלק אחרי חלק.</li>' +
         '<li><b>📋 משימות עם הילד:</b> כשיש משימה, היא נכנסת ל"המשימות שלי", ואפשר לחזור אליה מתי שרוצים.</li>' +
         '<li><b>🧒 תרגולים לילד:</b> לילד יש מערכת תרגול משלו, 5 דקות ביום. פותחים אותה מהתפריט למעלה כשרוצים לתרגל.</li>' +
@@ -407,6 +421,10 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       post({ a: 'ktivRemind', t: a.t, h: h, kids: kids.map(function (k) { return { id: k.id, name: k.name, g: k.g }; }) }).then(function (r) {
         if (r && r.ok) { v.flow.rem = { h: h, at: kDay() }; kSet(v); if (msg) msg.textContent = h ? '✅ התזכורת נקבעה לשעה ' + h + ':00 (לא בשבת ובחג)' : '✅ בלי תזכורת יומית'; }
         else if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }).catch(function () { if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }); }; });
+    (function () { var b = document.getElementById('kIntroSeen'), vd = document.getElementById('kIntroVid'); if (!b) return;
+      function seen() { v.flow.vintro = kDay(); kSet(v); }
+      if (vd) vd.addEventListener('ended', seen);
+      b.onclick = function () { seen(); KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); }; })();
     var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); };
     var kO2 = document.getElementById('kOut2'); if (kO2) kO2.onclick = function () { document.getElementById('kOut').click(); };
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
