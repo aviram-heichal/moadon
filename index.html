@@ -153,6 +153,31 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .who2 button:hover { border-color: var(--gold) }
 .who2 i { font-style: normal; font-size: 40px }
 .bye { font-size: 18px }
+/* 🖥️ 2.12 קורס הכתיב על כל המסך (כמו המועדון): תפריט צד במחשב, תפריט עליון בטלפון */
+.wrap:has(> .card.kwide){max-width:1280px}
+.card.kwide{padding:0;gap:0;overflow:hidden}
+.kside{padding:16px 16px 0}.ksbrand,.ksfoot{display:none}
+.kmain{padding:6px 18px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;font-size:18px}
+.kwide .ktop{margin:0}
+@media (min-width:900px){
+ .wrap:has(> .card.kwide) .hero{padding:14px 22px 0}.wrap:has(> .card.kwide) .hero .logo{width:64px;height:64px}
+ .card.kwide{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:72vh}
+ .kside{background:linear-gradient(180deg,#13294b,#1d3a7a);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:18px}
+ .ksbrand{display:block}.ksbrand b{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;color:#fff}.ksbrand small{display:block;color:#c9d4e4;font-size:16px;margin-top:4px}
+ .kside .ktop{flex-direction:column;flex-wrap:nowrap;border:0;padding:0;gap:8px}
+ .kside .ktb{width:100%;text-align:right;font-size:19px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.18)}
+ .kside .ktb:hover{border-color:#e2b74e}
+ .kside .ktb.on{background:#e2b74e;border-color:#e2b74e;color:#14203d}
+ .ksfoot{display:block;margin-top:auto}.ksfoot .kout{width:100%;color:#fff;border-color:rgba(255,255,255,.4);margin:0}.ksfoot .ksup{color:#c9d4e4;font-size:15px}.ksfoot .ksup a{color:#f0c76a}
+ .kphfoot{display:none}
+ .kmain{padding:30px 38px 34px;gap:16px}
+ .kmain>h2{text-align:right;font-size:30px}
+ .kmain .kparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+ .kmain .kparts a,.kmain .kparts .klock{flex-direction:column;align-items:flex-start;min-height:140px;padding:16px}
+ .kmain .kcont{max-width:560px}
+ .kmain .kparts i{flex:none;width:42px;height:42px;font-size:18px}
+ .kmain #t-dup{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}.kmain #t-dup>.ktkh,.kmain #t-dup>.kshare{grid-column:1/-1}.kmain #t-dup>.kchk,.kmain #t-dup>.kres{margin:0}
+}
 </style>
 <!-- 📚 28.11 (אבירם): במעבר בין מסכים של המועדון (?c=) לא מראים את מסך הכניסה, רק רקע נקי וסימן טעינה. מסך הכניסה חוזר רק כשבאמת צריך להתחבר -->
 <script>if(/[?&]c=[\w\/-]+/.test(location.search)&&!/[#&]k=/.test(location.hash))document.documentElement.className+=' clubload';</script>
@@ -332,8 +357,12 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     } else {
       h = top + '<h2>👨‍👩‍👧 הילדים</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     }
-    h += '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p>';
-    card.innerHTML = h;
+    var foot = '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p>';
+    // 🖥️ 2.12 (אבירם): "הקורס על כל המסך, כמו המועדון החדש": במחשב תפריט צד קבוע + מסך תוכן רחב. בטלפון: תפריט עליון ותוכן ברוחב מלא
+    if (kidsOk(v)) { card.className = 'card ktivhome kwide';
+      card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><b>✍️ מחסלים שגיאות כתיב</b><small>הקורס שלכם, חלק אחרי חלק</small></div>' + top +
+        '<div class="ksfoot">' + foot + '</div></aside><section class="kmain">' + h.split(top).join('') + '<div class="kphfoot">' + foot.replace('id="kOut"', 'id="kOut2"') + '</div></section>';
+    } else card.innerHTML = h + foot;
     function showKids() { var box = document.getElementById('kKids'); if (!box) return;
       var list = v.kids.length ? JSON.parse(JSON.stringify(v.kids)) : [{ id: '1', name: '', g: '', k: 0 }];
       function paint() {
@@ -376,6 +405,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         if (r && r.ok) { v.flow.rem = { h: h, at: kDay() }; kSet(v); if (msg) msg.textContent = h ? '✅ התזכורת נקבעה לשעה ' + h + ':00 (לא בשבת ובחג)' : '✅ בלי תזכורת יומית'; }
         else if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }).catch(function () { if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }); }; });
     var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); };
+    var kO2 = document.getElementById('kOut2'); if (kO2) kO2.onclick = function () { document.getElementById('kOut').click(); };
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
     return Promise.resolve();
   }
