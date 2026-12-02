@@ -192,7 +192,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
   // רוכש הקורס בלבד (acct.ktiv) רואה רק את הקורס. כל מי שמחובר (מנוי/מורה/בודק) יכול לפתוח אותו.
-  var KTIV_PARTS = '__KTIV_PARTS__';
+  var KTIV_PARTS = [{"t":"🎁 בונוס חשוב לפני שמתחילים: שכפול","min":"12 דק'"},{"t":"העתקה מהלוח בלי שגיאות","min":"16 דק'"},{"t":"מילים שלא הובנו","min":"15 דק'"},{"t":"מחברת המילים","min":"11 דק'"},{"t":"\"ביצפר\" במקום \"בית ספר\", וסוגי מילים","min":"7 דק'"},{"t":"תבניות: אותיות איתן והתפעל","min":"16 דק'"},{"t":"משפחות מילים, וסיכום","min":"11 דק'"}];
   var ktivPage = /^ktiv(\/|$)/.test(clubPage);
   function ktivOnly() { var a = store.get('club-acct'); return !!(a && a.ktiv); }
   function clubOk() { var a = store.get('club-acct'); return !!(a && /^(aviram@a-h\.co\.il|orit@a-h\.co\.il|benheichal@gmail\.com)$/.test(String(a.email || '').toLowerCase())); }
