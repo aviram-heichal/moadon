@@ -202,6 +202,35 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
  .kmain .kparts i{flex:none;width:42px;height:42px;font-size:18px}
  .kmain #t-dup{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}.kmain #t-dup>.ktkh,.kmain #t-dup>.kshare{grid-column:1/-1}.kmain #t-dup>.kchk,.kmain #t-dup>.kres{margin:0}
 }
+/* 📐 4.12 (אבירם, חוק קבוע): "מסך אחד" בדף הבית של הקורס. כותרת אחת קטנה, תפריט בשורה אחת בטלפון, הסרטון גלוי בלי גלילה */
+.ktivmode .wrap{gap:8px}
+.ktivmode .hero{padding:6px 12px!important;gap:10px}.ktivmode .hero .logo{width:36px!important;height:36px!important}.ktivmode .hero h1{font-size:clamp(19px,2.4vw,24px)!important}
+.ktivmode .card.kwide .kmain{padding-top:10px}
+.kintro0{padding:10px 12px;margin:4px 0;gap:8px}.ki0t{font-size:clamp(18px,2.1vw,22px)}
+.kintro0 video{max-height:calc(100vh - 230px);width:auto;max-width:100%}
+.ksbrand .kslogo{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px #e6bb52;float:right;margin-inline-end:10px}
+@media (max-width:899px){
+ .kwide .ktop{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 8px;margin:0 -4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .kwide .ktb{font-size:14px;padding:6px 11px;white-space:nowrap;flex:none}
+ .kwide .ktb.kclubb small{display:none}
+ .kwide .kside{padding:8px 10px 0}
+ .kmain{padding:6px 10px 18px;gap:10px}
+ .kmain>h2{font-size:22px;margin:2px 0}
+ .ktivmode .card{padding:14px 12px}
+ .ktivmode .card.kwide{padding:0}
+ .kintro0{border-width:2px;padding:8px}
+ .kintro0 video{max-height:none;width:100%}
+}
+@media (min-width:900px){
+ .wrap:has(> .card.kwide) .hero{display:none!important}
+ .wrap:has(> .card.kwide){padding-top:12px}
+ .kside{padding:16px 14px;gap:12px}
+ .kside .ktop{gap:6px}
+ .kside .ktb{font-size:17px;padding:9px 14px}
+ .ksbrand b{font-size:21px!important}.ksbrand small{font-size:14px!important}
+ .kmain{padding:16px 28px 26px;gap:12px}
+ .kmain>h2{font-size:26px}
+}
 </style>
 <!-- 📚 28.11 (אבירם): במעבר בין מסכים של המועדון (?c=) לא מראים את מסך הכניסה, רק רקע נקי וסימן טעינה. מסך הכניסה חוזר רק כשבאמת צריך להתחבר -->
 <script>if(/[?&]c=[\w\/-]+/.test(location.search)&&!/[#&]k=/.test(location.hash))document.documentElement.className+=' clubload';</script>
@@ -236,7 +265,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-ff65a7f3d3.bin","boker/p1":"c-2ede84aa29.bin","boker/p2":"c-264c12b073.bin","boker/p3":"c-f6fd764ab4.bin","boker/p4":"c-115d5868d5.bin","boker/p5":"c-8f93fd976f.bin","home":"c-00a31fddce.bin","ktiv/grab":"c-3fc2758eed.bin","ktiv/p1":"c-b43fe275fa.bin","ktiv/p2":"c-7c96490276.bin","ktiv/p3":"c-0b5cccd3ca.bin","ktiv/p4":"c-1fcf0c4b14.bin","ktiv/p5":"c-28afff0db2.bin","ktiv/p6":"c-2cd5d5db50.bin","ktiv/p7":"c-26c280d993.bin","ktiv/print":"c-4cd117dbc1.bin","ktiv/tool":"c-e6425b99f6.bin","lib":"c-fe3b5ef646.bin","mahsom/p1":"c-a8583ab4b8.bin","mahsom/p2":"c-a48404fcaa.bin","mahsom/p3":"c-e41a8f0140.bin","morah/p1":"c-0679fb965c.bin","morah/p2":"c-7a6284526d.bin","morah/p3":"c-587e202c2a.bin","morah/p4":"c-0e150623a6.bin","p1":"c-b5d8418c89.bin","p2":"c-7f21cfc5e4.bin","p3":"c-de748fd5dd.bin","p4":"c-73756b62b9.bin","p5":"c-4186654c9c.bin"};
+  var CBIN = {"all":"c-ff65a7f3d3.bin","boker/p1":"c-2ede84aa29.bin","boker/p2":"c-264c12b073.bin","boker/p3":"c-f6fd764ab4.bin","boker/p4":"c-115d5868d5.bin","boker/p5":"c-8f93fd976f.bin","home":"c-00a31fddce.bin","ktiv/grab":"c-3fc2758eed.bin","ktiv/p1":"c-ac23f89aab.bin","ktiv/p2":"c-881575a5f3.bin","ktiv/p3":"c-10417066f6.bin","ktiv/p4":"c-99f7fb311a.bin","ktiv/p5":"c-df907251fb.bin","ktiv/p6":"c-5bba9d68a2.bin","ktiv/p7":"c-763653ebd6.bin","ktiv/print":"c-4cd117dbc1.bin","ktiv/tool":"c-e6425b99f6.bin","lib":"c-fe3b5ef646.bin","mahsom/p1":"c-a8583ab4b8.bin","mahsom/p2":"c-a48404fcaa.bin","mahsom/p3":"c-e41a8f0140.bin","morah/p1":"c-0679fb965c.bin","morah/p2":"c-7a6284526d.bin","morah/p3":"c-587e202c2a.bin","morah/p4":"c-0e150623a6.bin","p1":"c-b5d8418c89.bin","p2":"c-7f21cfc5e4.bin","p3":"c-de748fd5dd.bin","p4":"c-73756b62b9.bin","p5":"c-4186654c9c.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
@@ -479,7 +508,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     var foot = '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p><p class="kcopy">© 2026 כל הזכויות שמורות לאבירם היכל - העוצמה בחינוך</p>';
     // 🖥️ 2.12 (אבירם): "הקורס על כל המסך, כמו המועדון החדש": במחשב תפריט צד קבוע + מסך תוכן רחב. בטלפון: תפריט עליון ותוכן ברוחב מלא
     if (kidsOk(v)) { card.className = 'card ktivhome kwide';
-      card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><b>✍️ מחסלים את שגיאות הכתיב</b><small>הקורס שלכם, חלק אחרי חלק</small></div>' + top +
+      card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><img class="kslogo" src="r/club-logo.png" alt=""><b>✍️ מחסלים את שגיאות הכתיב</b><small>הקורס שלכם, חלק אחרי חלק</small></div>' + top +
         '<div class="ksfoot">' + foot + '</div></aside><section class="kmain">' + h.split(top).join('') + '<div class="kphfoot">' + foot.replace('id="kOut"', 'id="kOut2"') + '</div></section>';
     } else card.innerHTML = h + foot;
     function showKids() { var box = document.getElementById('kKids'); if (!box) return;
