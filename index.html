@@ -158,6 +158,25 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .who2 button:hover { border-color: var(--gold) }
 .who2 i { font-style: normal; font-size: 40px }
 .bye { font-size: 18px }
+/* 4.12: איך הילד מתקדם, שאלות, מועדון, הקישור האישי של הילד, ברקוד */
+.kpg{background:#fff;border:2px solid #e3e6ee;border-radius:18px;padding:16px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.kpgt{font-size:22px}.kpgl{margin:0;font-size:17px}
+.kpgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpgs span{background:#f4f6fb;border-radius:14px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.3}.kpgs b{display:block;font-size:28px;color:#13294b}
+.kpgg{background:#fbfcff;border:1px solid #e3e6ee;border-radius:14px;padding:8px}.kpgg small{color:#56607a}.kline{width:100%;height:auto;display:block}
+.kfaq details{background:#fff;border:2px solid #e3e6ee;border-radius:14px;padding:12px 14px;margin:8px 0}.kfaq summary{font-weight:800;font-size:18px;cursor:pointer}.kfaq p{margin:8px 0 0;line-height:1.7}
+.kclub{background:linear-gradient(180deg,#fff8e6,#fff);border:3px solid #e0b23a;border-radius:20px;padding:20px;text-align:center}.kclub h2{line-height:1.3}
+.kclubl{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:10px;text-align:right}.kclubl li{background:#fff;border:2px solid #f0dfae;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column}.kclubl span{color:#55637a;font-size:16px}
+.ktb.kclubb{border-color:#e0b23a;background:#fff8e6}.ktb.kclubb small{display:block;font-weight:600;font-size:13px}
+.kside .ktb.kclubb{background:rgba(226,183,78,.18);border-color:#e2b74e}
+.klk{background:#f7f8fc;border:2px dashed #d5dbe8;border-radius:18px;padding:12px;margin:-4px 0 18px;display:flex;flex-direction:column;gap:8px}
+.kqrb{margin:0;font-size:20px;background:#13294b;box-shadow:0 5px 0 #0a1830}.kqrb[disabled]{opacity:.55}
+.kbtn2{font:inherit;font-weight:800;font-size:17px;background:#fff;border:2px solid #d5dbe8;border-radius:14px;padding:10px 12px;color:#14203d;cursor:pointer}.kbtn2 small{display:block;font-weight:600;font-size:14px;color:#55637a}
+.klkd summary{cursor:pointer;font-weight:700;font-size:16px;color:#14203d}.klkd[open]{display:flex;flex-direction:column;gap:8px}
+.klkin{width:100%;box-sizing:border-box;font:14px/1.4 monospace;padding:8px;border:2px solid #d5dbe8;border-radius:10px;background:#fff;color:#14203d;text-align:left}
+.klkb{display:flex;flex-wrap:wrap;gap:8px}.klkb button{font:inherit;font-weight:700;font-size:16px;background:#fff;border:2px solid #d5dbe8;border-radius:999px;padding:9px 14px;cursor:pointer;color:#14203d}
+.kqrov{position:fixed;inset:0;background:rgba(10,20,40,.72);z-index:9999;display:grid;place-items:center;padding:14px}
+.kqrbox{background:#fff;border-radius:22px;padding:20px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;gap:10px}.kqrt{font-size:22px}
+.kqrc{width:min(78vw,330px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}.kqrc svg{width:100%;height:100%}
 /* 🖥️ 2.12 קורס הכתיב על כל המסך (כמו המועדון): תפריט צד במחשב, תפריט עליון בטלפון */
 .wrap:has(> .card.kwide){max-width:1280px}
 .card.kwide{padding:0;gap:0;overflow:hidden}
@@ -217,12 +236,12 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-ff65a7f3d3.bin","boker/p1":"c-2ede84aa29.bin","boker/p2":"c-264c12b073.bin","boker/p3":"c-f6fd764ab4.bin","boker/p4":"c-115d5868d5.bin","boker/p5":"c-8f93fd976f.bin","home":"c-00a31fddce.bin","ktiv/grab":"c-3fc2758eed.bin","ktiv/p1":"c-5b214d7b25.bin","ktiv/p2":"c-a9e3e7fa92.bin","ktiv/p3":"c-2eb1c5ab68.bin","ktiv/p4":"c-7ce9c91b20.bin","ktiv/p5":"c-ac34fd8a30.bin","ktiv/p6":"c-2f1947463c.bin","ktiv/p7":"c-b51c8cfeed.bin","ktiv/print":"c-4cd117dbc1.bin","ktiv/tool":"c-e6425b99f6.bin","lib":"c-fe3b5ef646.bin","mahsom/p1":"c-a8583ab4b8.bin","mahsom/p2":"c-a48404fcaa.bin","mahsom/p3":"c-e41a8f0140.bin","morah/p1":"c-0679fb965c.bin","morah/p2":"c-7a6284526d.bin","morah/p3":"c-587e202c2a.bin","morah/p4":"c-0e150623a6.bin","p1":"c-b5d8418c89.bin","p2":"c-7f21cfc5e4.bin","p3":"c-de748fd5dd.bin","p4":"c-73756b62b9.bin","p5":"c-4186654c9c.bin"};
+  var CBIN = {"all":"c-ff65a7f3d3.bin","boker/p1":"c-2ede84aa29.bin","boker/p2":"c-264c12b073.bin","boker/p3":"c-f6fd764ab4.bin","boker/p4":"c-115d5868d5.bin","boker/p5":"c-8f93fd976f.bin","home":"c-00a31fddce.bin","ktiv/grab":"c-3fc2758eed.bin","ktiv/p1":"c-b43fe275fa.bin","ktiv/p2":"c-7c96490276.bin","ktiv/p3":"c-0b5cccd3ca.bin","ktiv/p4":"c-1fcf0c4b14.bin","ktiv/p5":"c-28afff0db2.bin","ktiv/p6":"c-2cd5d5db50.bin","ktiv/p7":"c-26c280d993.bin","ktiv/print":"c-4cd117dbc1.bin","ktiv/tool":"c-e6425b99f6.bin","lib":"c-fe3b5ef646.bin","mahsom/p1":"c-a8583ab4b8.bin","mahsom/p2":"c-a48404fcaa.bin","mahsom/p3":"c-e41a8f0140.bin","morah/p1":"c-0679fb965c.bin","morah/p2":"c-7a6284526d.bin","morah/p3":"c-587e202c2a.bin","morah/p4":"c-0e150623a6.bin","p1":"c-b5d8418c89.bin","p2":"c-7f21cfc5e4.bin","p3":"c-de748fd5dd.bin","p4":"c-73756b62b9.bin","p5":"c-4186654c9c.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
   // רוכש הקורס בלבד (acct.ktiv) רואה רק את הקורס. כל מי שמחובר (מנוי/מורה/בודק) יכול לפתוח אותו.
-  var KTIV_PARTS = [{"t":"🎁 בונוס חשוב לפני שמתחילים: שכפול","min":"12 דק'"},{"t":"העתקה מהלוח בלי שגיאות","min":"16 דק'"},{"t":"מילים שלא הובנו","min":"15 דק'"},{"t":"מחברת המילים","min":"11 דק'"},{"t":"\"ביצפר\" במקום \"בית ספר\", וסוגי מילים","min":"7 דק'"},{"t":"תבניות: אותיות איתן והתפעל","min":"16 דק'"},{"t":"משפחות מילים, וסיכום","min":"11 דק'"}];
+  var KTIV_PARTS = [{"t":"🎁 בונוס חשוב לפני שמתחילים: שכפול","min":"11 דק'"},{"t":"העתקה מהלוח בלי שגיאות","min":"16 דק'"},{"t":"מילים שלא הובנו","min":"15 דק'"},{"t":"מחברת המילים","min":"11 דק'"},{"t":"\"ביצפר\" במקום \"בית ספר\", וסוגי מילים","min":"7 דק'"},{"t":"תבניות: אותיות איתן והתפעל","min":"16 דק'"},{"t":"משפחות מילים, וסיכום","min":"11 דק'"}];
   var ktivPage = /^ktiv(\/|$)/.test(clubPage);
   function ktivOnly() { var a = store.get('club-acct'); return !!(a && a.ktiv); }
   function clubOk() { var a = store.get('club-acct'); return !!(a && /^(aviram@a-h\.co\.il|orit@a-h\.co\.il|benheichal@gmail\.com)$/.test(String(a.email || '').toLowerCase())); }
@@ -240,7 +259,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   if (/^__/.test(KTIV_VID)) KTIV_VID = '';
   var KK = 'ktiv-kids-v1';
   function kGet() { var v = store.get(KK); if (!v || !Array.isArray(v.kids)) v = { kids: [], flow: {} }; v.flow = v.flow || {}; return v; }
-  function kSet(v) { store.set(KK, v); var k = v.kids[0]; if (k) store.set('club-family-kid-v1', { name: k.name, g: k.g === 'g' ? 'f' : 'm' }); }
+  function kSet(v) { store.set(KK, v); if (typeof kPush === 'function') kPush(); var k = v.kids[0]; if (k) store.set('club-family-kid-v1', { name: k.name, g: k.g === 'g' ? 'f' : 'm' }); }
   function kidSt(id) { return store.get(id === '1' ? 'ktiv-kid-v1' : 'ktiv-kid-v1:' + id) || {}; }
   function kDay() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function partPassed(n) { var v = store.get('club-ktiv-p' + n + '-family-v1'); if (!v || !v.m) return false; for (var id in v.m) { var s = v.m[id]; if (s && (s.done || s.maxStep >= 2)) return true; } return false; }
@@ -270,12 +289,64 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function ktivAllowed(page) { var v = kGet(), m = page.match(/^ktiv\/p(\d)$/); if (m) return partOpen(v, +m[1]); return kidsOk(v); }
   var KTASKS = {"p2":{"t":"תרגיל הלוח: מעתיקים מילה שלמה","steps":["כותבים על לוח, או על דף שתלוי על הקיר, משפט קצר. למשל: \"הכלב הקטן רץ לגינה\".","אומרים לילד: \"קוראים מילה שלמה, ורק אז כותבים אותה.\"","אחרי כל מילה: אצבע על הדף, מסתכלים שוב בלוח, וממשיכים מהאצבע.","בודקים יחד: יש רווחים? אין שגיאות? הצליח, אז בפעם הבאה משפט קצת יותר ארוך."]},"p3":{"t":"מלמדים מילה אחת ב-4 צעדים","steps":["בוחרים מילה שהילד מתבלבל בה, למשל \"אם\", ונותנים הגדרה פשוטה: \"אם = אולי, בתנאי ש...\".","הילד חוזר על ההגדרה במילים שלו.","נותנים 2 דוגמאות, ואז הילד ממציא דוגמאות משלו. אפשר לעזור עם חצי משפט.","כותבים במחברת: איך כותבים נכון (אם) ואיך לא נכון (עם)."]},"p4":{"t":"פותחים את מחברת המילים","steps":["פותחים מחברת חדשה, ושמים לה שם: \"המילון של\" והשם של הילד.","מילה ראשונה: הגדרה פשוטה, וציור או תמונה שלה.","הילד כותב 5-6 משפטים עם המילה.","בסוף העמוד: איך כותבים נכון, ואיך לא נכון. וביום שישי, הכתבה קצרה על מילות השבוע."]},"p5":{"t":"הכתבה קצרה של סוג מילים אחד","steps":["בוחרים סוג מילים אחד. למשל: מילים \"רטובות\" כותבים עם ט (טיפה, מטר, טל, רטוב).","מספרים לילד את הטריק.","הכתבה של 5 מילים מהסוג הזה, ובודקים יחד.","שואלים: \"מילים רטובות כותבים עם...?\". בשבוע הבא: סוג חדש."]},"p6":{"t":"הכתבה קצרה של תבנית אחת","steps":["בוחרים תבנית אחת. למשל: אני = א (אני אשמור), הוא = י (הוא ישמור).","הכתבה של 5 מילים בתבנית הזאת.","בודקים יחד, ומחמיאים על כל מילה נכונה.","מילה שיצאה לא נכון? כותבים אותה שוב, נכון, ליד הלא נכונה."]},"p7":{"t":"משפחת מילים והכתבה שבועית","steps":["בוחרים שורש אחד. למשל כ.ת.ב: כתב, מכתב, כתיבה, הכתבה.","הילד מחפש עוד מילים מאותה משפחה.","כל מילה שנכתבה לא נכון נכנסת למחברת המילים.","ביום שישי: הכתבה קצרה על כל מילות השבוע. ככה ממשיכים כל שבוע."]}};
   var KTAB = 'course';
+  // 💾 4.12 (אבירם): "ההתקדמות נשמרת בחשבון, אותו מצב בכל מכשיר". מה שבמכשיר = עותק מהיר (וגיבוי כשאין רשת).
+  // שולחים לשרת את מה שיש כאן (ktivState), השרת ממזג עם מה ששמור (אף פעם לא מוחק התקדמות) ומחזיר מצב אחד, שנכתב כאן.
+  var KPN = 7, kSynced = false;
+  function kLocal() { var v = kGet(), parts = {}; for (var n = 1; n <= KPN; n++) { var p = store.get('club-ktiv-p' + n + '-family-v1'); if (p && p.m) parts[n] = p; } return { kids: v.kids, cur: v.cur, kAt: v.kAt || 0, flow: v.flow, parts: parts }; }
+  function kApply(st) { var v = kGet(); if (st.kids && st.kids.length) { v.kids = st.kids; v.cur = st.cur || (st.kids[0] || {}).id; } v.kAt = st.kAt || v.kAt || 0; v.flow = st.flow || v.flow || {};
+    store.set(KK, v); var k = v.kids[0]; if (k) store.set('club-family-kid-v1', { name: k.name, g: k.g === 'g' ? 'f' : 'm' });
+    for (var n in (st.parts || {})) store.set('club-ktiv-p' + n + '-family-v1', st.parts[n]); }
+  function parentAcct() { var a = store.get('club-acct'); return a && a.t && !a.kidOnly ? a : null; }
+  function kSync(ms) { var a = parentAcct(); if (!a) return Promise.resolve(false);
+    var sent = JSON.stringify(kLocal());
+    var p = (kdP || Promise.resolve()).then(function () { return post({ a: 'ktivState', t: a.t, st: JSON.parse(sent) }); }).then(function (r) {
+      if (!r || !r.ok || !r.st) return false;
+      if (JSON.stringify(kLocal()) !== sent) { kPush(); return false; } // השתנה משהו בזמן השליחה: שולחים שוב
+      kApply(r.st); return JSON.stringify(kLocal()) !== sent; }).catch(function () { return false; });
+    return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(false); }, ms || 9000); })]); }
+  var kPushT = 0; function kPush() { clearTimeout(kPushT); kPushT = setTimeout(function () { kSync(); }, 1200); }
+  // משימה שסומנה / בוטלה: זמן חיובי = עשינו, שלילי = "לסמן שעוד לא" (ככה המיזוג יודע מה נעשה אחרון). תאריך ישן (טקסט) = עשינו
+  function tIsDone(x) { return typeof x === 'number' ? x > 0 : !!x; }
+  // ✅ 4.12: "עשינו" מתוך המייל (?c=ktiv&kd=...): מסמנים בחשבון, ובדף מופיעה שורה קטנה
+  var KD = (location.search.match(/[?&]kd=([\w.-]{10,200})/) || [])[1], kdP = null;
+  if (KD) { kdP = post({ a: 'ktivDone', kd: KD }).then(function (r) { if (r && r.ok) store.set('ktiv-flash', '✅ מעולה! סימנו בקורס שעשיתם את המשימה'); }).catch(function () {});
+    (function () { var id = KD.split('.')[0], v = kGet(); if (/^p\d$/.test(id) && v.kids.length) { v.flow.tdone = v.flow.tdone || {}; v.flow.tdone[id] = Date.now(); store.set(KK, v); } })(); }
+  // 🔗 4.12 (אבירם): קישור אישי לכל ילד = רק התרגול של הילד, בלי קורס ובלי סיסמה. ?c=ktiv/tool&kt=<קישור>
+  // במכשיר של הילד: club-acct = {t:'kt_'+קישור, kidOnly} (כך האפליקציה של הילד, גם app2, שולחת את הדיווחים לאותו חשבון), ktiv-kidsess = המפתח + פרטי הילד.
+  var KTQ = (location.search.match(/[?&]kt=([0-9a-f]{30,60})/) || [])[1] || '';
+  var KSESS = store.get('ktiv-kidsess');
+  if (KTQ && KSESS && KSESS.kt !== KTQ) KSESS = null;
+  var ktivTool = /^ktiv\/(tool|grab|print)$/.test(clubPage);
+  // 🧒 4.12 (אבירם): "מעבירים לנועה" = מצב ילד במכשיר של ההורה. רק התרגול של הילד. חזרה להורה = לחיצה ארוכה (2 שניות) על "🔒 להורה"
+  var KMODE = store.get('ktiv-kidmode');
+  var KMODE_BAR = function (R) { return '<div id="kmBar" style="position:fixed;bottom:12px;left:12px;z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Rubik,Arial,sans-serif;direction:rtl">' +
+    '<button type="button" id="kmBtn" style="position:relative;overflow:hidden;background:#13294b;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:9px 16px;font:700 15px Rubik,Arial,sans-serif;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none">' +
+    '<span id="kmFill" style="position:absolute;inset:0;width:0;background:#c9a227;opacity:.55;transition:none"></span><span style="position:relative">🔒 להורה</span></button>' +
+    '<small style="background:#fffbe9;color:#13294b;border-radius:8px;padding:2px 8px;font-size:12px">לחיצה ארוכה = חזרה להורה</small></div>' +
+    '<script>(function(){var b=document.getElementById("kmBtn"),f=document.getElementById("kmFill"),t=0,s=0,raf=0;' +
+    'function stop(){clearTimeout(t);cancelAnimationFrame(raf);f.style.width="0"}' +
+    'function tick(){var p=Math.min(1,(Date.now()-s)/2000);f.style.width=(p*100)+"%";if(p<1)raf=requestAnimationFrame(tick)}' +
+    'function go(){try{localStorage.removeItem("ktiv-kidmode")}catch(e){}location.href=' + JSON.stringify(R + '?c=ktiv#practice') + '}' +
+    'b.addEventListener("pointerdown",function(e){e.preventDefault();s=Date.now();tick();t=setTimeout(go,2000)});' +
+    '["pointerup","pointerleave","pointercancel"].forEach(function(n){b.addEventListener(n,stop)});' +
+    'b.addEventListener("click",function(e){e.preventDefault()});b.addEventListener("contextmenu",function(e){e.preventDefault()})})();<\/script>'; };
+  // 📱 אייקון יפה במסך הבית (כתיב נכון): מניפסט + אייקון לאייפון, רק בדפי התרגול של הילד
+  function homeIconTags(R) {
+    var man = { name: 'כתיב נכון', short_name: 'כתיב נכון', start_url: location.href, scope: R, display: 'standalone', dir: 'rtl', lang: 'he', background_color: '#13294b', theme_color: '#13294b',
+      icons: [{ src: R + 'r/ktiv-icon-192.png', sizes: '192x192', type: 'image/png' }, { src: R + 'r/ktiv-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] };
+    return '<link rel="manifest" href="data:application/manifest+json,' + encodeURIComponent(JSON.stringify(man)) + '">' +
+      '<link rel="apple-touch-icon" href="' + R + 'r/ktiv-icon-180.png"><meta name="apple-mobile-web-app-title" content="כתיב נכון"><meta name="application-name" content="כתיב נכון"><meta name="theme-color" content="#13294b">';
+  }
   function ktivFresh() { try { if (!/[?&]fresh=1/.test(location.search)) return; Object.keys(localStorage).forEach(function (k) { if (/^(club-ktiv-|ktiv-kids-v1|ktiv-kid-v1)/.test(k)) localStorage.removeItem(k); }); } catch (e) {} }
   function ktivHome() { unhide(); ktivFresh();
+    // 💾 4.12: פעם אחת בכל טעינה: מיזוג עם החשבון. מכשיר חדש (אין כאן ילדים) מחכה לחשבון לפני שמציירים
+    if (!kSynced && parentAcct()) { kSynced = true;
+      if (!kidsOk(kGet())) { loading('פותחים את הקורס שלכם...'); return kSync(9000).then(function () { return ktivHome(); }); }
+      kSync().then(function (ch) { if (ch && card.classList.contains('ktivhome')) { var y = window.scrollY; ktivHome(); window.scrollTo(0, y); } }); }
     var R = location.href.split(/[?#]/)[0];
-    if (/#tasks/.test(location.hash)) KTAB = 'tasks'; else if (/#kids/.test(location.hash)) KTAB = 'kids'; else if (/#practice/.test(location.hash)) KTAB = 'practice'; else if (/#intro/.test(location.hash)) KTAB = 'intro';
-    document.title = 'מחסלים שגיאות כתיב · אבירם היכל';
-    heroSay('מחסלים שגיאות כתיב', 'הקורס שלכם, חלק אחרי חלק');
+    if (/#progress/.test(location.hash)) KTAB = 'progress'; else if (/#faq/.test(location.hash)) KTAB = 'faq'; else if (/#club/.test(location.hash)) KTAB = 'club'; else if (/#tasks/.test(location.hash)) KTAB = 'tasks'; else if (/#kids/.test(location.hash)) KTAB = 'kids'; else if (/#practice/.test(location.hash)) KTAB = 'practice'; else if (/#intro/.test(location.hash)) KTAB = 'intro';
+    document.title = 'מחסלים את שגיאות הכתיב · אבירם היכל';
+    heroSay('מחסלים את שגיאות הכתיב', 'הקורס שלכם, חלק אחרי חלק');
     if (location.search !== '?c=ktiv' || location.hash) history.replaceState(null, '', R + '?c=ktiv');
     card.className = 'card ktivhome'; document.documentElement.classList.add('ktivmode'); (function () { var hh = document.querySelector('.hero'); if (hh && !hh.dataset.home) { hh.dataset.home = 1; hh.style.cursor = 'pointer'; hh.title = 'לדף הבית של הקורס'; hh.onclick = function () { KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); }; } })();
     var v = kGet(), kids = v.kids, KN = ['', "א'", "ב'", "ג'", "ד'", "ה'", "ו'"], HOME = R + '?c=ktiv', mail = (store.get('club-acct') || {}).email || '';
@@ -287,7 +358,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     function dupTaskDone() { return kids.length && kids.every(function (k) { return chkDone(v, k.id); }); }
     var TASKS = [];
     if (partPassed(1)) TASKS.push({ id: 'dup', p: 1, t: '🔍 בדיקת שכפול של דקה עם ' + kids.map(function (k) { return k.name; }).join(' ו'), done: dupTaskDone() });
-    for (var n = 2; n <= NP; n++) if (partPassed(n)) TASKS.push({ id: 'p' + n, p: n, t: '📋 ' + (KTASKS['p' + n] ? KTASKS['p' + n].t : 'המשימה של חלק ' + n), steps: (KTASKS['p' + n] || {}).steps || [], done: !!(v.flow.tdone || {})['p' + n] });
+    for (var n = 2; n <= NP; n++) if (partPassed(n)) TASKS.push({ id: 'p' + n, p: n, t: '📋 ' + (KTASKS['p' + n] ? KTASKS['p' + n].t : 'המשימה של חלק ' + n), steps: (KTASKS['p' + n] || {}).steps || [], done: tIsDone((v.flow.tdone || {})['p' + n]) });
     var openT = TASKS.filter(function (x) { return !x.done; }).length;
     // 📧 משימה חדשה = מייל מסודר להורה (פעם אחת לכל משימה; בענן: task.gs, מצב בדיקה עד אישור אבירם)
     (function () { var a = store.get('club-acct'); if (!a || !a.t) return; v.flow.mailed = v.flow.mailed || {};
@@ -308,16 +379,24 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
           '<span class="kpl">מה עכשיו? מערכת התרגול של ' + esc(k.name) + ' מוסיפה לבד משחק זיכרון קצר בכל יום תרגול 🎁. ובנוסף, כמה דקות ביום יחד איתכם:</span>' +
           '<ol class="kplan">' + DUP_PLAN.filter(function (p) { return !p.go; }).map(function (p) { return '<li><b>' + p.e + ' ' + p.t + '</b><span>' + p.d + '</span></li>'; }).join('') + '</ol>' +
           '<span class="kn">אחרי שבוע בודקים שוב.</span><button class="klink" type="button" data-again="' + esc(k.id) + '">🔍 לבדוק שוב</button></div>'; }
-    function shareText() { return 'בדיקת שכפול עם הילד (דקה אחת)\n\nאומרים לילד: "אני אגיד 3 מספרים, ואתה תחזור אחריי בדיוק."\nאומרים כל שורה פעם אחת:\n1) 20, 80, 60\n2) 20, 82, 40\n3) 24, 32, 53\n\nחזר על השלוש בלי לבלבל = הכל תקין.\nהתבלבל או ביקש "עוד פעם" = מחזקים את הזיכרון.\n\nמסמנים את התוצאה בקורס, בתפריט "המשימות שלי": ' + HOME; }
-    function shareRow() { var sub = 'מחסלים שגיאות כתיב: המשימה עם הילד';
+    function shareText() { // 4.12: בלשון של כל ילד (בן / בת)
+      return 'בדיקת שכפול של דקה\n\nאומרים כל שורה פעם אחת, ולא חוזרים עליה:\n1) 20, 80, 60\n2) 20, 82, 40\n3) 24, 32, 53\n\n' +
+        kids.map(function (k) { return 'אומרים ל' + k.name + ': "אני אגיד 3 מספרים, ו' + KG(k, 'אתה תחזור', 'את תחזרי') + ' אחריי בדיוק."\n' +
+          KG(k, 'חזר', 'חזרה') + ' על השלוש בלי לבלבל = הכל תקין.\n' + KG(k, 'התבלבל או ביקש', 'התבלבלה או ביקשה') + ' "עוד פעם" = מחזקים את הזיכרון.'; }).join('\n\n') +
+        '\n\nמסמנים את התוצאה בקורס, בתפריט "המשימות שלי": ' + HOME; }
+    function shareRow() { var sub = 'מחסלים את שגיאות הכתיב: המשימה עם הילד';
       return '<div class="kshare"><a class="kshb" href="mailto:' + esc(mail) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(shareText()) + '">📧 לשלוח לי את המשימה למייל</a>' +
         '<a class="kshb" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(sub + '\n\n' + shareText()) + '">📱 לשלוח לי לווטסאפ</a></div>'; }
     // ---- תפריט עליון ----
+    var clubShow = !!(store.get('club-acct') || {}).ktiv; // ⭐ 4.12: רק לרוכשי הקורס שעוד לא במועדון
     var top = '<div class="ktop">' +
       '<button type="button" class="ktb' + (KTAB === 'course' ? ' on' : '') + '" data-tab="course">📚 הקורס</button>' +
       '<button type="button" class="ktb' + (KTAB === 'tasks' ? ' on' : '') + '" data-tab="tasks">📋 המשימות שלי' + (openT ? ' <i>' + openT + '</i>' : '') + '</button>' +
       '<button type="button" class="ktb' + (KTAB === 'practice' ? ' on' : '') + '" data-tab="practice">🧒 תרגולים לילד</button>' +
-      '<button type="button" class="ktb' + (KTAB === 'kids' ? ' on' : '') + '" data-tab="kids">👨‍👩‍👧 הילדים</button></div>';
+      '<button type="button" class="ktb' + (KTAB === 'progress' ? ' on' : '') + '" data-tab="progress">📊 איך הילד מתקדם</button>' +
+      '<button type="button" class="ktb' + (KTAB === 'kids' ? ' on' : '') + '" data-tab="kids">👨‍👩‍👧 הילדים</button>' +
+      '<button type="button" class="ktb' + (KTAB === 'faq' ? ' on' : '') + '" data-tab="faq">❓ שאלות</button>' +
+      (clubShow ? '<button type="button" class="ktb kclubb' + (KTAB === 'club' ? ' on' : '') + '" data-tab="club">⭐ הצטרפו למועדון שלנו<small>עם כל התכנים להורים</small></button>' : '') + '</div>';
     var h = '';
     // 👋 2.12 (אבירם): סרטון הפתיחה ראשון - מאיפה ההדרכה (מועדון ההורים), מי האנשים בהקלטות, ומה הקורס. היה חבוי בתוך חלק 1
     function introBox(big) { var vu = R + 'v/club/ktiv/p1/ktiv-1a.mp4', pu = R + 'v/club/ktiv/p1/ktiv-1a.jpg';
@@ -334,9 +413,10 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       h = top + introBox(true) + '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else if (KTAB === 'course') {
       var pct = Math.round(passed / NP * 100);
-      h = top + '<h2>📚 הקורס שלכם</h2><p class="muted klead">לומדים חלק אחרי חלק, בקצב שלכם. כל חלק נפתח אחרי הקודם.</p>' +
+      var fl = store.get('ktiv-flash'); if (fl) store.del('ktiv-flash');
+      h = top + (fl ? '<p class="kres ok kflash"><b>' + esc(fl) + '</b></p>' : '') + '<h2>📚 הקורס שלכם</h2><p class="muted klead">לומדים חלק אחרי חלק, בקצב שלכם. כל חלק נפתח אחרי הקודם.</p>' +
         '<div class="kprog"><div><b>סיימתם ' + passed + ' מתוך ' + NP + ' חלקים</b></div><div class="kbar"><i style="width:' + pct + '%"></i></div></div>' +
-        (!v.flow.vintro ? '<button type="button" class="kgo kcont" data-tab="intro">▶ מתחילים: הקדמה חשובה<small>דקה אחת · מה הקורס, ומאיפה ההדרכה</small></button>' : nextPart ? '<a class="kgo kcont" href="' + R + '?c=ktiv/p' + nextPart + '">▶ ' + (passed ? 'ממשיכים' : 'מתחילים') + ': חלק ' + nextPart + '<small>' + esc(KTIV_PARTS[nextPart - 1].t) + ' · ' + esc(KTIV_PARTS[nextPart - 1].min) + '</small></a>' : '<p class="kres ok"><b>🏆 סיימתם את כל הקורס!</b></p>') +
+        (!v.flow.vintro ? '<button type="button" class="kgo kcont" data-tab="intro">▶ מתחילים: הקדמה חשובה<small>דקה אחת · מה הקורס, ומאיפה ההדרכה</small></button>' : nextPart ? '<a class="kgo kcont" href="' + R + '?c=ktiv/p' + nextPart + '">▶ ' + (passed ? 'ממשיכים' : 'מתחילים') + ': חלק ' + nextPart + '<small>' + esc(KTIV_PARTS[nextPart - 1].t) + ' · ' + esc(KTIV_PARTS[nextPart - 1].min) + '</small></a>' : '<p class="kres ok"><b>🏆 סיימתם את כל הקורס!</b>' + (clubShow ? '<span>רוצים עוד כלים כאלה? ⭐ <a href="#club" data-tab="club">מה עוד מחכה לכם במועדון שלנו</a></span>' : '') + '</p>') +
         (function () { var t = TASKS.filter(function (x) { return !x.done; })[0]; if (!t) return '';
           // 1.12 (אבירם): "בפעם הבאה שנכנס - מציין אם עשה את המשימות או לא". שאלה אחת פשוטה, ואפשר להמשיך ללמוד בכל מקרה
           if ((v.flow.seen || {})[t.id] && (v.flow.seen || {})[t.id] < kDay() && v.flow.snooze !== kDay())
@@ -365,19 +445,36 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       h = top + '<h2>🧒 תרגולים לילד</h2><p class="muted">לכל ילד יש מערכת תרגול משלו: 5 דקות ביום. המערכת בונה 6 ימי תרגול, וכשמסיימים, את 6 הימים הבאים. מתחילים בהכתבה קצרה לפי הכיתה.</p>' +
         kids.map(function (k) { var s = kidSt(k.id), n = (s.prog && s.prog.n) || 0, td = !!(s.prog && s.prog.last === kDay());
           return '<a class="kbig' + (td ? ' kdone' : '') + '" href="' + tool(k) + '">' + (s.diag ? (td ? '✅ ' : '⭐ ') : '▶ ') + 'התרגול של ' + esc(k.name) +
-            '<small>' + (!s.diag ? 'פעם ראשונה: הכתבה קצרה, ונבנית תוכנית' : td ? 'האימון של היום הושלם! מחר יום חדש 🎁' : 'יום ' + ((n % 6) + 1) + ' מתוך 6 · 5 דקות') + '</small></a>'; }).join('') +
+            '<small>' + (!s.diag ? 'פעם ראשונה: הכתבה קצרה, ונבנית תוכנית' : td ? 'האימון של היום הושלם! מחר יום חדש 🎁' : 'יום ' + ((n % 6) + 1) + ' מתוך 6 · 5 דקות') + '</small></a>' + kidLinkBox(k); }).join('') +
         (function () { var rh = Number((v.flow.rem || {}).h) || 0, HS = [7, 8, 14, 15, 16, 17, 18, 19, 20];
           return '<div class="krem"><b>⏰ תזכורת יומית לתרגול</b><span>באיזו שעה נוח לכם? נשלח מייל קצר, רק אם הילד עוד לא התאמן באותו יום.</span>' +
             '<div class="kremh">' + HS.map(function (h) { return '<button type="button" data-remh="' + h + '" aria-pressed="' + (rh === h) + '">' + h + ':00</button>'; }).join('') +
             '<button type="button" data-remh="0" aria-pressed="' + (!rh) + '">בלי תזכורת</button></div><small id="kRemMsg">' + (rh ? '✅ התזכורת נקבעה לשעה ' + rh + ':00 (לא בשבת ובחג)' : '') + '</small></div>'; })() +
         '<p class="kn">🎁 בתוך התרגול יש גם משחקי זיכרון, כבונוס.</p><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
+    } else if (KTAB === 'progress') {
+      h = top + '<h2>📊 איך הילד מתקדם</h2><p class="muted">מה כבר יודעים, על מה מתאמנים, וההתקדמות לאורך הזמן.</p><div id="kProg">' + progHTML() + '</div>' +
+        '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
+    } else if (KTAB === 'faq') {
+      h = top + '<h2>❓ שאלות</h2><div class="kfaq">' + KFAQ.map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div>' +
+        '<p class="kres"><b>לא מצאתם תשובה?</b><span>כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a>, ואנחנו עונים בכיף 💙</span></p>' +
+        '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
+    } else if (KTAB === 'club') {
+      h = top + '<div class="kclub"><h2>מה עוד אפשר ללמוד אצלנו?<br>מועדון הדור הבא! ⭐</h2>' +
+        '<p class="klead">מועדון ההורים שלנו: כל הכלים להורים, במקום אחד.</p>' +
+        '<ul class="kclubl"><li><b>📖 קריאה וחשבון</b><span>מחולל אימונים לילד, 5 דקות ביום, לפי הכיתה.</span></li>' +
+        '<li><b>👨‍👩‍👧 קורסים להורים</b><span>"לרצות ללמוד!", "המחסום הגדול ביותר בלימודים", "בוקר מנצח".</span></li>' +
+        '<li><b>🎥 הרצאות חדשות כל חודש</b><span>כלים מעשיים לבית, בלי מאבקים.</span></li>' +
+        '<li><b>💬 ליווי אישי</b><span>שואלים, ומקבלים תשובה מהצוות שלנו.</span></li></ul>' +
+        '<a class="kgo" href="' + KCLUB + '" target="_blank" rel="noopener">⭐ לפרטים ולהצטרפות למועדון ←</a>' +
+        '<p class="kn">ההצעה המיוחדת לרוכשי הקורס. הקורס שלכם נשאר פתוח לתמיד.</p></div>' +
+        '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else {
       h = top + '<h2>👨‍👩‍👧 הילדים</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     }
     var foot = '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p><p class="kcopy">© 2026 כל הזכויות שמורות לאבירם היכל - העוצמה בחינוך</p>';
     // 🖥️ 2.12 (אבירם): "הקורס על כל המסך, כמו המועדון החדש": במחשב תפריט צד קבוע + מסך תוכן רחב. בטלפון: תפריט עליון ותוכן ברוחב מלא
     if (kidsOk(v)) { card.className = 'card ktivhome kwide';
-      card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><b>✍️ מחסלים שגיאות כתיב</b><small>הקורס שלכם, חלק אחרי חלק</small></div>' + top +
+      card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><b>✍️ מחסלים את שגיאות הכתיב</b><small>הקורס שלכם, חלק אחרי חלק</small></div>' + top +
         '<div class="ksfoot">' + foot + '</div></aside><section class="kmain">' + h.split(top).join('') + '<div class="kphfoot">' + foot.replace('id="kOut"', 'id="kOut2"') + '</div></section>';
     } else card.innerHTML = h + foot;
     function showKids() { var box = document.getElementById('kKids'); if (!box) return;
@@ -399,27 +496,44 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         document.getElementById('kSave').onclick = function () {
           list.forEach(function (k) { k.name = String(k.name || '').trim(); });
           if (!list.every(function (k) { return k.name && k.g && k.k; })) { document.getElementById('kMsg').textContent = 'חסר משהו: לכל ילד צריך שם, בן או בת, וכיתה.'; return; }
-          v.kids = list; v.cur = list[0].id; kSet(v); KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); };
+          var first = !kidsOk(v); v.kids = list; v.cur = list[0].id; v.kAt = Date.now(); kSet(v);
+          KTAB = first && !v.flow.vintro ? 'intro' : 'course'; ktivHome(); window.scrollTo(0, 0); }; // 4.12: פעם ראשונה = ישר לסרטון הפתיחה (3 מסכים עד הסרטון)
       }
       paint();
     }
     showKids();
+    // 📊 איך הילד מתקדם: הנתונים מהחשבון (יומן התרגול), נטענים כשפותחים את המסך
+    if (KTAB === 'progress' && (!KPROG || KPROG.err)) { var pa = parentAcct(); KPROG = null;
+      if (pa) post({ a: 'ktivProg', t: pa.t }).then(function (r) { KPROG = r && r.ok ? r : { err: 1 }; }, function () { KPROG = { err: 1 }; }).then(function () { var b = document.getElementById('kProg'); if (b && KTAB === 'progress') b.innerHTML = progHTML(); });
+      else KPROG = { err: 1 }; }
+    // 🔗 הקישור האישי של כל ילד
+    if (KTAB === 'practice') {
+      var paintLinks = function () { if (KTAB !== 'practice') return; kids.forEach(function (k) { var el = card.querySelector('.klk[data-lk="' + k.id + '"]'); if (!el) return; var op = el.querySelector('details').open; el.outerHTML = kidLinkBox(k); var n = card.querySelector('.klk[data-lk="' + k.id + '"]'); if (op) n.querySelector('details').open = true; bindLinks(n, k); }); };
+      var bindLinks = function (el, k) {
+        el.querySelector('[data-qr]').onclick = function () { if (KLINKS[k.id]) qrShow(kidLinkUrl(KLINKS[k.id]), k.name); };
+        el.querySelector('[data-kmode]').onclick = function () { store.set('ktiv-kidmode', { id: k.id, name: k.name, g: k.g, at: Date.now() }); location.href = R + '?c=ktiv/tool&kid=' + encodeURIComponent(k.id); };
+        var cp = el.querySelector('[data-lkcopy]'); cp.onclick = function () { var u = kidLinkUrl(KLINKS[k.id]), inp = el.querySelector('.klkin');
+          (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { cp.textContent = '✅ הועתק'; }, function () { inp.select(); try { document.execCommand('copy'); cp.textContent = '✅ הועתק'; } catch (e) {} }); };
+        el.querySelector('[data-lkrenew]').onclick = function (e) { var b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'בטוח? הקישור הקודם יפסיק לעבוד. ללחוץ שוב לאישור'; return; }
+          b.textContent = 'רגע...'; kidLinks([k], k.id).then(paintLinks); }; };
+      kids.forEach(function (k) { var el = card.querySelector('.klk[data-lk="' + k.id + '"]'); if (el) bindLinks(el, k); });
+      kidLinks(kids).then(paintLinks); }
     card.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { KTAB = b.dataset.tab; ktivHome(); window.scrollTo(0, 0); }; });
     card.querySelectorAll('.kchk').forEach(function (box) { box.onclick = function (e) { var b = e.target.closest('button[data-r]'); if (!b) return;
-      var id = box.dataset.kid; v.flow.chk = v.flow.chk || {}; var c = v.flow.chk[id] || { r: [] }; c.r = c.r.slice(); c.r[+b.dataset.r] = +b.dataset.v;
+      var id = box.dataset.kid; v.flow.chk = v.flow.chk || {}; var c = v.flow.chk[id] || { r: [] }; c.r = c.r.slice(); c.r[+b.dataset.r] = +b.dataset.v; c.t = Date.now();
       if (c.r.length === 3 && c.r.every(function (x) { return x === 0 || x === 1; })) c.at = kDay();
       v.flow.chk[id] = c; kSet(v); var y = window.scrollY; ktivHome(); window.scrollTo(0, y); }; });
-    card.querySelectorAll('[data-again]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); v.flow.chk = v.flow.chk || {}; delete v.flow.chk[b.dataset.again]; kSet(v); ktivHome(); }; });
+    card.querySelectorAll('[data-again]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); v.flow.chk = v.flow.chk || {}; v.flow.chk[b.dataset.again] = { r: [], t: Date.now() }; kSet(v); ktivHome(); }; });
     // משימה שההורה ראה היום נשמרת, וממחר שואלים "עשיתם?"
     if (KTAB === 'tasks') { v.flow.seen = v.flow.seen || {}; var ch = false; TASKS.forEach(function (x) { if (!x.done && !v.flow.seen[x.id]) { v.flow.seen[x.id] = kDay(); ch = true; } }); if (ch) kSet(v); }
-    card.querySelectorAll('[data-tdone],[data-tundo]').forEach(function (b) { b.onclick = function () { v.flow.tdone = v.flow.tdone || {}; if (b.dataset.tdone) v.flow.tdone[b.dataset.tdone] = kDay(); else delete v.flow.tdone[b.dataset.tundo]; kSet(v); var y = window.scrollY; ktivHome(); window.scrollTo(0, y); }; });
+    card.querySelectorAll('[data-tdone],[data-tundo]').forEach(function (b) { b.onclick = function () { v.flow.tdone = v.flow.tdone || {}; if (b.dataset.tdone) v.flow.tdone[b.dataset.tdone] = Date.now(); else v.flow.tdone[b.dataset.tundo] = -Date.now(); kSet(v); var y = window.scrollY; ktivHome(); window.scrollTo(0, y); }; });
     var sz = document.getElementById('kSnooze'); if (sz) sz.onclick = function () { v.flow.snooze = kDay(); kSet(v); ktivHome(); };
     card.querySelectorAll('[data-remh]').forEach(function (b) { b.onclick = function () { var h = Number(b.dataset.remh) || 0, a = store.get('club-acct'), msg = document.getElementById('kRemMsg');
       card.querySelectorAll('[data-remh]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       if (msg) msg.textContent = 'שומרים...';
       if (!a || !a.t) { if (msg) msg.textContent = 'צריך להתחבר מחדש כדי לקבוע תזכורת'; return; }
       post({ a: 'ktivRemind', t: a.t, h: h, kids: kids.map(function (k) { return { id: k.id, name: k.name, g: k.g }; }) }).then(function (r) {
-        if (r && r.ok) { v.flow.rem = { h: h, at: kDay() }; kSet(v); if (msg) msg.textContent = h ? '✅ התזכורת נקבעה לשעה ' + h + ':00 (לא בשבת ובחג)' : '✅ בלי תזכורת יומית'; }
+        if (r && r.ok) { v.flow.rem = { h: h, at: kDay(), ts: Date.now() }; kSet(v); if (msg) msg.textContent = h ? '✅ התזכורת נקבעה לשעה ' + h + ':00 (לא בשבת ובחג)' : '✅ בלי תזכורת יומית'; }
         else if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }).catch(function () { if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }); }; });
     (function () { var b = document.getElementById('kIntroSeen'), vd = document.getElementById('kIntroVid'); if (!b) return;
       function seen() { v.flow.vintro = kDay(); kSet(v); }
@@ -430,6 +544,98 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
     return Promise.resolve();
   }
+  // ---------- 4.12: עזרים לדף הבית של הקורס ----------
+  var KCLUB = 'https://secure.cardcom.solutions/EA/EA5/sRn7YKlWfE6oOb1z8OWvYQ'; // ההצעה למועדון לרוכשי הקורס (קארדקום דף 24, כמו בדף התודה)
+  var KFAQ = [
+    ['😕 הילד לא רוצה לתרגל', 'מתחילים קטן: 5 דקות, באותה שעה בכל יום.<br>בפעמים הראשונות יושבים לידו, ומחמיאים על כל מילה נכונה.<br>כל יום שמסיימים = סקוויש חדש לאוסף 🧸, וזה עושה חשק לחזור.'],
+    ['📅 פספסנו כמה ימים', 'לא נורא בכלל 💛<br>התרגול ממשיך בדיוק מאיפה שעצרתם. לא מתחילים מחדש, ולא מפסידים כלום.'],
+    ['👨‍👩‍👧‍👦 יש לי יותר מ-2 ילדים', 'בקורס יש מקום ל-2 ילדים.<br>יש לכם עוד ילד? כתבו לנו ל-service@a-h.co.il, ונמצא פתרון.'],
+    ['📱 איך מוסיפים אייקון למסך הבית', '<b>באייפון:</b> פותחים את הקישור בספארי ← כפתור השיתוף ← "הוספה למסך הבית".<br><b>באנדרואיד:</b> פותחים בכרום ← 3 הנקודות ← "הוספה למסך הבית".<br><b>במחשב:</b> בכרום ← 3 הנקודות ← "שמירה ושיתוף" ← "יצירת קיצור דרך".<br>את הקישור האישי של הילד מוצאים ב"🧒 תרגולים לילד".'],
+    ['💻 התרגול על הטלפון או על המחשב?', 'גם וגם. הכי נוח: טאבלט או מחשב, כי המסך והמקלדת גדולים יותר.<br>כדאי שהילד יתאמן תמיד באותו מכשיר, עם הקישור האישי שלו. ככה התוכנית ממשיכה בדיוק מאיפה שעצר.'],
+    ['📝 יש הכתבה בבית הספר', 'מעולה! מוסיפים את המילים של ההכתבה בתרגול של הילד, ב"המילים שלנו".<br>המערכת מתרגלת אותן איתו, עד שהוא כותב אותן בלי שגיאות.'],
+    ['♾️ עד מתי הקורס פתוח לי?', 'לתמיד! 🎉<br>הקורס והתרגול פתוחים לכם לתמיד, ואפשר לחזור לכל חלק מתי שרוצים.'],
+    ['🔑 שכחתי סיסמה', 'במסך הכניסה לוחצים "שכחתי סיסמה, שלחו לי קוד למייל".<br>מקבלים קוד, בוחרים סיסמה חדשה, ונכנסים.']];
+  var KPROG = null, KLINKS = {};
+  function lineSVG(vals, a, b) { // 📈 גרף קו (חוק: תמיד קו, אף פעם לא עמודות)
+    var W = 320, H = 120, P = 18, mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals); if (mx === mn) { mx += 1; mn = Math.max(0, mn - 1); }
+    var pts = vals.map(function (v, i) { return [P + i * (W - 2 * P) / Math.max(1, vals.length - 1), H - P - (v - mn) * (H - 2 * P) / (mx - mn)]; });
+    return '<svg class="kline" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="גרף ההתקדמות"><line x1="' + P + '" y1="' + (H - P) + '" x2="' + (W - P) + '" y2="' + (H - P) + '" stroke="#d8dcea"/>' +
+      '<polyline fill="none" stroke="#13294b" stroke-width="3" stroke-linejoin="round" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' +
+      pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="#c9a227"/>'; }).join('') +
+      '<text x="' + (W - P) + '" y="' + (H - 3) + '" font-size="11" fill="#56607a" text-anchor="end">' + a + '</text><text x="' + P + '" y="' + (H - 3) + '" font-size="11" fill="#56607a">' + b + '</text>' +
+      '<text x="' + (pts[pts.length - 1][0] + 6) + '" y="' + (pts[pts.length - 1][1] - 6) + '" font-size="13" font-weight="700" fill="#13294b" text-anchor="end">' + vals[vals.length - 1] + '</text></svg>'; }
+  function progHTML() { var v = kGet(), R = location.href.split(/[?#]/)[0], club = !!(store.get('club-acct') || {}).ktiv;
+    if (!KPROG) return '<div class="load"><div class="spin" aria-hidden="true"></div><p>רגע, אוספים את הנתונים...</p></div>';
+    if (KPROG.err) return '<p class="kres"><b>לא הצלחנו לטעון עכשיו.</b><span>נסו שוב בעוד רגע.</span></p>';
+    var dm = function (d) { var p = String(d).split('-'); return +p[2] + '.' + +p[1]; };
+    return v.kids.map(function (k) { var d = (KPROG.kids || {})[k.id], g = k.g === 'g', nm = esc(k.name), tl = R + '?c=ktiv/tool&kid=' + encodeURIComponent(k.id);
+      if (!d || !d.days || !d.days.length) return '<div class="kpg"><b class="kpgt">' + (g ? '👧 ' : '👦 ') + nm + '</b><p>עוד אין נתונים.<br>אחרי האימון הראשון של ' + nm + ' יופיע כאן הכל.</p><a class="kshb" href="' + tl + '">▶ לתרגול של ' + nm + '</a></div>';
+      var L = d.days[d.days.length - 1], F = d.days.filter(function (x) { return x.first != null; })[0];
+      var first = L.first != null ? L.first : F ? F.first : null, last = L.last;
+      var ms = d.days.map(function (x) { return x.m; });
+      return '<div class="kpg"><b class="kpgt">' + (g ? '👧 ' : '👦 ') + nm + '</b>' +
+        '<div class="kpgs"><span><b>' + L.m + '</b>✅ מילים ש' + (g ? 'היא יודעת' : 'הוא יודע') + ' לכתוב נכון</span><span><b>' + L.p + '</b>🔁 מילים בתרגול</span><span><b>' + L.n + '</b>💪 צריכות עוד חיזוק</span></div>' +
+        '<p class="kpgl">📅 <b>' + (d.n === 1 ? 'יום תרגול אחד' : d.n + ' ימי תרגול') + '</b> · האחרון ב-' + dm(L.d) + '</p>' +
+        (last != null && first != null && last !== first ? '<p class="kpgl">📈 במבחן ההתקדמות: <b>מ-' + first + '% ל-' + last + '% נכון</b>. המטרה: 90%.</p>' : first != null ? '<p class="kpgl">📈 נקודת הפתיחה: <b>' + first + '% נכון</b>. המטרה: 90%. מבחן ההתקדמות נפתח לבד כל שבועיים.</p>' : '') +
+        (ms.length >= 2 ? '<div class="kpgg"><small>✅ מילים ש' + (g ? 'היא יודעת' : 'הוא יודע') + ', יום אחרי יום</small>' + lineSVG(ms, dm(d.days[0].d), dm(L.d)) + '</div>' : '') +
+        (L.weak ? '<p class="kpgl">🔁 מתאמנים עכשיו על: ' + esc(L.weak) + '</p>' : '') +
+        (d.n >= 30 ? '<p class="kres ok"><b>🎉 ' + nm + ' ' + (g ? 'התאמנה' : 'התאמן') + ' 30 ימים! כל הכבוד!</b>' + (club ? '<span>רוצים להמשיך לצמוח יחד? ⭐ <a href="' + R + '?c=ktiv#club">מה עוד מחכה לכם במועדון שלנו</a></span>' : '') + '</p>' : '') +
+        '<a class="klink" href="' + tl + '&go=report">📄 הדוח המלא באפליקציה של ' + nm + ' ←</a></div>'; }).join(''); }
+  function kidLinkUrl(kt) { return location.href.split(/[?#]/)[0] + '?c=ktiv/tool&kt=' + kt; }
+  function kidLinkBox(k) { var nm = esc(k.name), id = esc(k.id), kt = KLINKS[k.id], url = kt ? kidLinkUrl(kt) : '';
+    var wa = 'היי ' + k.name + '! 😊\nזה הקישור שלך לתרגול הכתיב ✍️\nלוחצים, ומתאמנים 5 דקות ביום:\n' + url;
+    var me = (parentAcct() || {}).email || '';
+    return '<div class="klk" data-lk="' + id + '">' +
+      '<button type="button" class="kgo kqrb" data-qr="' + id + '"' + (url ? '' : ' disabled') + '>📷 ברקוד לטאבלט של ' + nm + '</button>' +
+      '<button type="button" class="kbtn2" data-kmode="' + id + '">🧒 מעבירים ל' + nm + '<small>במכשיר הזה: רק התרגול של ' + nm + '</small></button>' +
+      '<details class="klkd"><summary>🔗 הקישור האישי של ' + nm + '</summary>' +
+      '<p class="kn">פותח רק את התרגול של ' + nm + ', בלי הקורס ובלי סיסמה. פותחים פעם אחת במכשיר של ' + nm + ', ומוסיפים אייקון למסך הבית.</p>' +
+      '<input class="klkin" dir="ltr" readonly aria-label="הקישור האישי של ' + nm + '" value="' + esc(url || 'רגע, מכינים את הקישור...') + '">' +
+      '<div class="klkb"><button type="button" data-lkcopy="' + id + '"' + (url ? '' : ' disabled') + '>📋 להעתיק</button>' +
+      '<a class="kshb" target="_blank" rel="noopener" href="' + (url ? 'https://wa.me/?text=' + encodeURIComponent(wa) : '#') + '">📱 לשלוח לווטסאפ של ' + nm + '</a>' +
+      '<a class="kshb" href="' + (url ? 'mailto:' + esc(me) + '?subject=' + encodeURIComponent('הקישור האישי של ' + k.name + ' לתרגול הכתיב') + '&body=' + encodeURIComponent(wa) : '#') + '">📧 לשלוח לי למייל</a></div>' +
+      '<p class="kn">📱 <b>אייקון במסך הבית:</b> באייפון: ספארי ← שיתוף ← "הוספה למסך הבית". באנדרואיד: כרום ← 3 הנקודות ← "הוספה למסך הבית". במחשב: כרום ← 3 הנקודות ← "שמירה ושיתוף" ← "יצירת קיצור דרך".</p>' +
+      '<button type="button" class="klink" data-lkrenew="' + id + '">🔄 ליצור קישור חדש</button><small class="kn">הקישור הקודם של ' + nm + ' יפסיק לעבוד.</small></details></div>'; }
+  var qrLib = null;
+  function loadQR() { if (qrLib) return qrLib; qrLib = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = 'r/qr.js'; s.onload = res; s.onerror = function () { qrLib = null; rej(); }; document.head.appendChild(s); }); return qrLib; }
+  function qrShow(url, name) { // הברקוד נבנה כאן בדפדפן. הקישור לא נשלח לשום שירות חיצוני
+    var ov = document.createElement('div'); ov.className = 'kqrov';
+    ov.innerHTML = '<div class="kqrbox" role="dialog" aria-modal="true" aria-label="הברקוד של ' + esc(name) + '"><b class="kqrt">📷 הברקוד של ' + esc(name) + '</b><div class="kqrc" id="kqrc">רגע...</div>' +
+      '<p>מכוונים את המצלמה של הטאבלט לברקוד,<br>ואחר כך מוסיפים אייקון למסך הבית.</p><button type="button" class="kgo" id="kqrx">✕ סגירה</button></div>';
+    document.body.appendChild(ov);
+    function close() { document.removeEventListener('keydown', esc1); ov.remove(); }
+    function esc1(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', esc1); ov.onclick = function (e) { if (e.target === ov) close(); }; document.getElementById('kqrx').onclick = close;
+    loadQR().then(function () { var q = qrcode(0, 'M'); q.addData(url); q.make(); document.getElementById('kqrc').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); })
+      .catch(function () { var c = document.getElementById('kqrc'); if (c) c.textContent = 'לא הצלחנו להציג את הברקוד. אפשר להעתיק את הקישור.'; }); }
+  function kidLinks(kids, renewId) { var a = parentAcct(); if (!a) return Promise.resolve();
+    return Promise.all(kids.map(function (k) { if (KLINKS[k.id] && renewId !== k.id) return null;
+      return post({ a: 'ktivKidLink', t: a.t, kid: { id: k.id, name: k.name, g: k.g, k: k.k }, renew: renewId === k.id }).then(function (r) { if (r && r.ok && r.kt) KLINKS[k.id] = r.kt; }).catch(function () {}); })); }
+  // 🔗 מכשיר של ילד: מסך קטן במקום הקורס (הקורס רק עם סיסמה של ההורה)
+  function kidLanding() { unhide(); var k = (KSESS && KSESS.kid) || {}, R = location.href.split(/[?#]/)[0];
+    heroSay('כתיב נכון ✍️', '5 דקות ביום'); document.title = 'כתיב נכון';
+    card.className = 'card'; card.innerHTML = '<h2>היי ' + esc(k.name || '') + '! 👋</h2><p>מוכנים לאימון של היום?</p>' +
+      '<a class="go" style="text-decoration:none;text-align:center" href="' + R + '?c=ktiv/tool&kid=' + encodeURIComponent(k.id || '1') + '">▶ לתרגול שלי</a>' +
+      '<p class="muted" style="margin-top:18px">הורים? <a href="' + R + '?c=ktiv&parent=1">כניסה להורים</a></p>';
+    return Promise.resolve(); }
+  function kidLinkDead() { unhide(); store.del('ktiv-kidsess'); var a = store.get('club-acct'); if (a && a.kidOnly) store.del('club-acct'); var R = location.href.split(/[?#]/)[0];
+    card.className = 'card'; card.innerHTML = '<h2>הקישור הזה כבר לא פעיל 🙈</h2><p>בקשו מאמא או מאבא את הקישור החדש לתרגול.</p><p class="muted">הורים? <a href="' + R + '?c=ktiv&parent=1">כניסה להורים</a></p>'; }
+  function ktivKidStart() { var R = location.href.split(/[?#]/)[0], tok = KTQ || (KSESS && KSESS.kt);
+    function go(ss) { KSESS = ss; store.set('ktiv-kidsess', ss);
+      store.set('club-acct', { t: 'kt_' + ss.kt, kidOnly: true, api: API }); // האפליקציה של הילד שולחת איתו את הדיווחים לחשבון של ההורה
+      var fl = {}; if (ss.chk) { fl.chk = {}; fl.chk[ss.kid.id] = ss.chk; }
+      store.set(KK, { kids: [ss.kid], cur: ss.kid.id, flow: fl, kidDev: true });
+      if (!ktivTool) return kidLanding();
+      var q = new URLSearchParams(location.search); if (q.get('kid') !== ss.kid.id) { q.set('kid', ss.kid.id); history.replaceState(null, '', R + '?' + q.toString().replace(/%2F/g, '/')); }
+      return run(ss.key); }
+    var fresh = KSESS && KSESS.kt === tok && KSESS.key && Date.now() - KSESS.at < KEY_KID_D * 864e5;
+    if (fresh) { go(KSESS).catch(kidLinkDead); post({ a: 'ktivKid', kt: tok }).then(function (r) { if (r && !r.ok && r.why === 'kid') { kidLinkDead(); location.reload(); } }, function () {}); return; }
+    loading('פותחים את התרגול...');
+    post({ a: 'ktivKid', kt: tok }).then(function (r) { if (!r || !r.ok) return kidLinkDead();
+      return go({ kt: tok, key: r.key, kid: r.kid, chk: r.chk || null, at: Date.now() }); }).catch(function () { netRetry(ktivKidStart); }); }
+  // הורה פתח קישור של ילד במכשיר שלו: פשוט פותחים את התרגול של הילד בחשבון של ההורה
+  function parentKidLink() { loading('פותחים את התרגול...'); var R = location.href.split(/[?#]/)[0];
+    post({ a: 'ktivKid', kt: KTQ }).then(function (r) { if (!r || !r.ok) return kidLinkDead(); location.replace(R + '?c=ktiv/tool&kid=' + encodeURIComponent(r.kid.id)); }).catch(function () { netRetry(parentKidLink); }); }
   function firstOk() { var a = store.get('club-acct'); return !!(a && (a.teacher || /^(aviram@a-h\.co\.il|orit@a-h\.co\.il|benheichal@gmail\.com)$/.test(String(a.email || '').toLowerCase()))); }
   var GOOGLE_ID = "";   // ריק = בלי כפתור גוגל
   var KEY_PARENT_H = 24, KEY_KID_D = 7;
@@ -491,8 +697,12 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function run(key) {
     var useFirst = firstMode && !kidMode;
     var useClub = clubMode && !kidMode && !useFirst;
-    if (!kidMode && (clubPage === 'ktiv' || (ktivOnly() && !(useClub && ktivPage)))) return ktivHome();
-    if (!kidMode && useClub && ktivPage && !ktivAllowed(clubPage)) return ktivHome(); // 🪜 אין דילוג על צעדים
+    var kidDev = ktivTool && !parentAcct() && !!(KSESS && KSESS.key); // 🔗 מכשיר של ילד עם קישור אישי
+    if (!kidDev && !kidMode && ktivPage && clubPage !== 'ktiv' && !kSynced && parentAcct()) { kSynced = true; loading('פותחים את הקורס...'); return kSync(7000).then(function () { return run(key); }); }
+    if (kidDev) { if (!useClub) return kidLanding(); }
+    else if (!kidMode && KMODE && KMODE.id && ktivPage && (!ktivTool || (clubPage === 'ktiv/tool' && new URLSearchParams(location.search).get('kid') !== KMODE.id))) { location.replace(location.href.split(/[?#]/)[0] + '?c=ktiv/tool&kid=' + encodeURIComponent(KMODE.id)); return Promise.resolve(); }
+    else if (!kidMode && (clubPage === 'ktiv' || (ktivOnly() && !(useClub && ktivPage)))) return ktivHome();
+    if (!kidDev && !kidMode && useClub && ktivPage && !ktivAllowed(clubPage)) return ktivHome(); // 🪜 אין דילוג על צעדים
     if (useClub && !ktivPage && !clubOk()) { unhide();
       card.innerHTML = '<h2>ההדרכות של המועדון בדרך 🔒</h2><p>האזור הזה עוד בבדיקה, ונפתח בקרוב לכל חברי המועדון.</p><button class="go" type="button" id="toGen">→ לתרגול החשבון</button>';
       document.getElementById('toGen').onclick = function () { location.href = location.href.split(/[?#]/)[0]; };
@@ -503,7 +713,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       document.getElementById('toGen').onclick = function () { location.href = base(); };
       return Promise.resolve();
     }
-    loading(useClub ? 'פותחים את ההדרכות שלך...' : useFirst ? 'פותחים את השיעור הראשון...' : 'פותחים את המחולל...');
+    loading(useClub && ktivTool ? 'פותחים את התרגול...' : useClub ? 'פותחים את ההדרכות שלך...' : useFirst ? 'פותחים את השיעור הראשון...' : 'פותחים את המחולל...');
     return fetch(useClub ? CBIN[clubPage] : useFirst ? FBIN : BIN).then(function (r) { if (!r.ok) throw new Error('bin'); return r.arrayBuffer(); }).then(function (buf) {
       var u = new Uint8Array(buf);
       return crypto.subtle.importKey('raw', b64(key), 'AES-GCM', false, ['decrypt'])
@@ -514,6 +724,9 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       if (stop) return;
       if (!useClub && !useFirst) html += CLUB_BTN + KTIV_BTN; // בסוף הקובץ (בתוך המחולל יש מחרוזות של </body>)
       if (useClub && ktivOnly()) html += '<style>#genBtn,#genPop{display:none!important}</style>'; // רוכש הקורס בלבד: בלי כפתור המחולל
+      if (useClub && ktivTool) { var R0 = location.href.split(/[?#]/)[0];
+        if (kidDev || KTQ) html = html.replace(/<head>/i, function (m) { return m + homeIconTags(R0); });
+        if (!kidDev && KMODE && KMODE.id) html += KMODE_BAR(R0); }
       document.open(); document.write(html); document.close();
     });
   }
@@ -589,6 +802,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   }
   if (roomMode) kidMode = true;
   var acct = store.get('club-acct'), kc = store.get('club-key');
+  if (acct && acct.kidOnly) acct = null; // 🔗 4.12: כניסה של מכשיר ילד היא לא כניסה של הורה
   // 🛡️ מזהה המכשיר (לקישור הילד: עד 2 מכשירים לכל ילד)
   var dev = store.get('club-dev');
   if (!/^[a-z0-9]{12,40}$/.test(dev || '') && window.crypto && crypto.getRandomValues) { dev = ''; var rb = crypto.getRandomValues(new Uint8Array(12)); for (var ri = 0; ri < rb.length; ri++) dev += ('0' + rb[ri].toString(16)).slice(-2); store.set('club-dev', dev); }
@@ -614,7 +828,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     if (!(acct && acct.t)) return why && why.why !== 'out' ? askEmail(why.email || '', why) : askEmail();
     var fresh = kc && !kc.kt && Date.now() - kc.at < KEY_PARENT_H * 36e5;
     if (fresh) { run(kc.k).catch(function () { store.del('club-key'); askEmail(); }); revalidate(); return; }
-    loading('בודקים את המנוי...');
+    loading(ktivPage ? 'רגע, נכנסים לקורס...' : 'בודקים את המנוי...');
     post({ a: 'me', t: acct.t }).then(function (r) {
       if (!r.ok) { var em0 = acct.email; signOut(); return /^(notmember|ended|kicked)$/.test(r.why) ? askEmail(em0, r) : askEmail(em0); }
       keep(r, acct.t); return run(r.key);
@@ -675,7 +889,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function askPassword(em) {
     card.innerHTML =
       '<h2>שלום שוב 👋</h2><p class="muted" dir="ltr" style="text-align:right">' + esc(em) + '</p>' +
-      '<form id="fp"><label for="pw">הסיסמה שלכם למחולל</label>' +
+      '<form id="fp"><label for="pw">' + (ktivPage ? 'הסיסמה שלכם לקורס' : 'הסיסמה שלכם למחולל') + '</label>' +
       '<div class="pw"><input id="pw" type="password" autocomplete="current-password" required>' + EYE + '</div>' +
       '<p class="err" id="er" hidden></p>' +
       '<button class="go" type="submit">כניסה</button></form>' +
@@ -705,11 +919,11 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<p class="muted">לא מגיע? חפשו גם בספאם ובקידומי מכירות.</p>' +
       '<form id="fc"><label for="cd">הקוד מהמייל</label>' +
       '<input class="code" id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>' +
-      '<label for="np">' + (reset ? 'סיסמה חדשה' : 'בחרו סיסמה למחולל') + '</label>' +
+      '<label for="np">' + (reset ? 'סיסמה חדשה' : ktivPage ? 'בחרו סיסמה לקורס' : 'בחרו סיסמה למחולל') + '</label>' +
       '<div class="pw"><input id="np" type="password" autocomplete="new-password" minlength="6" required>' + EYE + '</div>' +
       '<p class="muted" style="margin-top:-6px">לפחות 6 תווים. איתה תיכנסו בפעמים הבאות.</p>' +
       '<p class="err" id="er" hidden></p>' +
-      '<button class="go" type="submit">כניסה למחולל 🚀</button></form>' +
+      '<button class="go" type="submit">' + (ktivPage ? 'כניסה לקורס 🚀' : 'כניסה למחולל 🚀') + '</button></form>' +
       '<button class="link" type="button" id="resend">שלחו לי קוד חדש</button>' +
       '<button class="link" type="button" id="other">כניסה עם מייל אחר</button>';
     var f = document.getElementById('fc'), er = document.getElementById('er');
@@ -754,8 +968,14 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   }
   if (firstMode && !kidMode) { document.title = 'השיעור הראשון בחשבון · למורים'; heroSay('השיעור הראשון בחשבון', 'כניסה למורים, עם המשתמש של המחולל'); }
   if (clubMode && !kidMode && !ktivPage) { document.title = 'מועדון הדור הבא · ההדרכות שלי'; heroSay('ההדרכות שלי במועדון', 'נכנסים עם המייל של המועדון'); }
-  if (ktivPage && !kidMode) { document.title = 'מחסלים שגיאות כתיב · אבירם היכל'; heroSay('מחסלים שגיאות כתיב', 'הדרכה להורה + תרגול לילד, 5 דקות ביום'); }
-  if (kidMode) kidStart(); else parentStart();
+  if (ktivPage && !kidMode) { document.title = 'מחסלים את שגיאות הכתיב · אבירם היכל'; heroSay('מחסלים את שגיאות הכתיב', 'הדרכה להורה + תרגול לילד, 5 דקות ביום'); }
+  // 🔗 4.12: קישור אישי של ילד / מכשיר של ילד / הורה שפתח קישור של ילד
+  var wantParent = /[?&]parent=1/.test(location.search);
+  if (kidMode) kidStart();
+  else if (ktivPage && KTQ && !parentAcct()) ktivKidStart();
+  else if (ktivPage && KTQ) parentKidLink();
+  else if (ktivPage && !wantParent && KSESS && KSESS.key && !parentAcct()) ktivKidStart();
+  else parentStart();
 })();
 </script>
 </body>
