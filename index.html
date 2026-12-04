@@ -307,6 +307,11 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var kPushT = 0; function kPush() { clearTimeout(kPushT); kPushT = setTimeout(function () { kSync(); }, 1200); }
   // משימה שסומנה / בוטלה: זמן חיובי = עשינו, שלילי = "לסמן שעוד לא" (ככה המיזוג יודע מה נעשה אחרון). תאריך ישן (טקסט) = עשינו
   function tIsDone(x) { return typeof x === 'number' ? x > 0 : !!x; }
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
   // ✅ 4.12: "עשינו" מתוך המייל (?c=ktiv&kd=...): מסמנים בחשבון, ובדף מופיעה שורה קטנה
   var KD = (location.search.match(/[?&]kd=([\w.-]{10,200})/) || [])[1], kdP = null;
   if (KD) { kdP = post({ a: 'ktivDone', kd: KD }).then(function (r) { if (r && r.ok) store.set('ktiv-flash', '✅ מעולה! סימנו בקורס שעשיתם את המשימה'); }).catch(function () {});
@@ -643,11 +648,6 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var card = document.getElementById('card');
   function unhide() { document.documentElement.className = document.documentElement.className.replace(/\s*clubload/g, ''); }
   setTimeout(unhide, 12000); // רשת: אם משהו נתקע, לא נשארים מול מסך ריק
-  var store = {
-    get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
-  };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function post(body) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
