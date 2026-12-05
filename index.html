@@ -265,7 +265,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-cf4c5a8a0e.bin","boker/p1":"c-f93df47e27.bin","boker/p2":"c-46cfdbeccd.bin","boker/p3":"c-3f47a19834.bin","boker/p4":"c-0873fc14c9.bin","boker/p5":"c-f866c2bb3b.bin","home":"c-7ddc82b2ae.bin","ktiv/grab":"c-c07087f5ba.bin","ktiv/p1":"c-fc52cfc2e8.bin","ktiv/p2":"c-ece59a2762.bin","ktiv/p3":"c-9cd727fdae.bin","ktiv/p4":"c-73fd160eff.bin","ktiv/p5":"c-52e83f062b.bin","ktiv/p6":"c-1b20aaef67.bin","ktiv/p7":"c-64dd0f75ee.bin","ktiv/print":"c-eaca31ca30.bin","ktiv/tool":"c-0c77e67697.bin","lib":"c-0ce1460903.bin","mahsom/p1":"c-183551f1f5.bin","mahsom/p2":"c-fbb99eb48a.bin","mahsom/p3":"c-fc2f9b36cd.bin","morah/p1":"c-6f782890a2.bin","morah/p2":"c-155cbc662c.bin","morah/p3":"c-2d0fc5bb55.bin","morah/p4":"c-6d04157113.bin","p1":"c-c6fdcd408a.bin","p2":"c-e308b9651d.bin","p3":"c-19ea29d8f9.bin","p4":"c-d73e378bed.bin","p5":"c-a3e2360086.bin"};
+  var CBIN = {"all":"c-ff65a7f3d3.bin","boker/p1":"c-2ede84aa29.bin","boker/p2":"c-264c12b073.bin","boker/p3":"c-f6fd764ab4.bin","boker/p4":"c-115d5868d5.bin","boker/p5":"c-8f93fd976f.bin","home":"c-00a31fddce.bin","ktiv/grab":"c-c07087f5ba.bin","ktiv/p1":"c-2ef9b1ddfd.bin","ktiv/p2":"c-34abaefc46.bin","ktiv/p3":"c-3e3ac1f910.bin","ktiv/p4":"c-38f613f7ca.bin","ktiv/p5":"c-5fcaef672a.bin","ktiv/p6":"c-7665885568.bin","ktiv/p7":"c-6f7e426924.bin","ktiv/print":"c-eaca31ca30.bin","ktiv/tool":"c-0c77e67697.bin","lib":"c-fe3b5ef646.bin","mahsom/p1":"c-a8583ab4b8.bin","mahsom/p2":"c-a48404fcaa.bin","mahsom/p3":"c-e41a8f0140.bin","morah/p1":"c-0679fb965c.bin","morah/p2":"c-7a6284526d.bin","morah/p3":"c-587e202c2a.bin","morah/p4":"c-0e150623a6.bin","p1":"c-b5d8418c89.bin","p2":"c-7f21cfc5e4.bin","p3":"c-de748fd5dd.bin","p4":"c-73756b62b9.bin","p5":"c-4186654c9c.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
@@ -313,7 +313,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   // בלי קפיצות בין הקורס לתרגול: התרגול נפתח רק כשההורה לוחץ עליו. ההורה מתקדם בלימודים בלי לחכות לילד.
   function kidsOk(v) { return v.kids.length > 0 && v.kids.every(function (k) { return k.name && k.g && k.k; }); }
   function partDone(n) { var v = store.get('club-ktiv-p' + n + '-family-v1'); if (!v || !v.m) return false; for (var id in v.m) if (v.m[id] && v.m[id].done) return true; return false; }
-  function partOpen(v, n) { return kidsOk(v) && !!(v.flow && v.flow.vintro || partPassed(1)) && (n === 1 || partPassed(n - 1)); }
+  function partOpen(v, n) { return kidsOk(v) && (n === 1 || partPassed(n - 1)); }
   function ktivFlow() { var v = kGet(); return { v: v, ok: kidsOk(v) }; }
   function ktivAllowed(page) { var v = kGet(), m = page.match(/^ktiv\/p(\d)$/); if (m) return partOpen(v, +m[1]); return kidsOk(v); }
   var KTASKS = {"p2":{"t":"תרגיל הלוח: מעתיקים מילה שלמה","steps":["כותבים על לוח, או על דף שתלוי על הקיר, משפט קצר. למשל: \"הכלב הקטן רץ לגינה\".","אומרים לילד: \"קוראים מילה שלמה, ורק אז כותבים אותה.\"","אחרי כל מילה: אצבע על הדף, מסתכלים שוב בלוח, וממשיכים מהאצבע.","בודקים יחד: יש רווחים? אין שגיאות? הצליח, אז בפעם הבאה משפט קצת יותר ארוך."]},"p3":{"t":"מלמדים מילה אחת ב-4 צעדים","steps":["בוחרים מילה שהילד מתבלבל בה, למשל \"אם\", ונותנים הגדרה פשוטה: \"אם = אולי, בתנאי ש...\".","הילד חוזר על ההגדרה במילים שלו.","נותנים 2 דוגמאות, ואז הילד ממציא דוגמאות משלו. אפשר לעזור עם חצי משפט.","כותבים במחברת: איך כותבים נכון (אם) ואיך לא נכון (עם)."]},"p4":{"t":"פותחים את מחברת המילים","steps":["פותחים מחברת חדשה, ושמים לה שם: \"המילון של\" והשם של הילד.","מילה ראשונה: הגדרה פשוטה, וציור או תמונה שלה.","הילד כותב 5-6 משפטים עם המילה.","בסוף העמוד: איך כותבים נכון, ואיך לא נכון. וביום שישי, הכתבה קצרה על מילות השבוע."]},"p5":{"t":"הכתבה קצרה של סוג מילים אחד","steps":["בוחרים סוג מילים אחד. למשל: מילים \"רטובות\" כותבים עם ט (טיפה, מטר, טל, רטוב).","מספרים לילד את הטריק.","הכתבה של 5 מילים מהסוג הזה, ובודקים יחד.","שואלים: \"מילים רטובות כותבים עם...?\". בשבוע הבא: סוג חדש."]},"p6":{"t":"הכתבה קצרה של תבנית אחת","steps":["בוחרים תבנית אחת. למשל: אני = א (אני אשמור), הוא = י (הוא ישמור).","הכתבה של 5 מילים בתבנית הזאת.","בודקים יחד, ומחמיאים על כל מילה נכונה.","מילה שיצאה לא נכון? כותבים אותה שוב, נכון, ליד הלא נכונה."]},"p7":{"t":"משפחת מילים והכתבה שבועית","steps":["בוחרים שורש אחד. למשל כ.ת.ב: כתב, מכתב, כתיבה, הכתבה.","הילד מחפש עוד מילים מאותה משפחה.","כל מילה שנכתבה לא נכון נכנסת למחברת המילים.","ביום שישי: הכתבה קצרה על כל מילות השבוע. ככה ממשיכים כל שבוע."]}};
@@ -440,11 +440,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         '<ul class="ki0l"><li>🎥 <b>ההדרכה צולמה בזום, בהדרכה חיה</b> להורים של מועדון ההורים שלנו, "הדור הבא".</li>' +
         '<li>👨‍👩‍👧 <b>ההורים שרואים ושומעים בהקלטות</b> הם הורים מהמועדון, ששואלים שאלות אמיתיות על הילדים שלהם.</li>' +
         '<li>✍️ <b>מה בקורס:</b> הדרכה קצרה להורה בכל חלק, ותרגול לילד באפליקציה, 5 דקות ביום.</li></ul>' +
-        '<b class="ki0t">📌 איך לומדים בקורס</b><ol class="ki0l">' + '<li><b>📚 הקורס הוא בשבילכם, ההורים.</b> צופים בהדרכות לפי הסדר, חלק אחרי חלק.</li>' +
-        '<li><b>📋 משימות עם הילד:</b> כשיש משימה, היא נכנסת ל"המשימות שלי", ואפשר לחזור אליה מתי שרוצים.</li>' +
-        '<li><b>🧒 תרגולים לילד:</b> לילד יש מערכת תרגול משלו, 5 דקות ביום. פותחים אותה מהתפריט למעלה כשרוצים לתרגל.</li>' +
-        '<li><b>🏠 נכנסים כל פעם מהקישור ששלחנו לכם לווטסאפ ולמייל.</b> מחפשים "שגיאות כתיב", ושם הוא נמצא.</li> + '</ol>' +
-        '<button type="button" class="kgo" id="kIntroSeen"' + (v.flow.vintro ? '' : ' disabled') + '>' + (v.flow.vintro ? '✅ צפיתי, ממשיכים ←' : '🔒 הכפתור נפתח בסוף הסרטון') + '</button></div>'; }
+        '<button type="button" class="kgo" id="kIntroSeen">✅ צפיתי, ממשיכים ←</button></div>'; }
     if (!kidsOk(v)) { // שאלון קצר בהתחלה, כמו בכניסה למועדון
       h = '<h2>ברוכים הבאים לקורס! ✍️</h2><p class="muted">לפני שמתחילים, ספרו לנו בקצרה על הילדים. ככה ההדרכות והתרגול מותאמים להם.</p><div id="kKids"></div>';
     } else if (KTAB === 'intro') {
@@ -462,8 +458,13 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
           return '<button type="button" class="ktask" data-tab="tasks">📋 משימה עם הילד: ' + esc(t.t) + ' ←</button>'; })() +
         '<div class="kparts"><a href="#intro" data-tab="intro" class="' + (v.flow.vintro ? '' : 'know') + '"><i>' + (v.flow.vintro ? '✓' : '👋') + '</i><span>הקדמה חשובה: מה הקורס, ומאיפה ההדרכה<small>דקה אחת' + (v.flow.vintro ? ' · ✓ אפשר לצפות שוב' : ' · ⭐ מתחילים כאן') + '</small></span></a>' + KTIV_PARTS.map(function (p, i) { var n = i + 1, ok = partOpen(v, n), dn = partPassed(n);
           return ok ? '<a href="' + R + '?c=ktiv/p' + n + '" class="' + (n === nextPart && v.flow.vintro ? 'know' : '') + '"><i>' + (dn ? '✓' : n) + '</i><span>' + esc(p.t) + '<small>' + esc(p.min) + (dn ? ' · ✓ אפשר לצפות שוב' : n === nextPart && v.flow.vintro ? ' · ⭐ החלק הבא שלכם' : '') + '</small></span></a>'
-            : '<div class="klock"><i>🔒</i><span>' + esc(p.t) + '<small>' + (n === 1 ? 'נפתח אחרי ההקדמה' : 'נפתח אחרי חלק ' + (n - 1)) + '</small></span></div>'; }).join('') + '</div>' +
-        '';
+            : '<div class="klock"><i>🔒</i><span>' + esc(p.t) + '<small>נפתח אחרי חלק ' + (n - 1) + '</small></span></div>'; }).join('') + '</div>' +
+        '<details class="kintro"><summary>📌 איך לומדים בקורס?</summary><ol>' +
+        '<li><b>📚 הקורס הוא בשבילכם, ההורים.</b> צופים בהדרכות לפי הסדר, חלק אחרי חלק.</li>' +
+        '<li><b>📋 משימות עם הילד:</b> כשיש משימה, היא נכנסת ל"המשימות שלי", ואפשר לחזור אליה מתי שרוצים.</li>' +
+        '<li><b>🧒 תרגולים לילד:</b> לילד יש מערכת תרגול משלו, 5 דקות ביום. פותחים אותה מהתפריט למעלה כשרוצים לתרגל.</li>' +
+        '<li><b>🏠 נכנסים כל פעם מהקישור ששלחנו לכם לווטסאפ ולמייל.</b> מחפשים "שגיאות כתיב", ושם הוא נמצא.</li></ol>' +
+        (v.flow.intro ? '' : '<button class="klink" type="button" id="kIntroOk">הבנתי ✓</button>') + '</details>';
     } else if (KTAB === 'tasks') {
       h = top + '<h2>📋 המשימות שלי עם הילד</h2><p class="muted">כל משימה נפתחת אחרי החלק בקורס שמסביר אותה. אפשר לחזור לכל משימה מתי שרוצים.</p>' +
         (TASKS.length ? TASKS.map(function (x) {
@@ -569,9 +570,9 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         if (r && r.ok) { v.flow.rem = { h: h, at: kDay(), ts: Date.now() }; kSet(v); if (msg) msg.textContent = h ? '✅ התזכורת נקבעה לשעה ' + h + ':00 (לא בשבת ובחג)' : '✅ בלי תזכורת יומית'; }
         else if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }).catch(function () { if (msg) msg.textContent = 'לא הצלחנו לשמור. נסו שוב בעוד רגע'; }); }; });
     (function () { var b = document.getElementById('kIntroSeen'), vd = document.getElementById('kIntroVid'); if (!b) return;
-      function seen() { v.flow.vintro = kDay(); kSet(v); b.disabled = false; b.textContent = '✅ צפיתי, ממשיכים ←'; }
-      if (vd) { vd.addEventListener('ended', seen); vd.addEventListener('timeupdate', function () { if (b.disabled && vd.duration && vd.currentTime >= vd.duration - 3) seen(); }); }
-      b.onclick = function () { if (b.disabled) return; seen(); KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); }; })();
+      function seen() { v.flow.vintro = kDay(); kSet(v); }
+      if (vd) vd.addEventListener('ended', seen);
+      b.onclick = function () { seen(); KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); }; })();
     var io = document.getElementById('kIntroOk'); if (io) io.onclick = function () { v.flow.intro = true; kSet(v); ktivHome(); };
     var kO2 = document.getElementById('kOut2'); if (kO2) kO2.onclick = function () { document.getElementById('kOut').click(); };
     document.getElementById('kOut').onclick = function () { var t = acct && acct.t; if (t) post({ a: 'logout', t: t }).catch(function () {}); signOut(); location.href = R + '?c=ktiv'; };
