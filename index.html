@@ -90,6 +90,7 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
 .kcopy{text-align:center;font-size:14px;color:#7a8499;margin:10px 0 0}.ksfoot .kcopy{color:#aebbd0}
 .ksteps2{margin:10px 0;padding-inline-start:22px;font-size:17px;line-height:1.6}.ksteps2 li{margin-bottom:6px}
 .ktop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid #eef1f6}
+.kham{display:none}
 .ktb{font:inherit;font-weight:800;font-size:16px;padding:9px 14px;border-radius:999px;border:2px solid #d5dbe8;background:#fff;color:#14203d;cursor:pointer}
 .ktb.on{background:#13294b;border-color:#13294b;color:#fff}.ktb i{font-style:normal;background:#e0703a;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:4px}
 .kprog{margin:10px 0 4px}.kbar{height:12px;background:#eef1f6;border-radius:99px;overflow:hidden;margin-top:6px}.kbar i{display:block;height:100%;background:linear-gradient(90deg,#2e9e5b,#c9a13b)}
@@ -220,6 +221,11 @@ footer.f .ahchip { display: inline-block; background: #fff; border-radius: 14px;
  .kwide .ktb{font-size:14px;padding:6px 11px;white-space:nowrap;flex:none}
  .kwide .ktb.kclubb small{display:none}
  .kwide .kside{padding:8px 10px 0}
+ .kwide .ktop{flex-wrap:wrap;overflow-x:visible}
+ .kwide .ktb.kpr{order:-2;flex:1 1 100%;font-size:18px;padding:12px 14px;white-space:normal;text-align:center}
+ .kwide .kham{display:block;order:-1;flex:1 1 100%;font:inherit;font-weight:800;font-size:17px;padding:9px 14px;border-radius:12px;border:2px solid #d5dbe8;background:#fff;color:#14203d;cursor:pointer;text-align:right}
+ .kwide .ktop:not(.open) .ktb:not(.kpr){display:none}
+ .kwide .ktop.open .kham{background:#13294b;color:#fff;border-color:#13294b}
  .kmain{padding:6px 10px 18px;gap:10px}
  .kmain>h2{font-size:22px;margin:2px 0}
  .ktivmode .card{padding:14px 12px}
@@ -430,9 +436,10 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     // ---- תפריט עליון ----
     var clubShow = !!(store.get('club-acct') || {}).ktiv; // ⭐ 4.12: רק לרוכשי הקורס שעוד לא במועדון
     var top = '<div class="ktop">' +
+      '<button type="button" class="kham" onclick="this.parentNode.classList.toggle(\'open\')">☰ תפריט</button>' +
       '<button type="button" class="ktb' + (KTAB === 'course' ? ' on' : '') + '" data-tab="course">📚 הקורס</button>' +
+      '<button type="button" class="ktb kpr' + (KTAB === 'practice' ? ' on' : '') + '" data-tab="practice">🧒 אפליקציית התרגול של הילד ⭐</button>' +
       '<button type="button" class="ktb' + (KTAB === 'tasks' ? ' on' : '') + '" data-tab="tasks">📋 המשימות שלי' + (openT ? ' <i>' + openT + '</i>' : '') + '</button>' +
-      '<button type="button" class="ktb kpr' + (KTAB === 'practice' ? ' on' : '') + '" data-tab="practice">🧒 התרגול של הילד ⭐</button>' +
       '<button type="button" class="ktb' + (KTAB === 'progress' ? ' on' : '') + '" data-tab="progress">📊 איך הילד מתקדם</button>' +
       '<button type="button" class="ktb' + (KTAB === 'kids' ? ' on' : '') + '" data-tab="kids">👨‍👩‍👧 הילדים</button>' +
       '<button type="button" class="ktb' + (KTAB === 'faq' ? ' on' : '') + '" data-tab="faq">❓ שאלות</button>' +
@@ -460,7 +467,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       var fl = store.get('ktiv-flash'); if (fl) store.del('ktiv-flash');
       h = top + (fl ? '<p class="kres ok kflash"><b>' + esc(fl) + '</b></p>' : '') + '<h2>📚 הקורס שלכם</h2><p class="muted klead">לומדים חלק אחרי חלק, בקצב שלכם. כל חלק נפתח אחרי הקודם.</p>' +
         // 5.12 (אבירם): הכפתור לתרגול של הילד בולט בתוך מסך הקורס
-        '<button type="button" class="kprbig" data-tab="practice">🧒 לתרגול של הילד <small>5 דקות ביום, כל ילד והתוכנית שלו</small><em>←</em></button>' +
+        '<button type="button" class="kprbig" data-tab="practice">🧒 לאפליקציית התרגול של הילד <small>5 דקות ביום, כל ילד והתוכנית שלו</small><em>←</em></button>' +
         '<div class="kprog"><div><b>סיימתם ' + passed + ' מתוך ' + NP + ' חלקים</b></div><div class="kbar"><i style="width:' + pct + '%"></i></div></div>' +
         (!v.flow.vintro ? '<button type="button" class="kgo kcont" data-tab="intro">▶ מתחילים: הקדמה חשובה<small>דקה אחת · מה הקורס, ומאיפה ההדרכה</small></button>' : nextPart ? '<a class="kgo kcont" href="' + R + '?c=ktiv/p' + nextPart + '">▶ ' + (passed ? 'ממשיכים' : 'מתחילים') + ': חלק ' + nextPart + '<small>' + esc(KTIV_PARTS[nextPart - 1].t) + ' · ' + esc(KTIV_PARTS[nextPart - 1].min) + '</small></a>' : '<p class="kres ok"><b>🏆 סיימתם את כל הקורס!</b>' + (clubShow ? '<span>רוצים עוד כלים כאלה? ⭐ <a href="#club" data-tab="club">מה עוד מחכה לכם במועדון שלנו</a></span>' : '') + '</p>') +
         (function () { var t = TASKS.filter(function (x) { return !x.done; })[0]; if (!t) return '';
