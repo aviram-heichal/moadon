@@ -893,7 +893,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     card.innerHTML = '<p class="err">' + MSG.net + '</p><button class="go" type="button" id="again">לנסות שוב</button>';
     document.getElementById('again').onclick = fn;
   }
-  function busy(form, on) { var b = form.querySelector('.go'); b.disabled = on; if (on) b.dataset.t = b.textContent, b.textContent = 'רגע...'; else if (b.dataset.t) b.textContent = b.dataset.t; }
+  function busy(form, on) { var b = form.querySelector('.go'); b.disabled = on; if (on) b.dataset.t = b.textContent, b.textContent = 'בבקשה, כבר מתחברים...'; else if (b.dataset.t) b.textContent = b.dataset.t; }
   function show(html) { unhide(); var e = card.querySelector('.err'); if (e) { e.innerHTML = html.replace(/^<p class="err">|<\/p>$/g, ''); e.hidden = false; } }
 
   function askEmail(email, why) { unhide();
