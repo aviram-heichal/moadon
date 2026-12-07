@@ -277,7 +277,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-2362e529a8.bin","boker/p1":"c-2ad1d43fa0.bin","boker/p2":"c-e5ce5b6b42.bin","boker/p3":"c-7946d131d9.bin","boker/p4":"c-4ffb6e3dd9.bin","boker/p5":"c-c724579f16.bin","home":"c-ffaef29975.bin","ktiv/grab":"c-e8d95afd1d.bin","ktiv/p1":"c-11b58d1946.bin","ktiv/p2":"c-afeabefc9c.bin","ktiv/p3":"c-32806febc1.bin","ktiv/p4":"c-4ffee29891.bin","ktiv/p5":"c-be679c7ed3.bin","ktiv/p6":"c-0f8b367d59.bin","ktiv/p7":"c-de6f745b2d.bin","ktiv/print":"c-8bb6d77301.bin","ktiv/tool":"c-ba6beef12f.bin","ktiv/tool1":"c-85868f47de.bin","ktiv/tool2":"c-fbaf13ad51.bin","lib":"c-aab976404f.bin","mahsom/p1":"c-b9d0c13044.bin","mahsom/p2":"c-da1c9f747f.bin","mahsom/p3":"c-39ef666d0d.bin","morah/p1":"c-7133b7f734.bin","morah/p2":"c-f4202d0cda.bin","morah/p3":"c-f9f80a52a7.bin","morah/p4":"c-b6b8795e01.bin","p1":"c-01fb5505b6.bin","p2":"c-7b313b382b.bin","p3":"c-823c936906.bin","p4":"c-8fd2166af9.bin","p5":"c-a86df2827f.bin"};
+  var CBIN = {"all":"c-2362e529a8.bin","boker/p1":"c-2ad1d43fa0.bin","boker/p2":"c-e5ce5b6b42.bin","boker/p3":"c-7946d131d9.bin","boker/p4":"c-4ffb6e3dd9.bin","boker/p5":"c-c724579f16.bin","home":"c-ffaef29975.bin","ktiv/grab":"c-e8d95afd1d.bin","ktiv/p1":"c-11b58d1946.bin","ktiv/p2":"c-afeabefc9c.bin","ktiv/p3":"c-32806febc1.bin","ktiv/p4":"c-4ffee29891.bin","ktiv/p5":"c-be679c7ed3.bin","ktiv/p6":"c-0f8b367d59.bin","ktiv/p7":"c-de6f745b2d.bin","ktiv/print":"c-8bb6d77301.bin","ktiv/tool":"c-63602e8faa.bin","ktiv/tool1":"c-da664947e5.bin","ktiv/tool2":"c-770a7e23fa.bin","lib":"c-aab976404f.bin","mahsom/p1":"c-b9d0c13044.bin","mahsom/p2":"c-da1c9f747f.bin","mahsom/p3":"c-39ef666d0d.bin","morah/p1":"c-7133b7f734.bin","morah/p2":"c-f4202d0cda.bin","morah/p3":"c-f9f80a52a7.bin","morah/p4":"c-b6b8795e01.bin","p1":"c-01fb5505b6.bin","p2":"c-7b313b382b.bin","p3":"c-823c936906.bin","p4":"c-8fd2166af9.bin","p5":"c-a86df2827f.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
@@ -900,12 +900,12 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     card.innerHTML = '<p class="err">' + MSG.net + '</p><button class="go" type="button" id="again">לנסות שוב</button>';
     document.getElementById('again').onclick = fn;
   }
-  function busy(form, on) { var b = form.querySelector('.go'); b.disabled = on; if (on) b.dataset.t = b.textContent, b.textContent = 'בבקשה, כבר מתחברים...'; else if (b.dataset.t) b.textContent = b.dataset.t; }
+  function busy(form, on) { var b = form.querySelector('.go'); b.disabled = on; if (on) b.dataset.t = b.textContent, b.textContent = 'רגע...'; else if (b.dataset.t) b.textContent = b.dataset.t; }
   function show(html) { unhide(); var e = card.querySelector('.err'); if (e) { e.innerHTML = html.replace(/^<p class="err">|<\/p>$/g, ''); e.hidden = false; } }
 
   function askEmail(email, why) { unhide();
     card.innerHTML =
-      (ktivPage ? '<h2>כניסה לקורס</h2><p class="muted">כתבו את המייל שאיתו רכשתם את הקורס.<br>בפעם הראשונה נשלח לכם קוד למייל, ותבחרו סיסמה 🔑</p>' : '<h2>כניסה למנויי המועדון</h2>' +
+      (ktivPage ? '<h2>כניסה לקורס</h2><p class="muted">כתבו את המייל שאיתו רכשתם את הקורס.</p>' : '<h2>כניסה למנויי המועדון</h2>' +
       '<p class="muted">כתבו את המייל שאיתו נרשמתם למועדון.</p>') +
       (GOOGLE_ID ? '<div id="gbtn"></div><div class="or">או עם המייל</div>' : '') +
       '<form id="fe" novalidate><label for="em">המייל שלכם</label>' +
@@ -936,7 +936,6 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<div class="pw"><input id="pw" type="password" autocomplete="current-password" required>' + EYE + '</div>' +
       '<p class="err" id="er" hidden></p>' +
       '<button class="go" type="submit">כניסה</button></form>' +
-      (ktivPage ? '<p class="muted" style="margin-top:10px">כבר יש לכם סיסמה למחולל של המועדון? זו אותה סיסמה.<br>לא זוכרים? לחצו למטה ונשלח לכם קוד למייל 👇</p>' : '') +
       '<button class="link" type="button" id="forgot">שכחתי סיסמה, שלחו לי קוד למייל</button>' +
       '<button class="link" type="button" id="other">כניסה עם מייל אחר</button>';
     var f = document.getElementById('fp'), er = document.getElementById('er');
