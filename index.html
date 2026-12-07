@@ -898,7 +898,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
 
   function askEmail(email, why) { unhide();
     card.innerHTML =
-      (ktivPage ? '<h2>כניסה לקורס</h2><p class="muted">כתבו את המייל שאיתו רכשתם את הקורס.</p>' : '<h2>כניסה למנויי המועדון</h2>' +
+      (ktivPage ? '<h2>כניסה לקורס</h2><p class="muted">כתבו את המייל שאיתו רכשתם את הקורס.<br>בפעם הראשונה נשלח לכם קוד למייל, ותבחרו סיסמה 🔑</p>' : '<h2>כניסה למנויי המועדון</h2>' +
       '<p class="muted">כתבו את המייל שאיתו נרשמתם למועדון.</p>') +
       (GOOGLE_ID ? '<div id="gbtn"></div><div class="or">או עם המייל</div>' : '') +
       '<form id="fe" novalidate><label for="em">המייל שלכם</label>' +
@@ -929,6 +929,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<div class="pw"><input id="pw" type="password" autocomplete="current-password" required>' + EYE + '</div>' +
       '<p class="err" id="er" hidden></p>' +
       '<button class="go" type="submit">כניסה</button></form>' +
+      (ktivPage ? '<p class="muted" style="margin-top:10px">כבר יש לכם סיסמה למחולל של המועדון? זו אותה סיסמה.<br>לא זוכרים? לחצו למטה ונשלח לכם קוד למייל 👇</p>' : '') +
       '<button class="link" type="button" id="forgot">שכחתי סיסמה, שלחו לי קוד למייל</button>' +
       '<button class="link" type="button" id="other">כניסה עם מייל אחר</button>';
     var f = document.getElementById('fp'), er = document.getElementById('er');
