@@ -323,7 +323,11 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   // 📚 1.12 ערב (אבירם): "ההורה לומד את הקורס. לילד יש תרגול כשרוצים להיכנס לתרגול."
   // כמו קורס במועדון: שאלון קצר על הילדים בהתחלה, ואז מסך הקורס עם תפריט: הקורס (חלק אחרי חלק), המשימות שלי עם הילד, תרגולים לילד, הילדים.
   // בלי קפיצות בין הקורס לתרגול: התרגול נפתח רק כשההורה לוחץ עליו. ההורה מתקדם בלימודים בלי לחכות לילד.
-  function kidsOk(v) { return v.kids.length > 0 && v.kids.every(function (k) { return k.name && k.g && k.k; }); }
+  // 👩‍🏫 KT_TEACHER_0812 (אבירם): "גרסה של מורים כמו במחולל". מורה = רשימת התלמידים מהדשבורד (השרת ממלא), בלי שאלון ובלי הגבלה של 2.
+  // תלמיד בלי כיתה או בן/בת = משלימים ב"✏️ פרטי התלמידים". למורה אין משימות הורה, תזכורות או מיילים של הורים.
+  function isT() { var a = store.get('club-acct'); return !!(a && a.teacher && !a.kidOnly); }
+  function kidFull(k) { return !!(k && k.name && k.g && k.k); }
+  function kidsOk(v) { if (isT()) return v.kids.length > 0; return v.kids.length > 0 && v.kids.every(function (k) { return k.name && k.g && k.k; }); }
   function partDone(n) { var v = store.get('club-ktiv-p' + n + '-family-v1'); if (!v || !v.m) return false; for (var id in v.m) if (v.m[id] && v.m[id].done) return true; return false; }
   function partOpen(v, n) { return kidsOk(v) && !!(v.flow && v.flow.vintro || partPassed(1)) && (n === 1 || partPassed(n - 1)); }
   function ktivFlow() { var v = kGet(); return { v: v, ok: kidsOk(v) }; }
@@ -392,7 +396,8 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     var R = location.href.split(/[?#]/)[0];
     if (/#progress/.test(location.hash)) KTAB = 'progress'; else if (/#faq/.test(location.hash)) KTAB = 'faq'; else if (/#club/.test(location.hash)) KTAB = 'club'; else if (/#tasks/.test(location.hash)) KTAB = 'tasks'; else if (/#kids/.test(location.hash)) KTAB = 'kids'; else if (/#practice/.test(location.hash)) KTAB = 'practice'; else if (/#intro/.test(location.hash)) KTAB = 'intro';
     document.title = 'מחסלים את שגיאות הכתיב · אבירם היכל';
-    heroSay('מחסלים את שגיאות הכתיב', 'הקורס שלכם, חלק אחרי חלק');
+    var T = isT(); if (T && !ktivHome.tFirst) { ktivHome.tFirst = 1; if (!location.hash) KTAB = 'practice'; }
+    heroSay('מחסלים את שגיאות הכתיב', T ? '👩‍🏫 גרסת המורים: התלמידים שלך' : 'הקורס שלכם, חלק אחרי חלק');
     if (location.search !== '?c=ktiv' || location.hash) history.replaceState(null, '', R + '?c=ktiv');
     card.className = 'card ktivhome'; document.documentElement.classList.add('ktivmode'); (function () { var hh = document.querySelector('.hero'); if (hh && !hh.dataset.home) { hh.dataset.home = 1; hh.style.cursor = 'pointer'; hh.title = 'לדף הבית של הקורס'; hh.onclick = function () { KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); }; } })();
     var v = kGet(), kids = v.kids, KN = ['', "א'", "ב'", "ג'", "ד'", "ה'", "ו'"], HOME = R + '?c=ktiv', mail = (store.get('club-acct') || {}).email || '';
@@ -405,6 +410,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     var TASKS = [];
     if (partPassed(1)) TASKS.push({ id: 'dup', p: 1, t: '🔍 בדיקת שכפול של דקה עם ' + kids.map(function (k) { return k.name; }).join(' ו'), done: dupTaskDone() });
     for (var n = 2; n <= NP; n++) if (partPassed(n)) TASKS.push({ id: 'p' + n, p: n, t: '📋 ' + (KTASKS['p' + n] ? KTASKS['p' + n].t : 'המשימה של חלק ' + n), steps: (KTASKS['p' + n] || {}).steps || [], done: tIsDone((v.flow.tdone || {})['p' + n]) });
+    if (isT()) TASKS = [];
     var openT = TASKS.filter(function (x) { return !x.done; }).length;
     // 📧 משימה חדשה = מייל מסודר להורה (פעם אחת לכל משימה; בענן: task.gs, מצב בדיקה עד אישור אבירם)
     (function () { var a = store.get('club-acct'); if (!a || !a.t) return; v.flow.mailed = v.flow.mailed || {};
@@ -444,6 +450,9 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<button type="button" class="ktb' + (KTAB === 'kids' ? ' on' : '') + '" data-tab="kids">👨‍👩‍👧 הילדים</button>' +
       '<button type="button" class="ktb' + (KTAB === 'faq' ? ' on' : '') + '" data-tab="faq">❓ שאלות</button>' +
       (clubShow ? '<button type="button" class="ktb kclubb' + (KTAB === 'club' ? ' on' : '') + '" data-tab="club">⭐ הצטרפו למועדון שלנו<small>עם כל התכנים להורים</small></button>' : '') + '</div>';
+    if (T) top = '<div class="ktop"><button type="button" class="kham" onclick="this.parentNode.classList.toggle(\'open\')">☰ תפריט</button>' +
+      [['practice', '👩‍🏫 התלמידים שלי ⭐', ' kpr'], ['progress', '📊 איך התלמידים מתקדמים', ''], ['kids', '✏️ פרטי התלמידים', ''], ['course', '📚 ההדרכה (הקורס להורים)', ''], ['faq', '❓ שאלות', '']]
+        .map(function (x) { return '<button type="button" class="ktb' + x[2] + (KTAB === x[0] ? ' on' : '') + '" data-tab="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     var h = '';
     // 👋 2.12 (אבירם): סרטון הפתיחה ראשון - מאיפה ההדרכה (מועדון ההורים), מי האנשים בהקלטות, ומה הקורס. היה חבוי בתוך חלק 1
     function introBox(big) { var vu = R + 'v/club/ktiv/p1/ktiv-1a.mp4', pu = R + 'v/club/ktiv/p1/ktiv-1a.jpg';
@@ -458,7 +467,9 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         '<li><b>🧒 תרגולים לילד:</b> לילד יש מערכת תרגול משלו, 5 דקות ביום. פותחים אותה מהתפריט למעלה כשרוצים לתרגל.</li>' +
         '<li><b>🏠 נכנסים כל פעם מהקישור ששלחנו לכם לווטסאפ ולמייל.</b> מחפשים "שגיאות כתיב", ושם הוא נמצא.</li></ol>' +
         '<button type="button" class="kgo" id="kIntroSeen"' + (v.flow.vintro ? '' : ' disabled') + '>' + (v.flow.vintro ? '✅ צפיתי, ממשיכים ←' : '🔒 הכפתור נפתח בסוף הסרטון') + '</button></div>'; }
-    if (!kidsOk(v)) { // שאלון קצר בהתחלה, כמו בכניסה למועדון
+    if (T && !kidsOk(v)) {
+      h = '<h2>👩‍🏫 גרסת המורים</h2><p class="kres"><b>עוד אין תלמידים ברשימה שלך.</b><span>התלמידים מגיעים לכאן לבד מהדשבורד, אחרי שהם משובצים אצלך.<br>שאלה? כתבו לנו: service@a-h.co.il</span></p>';
+    } else if (!kidsOk(v)) { // שאלון קצר בהתחלה, כמו בכניסה למועדון
       h = '<h2>ברוכים הבאים לקורס! ✍️</h2><p class="muted">לפני שמתחילים, ספרו לנו בקצרה על הילדים. ככה ההדרכות והתרגול מותאמים להם.</p><div id="kKids"></div>';
     } else if (KTAB === 'intro') {
       h = top + introBox(true) + '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
@@ -489,6 +500,15 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
             (x.done ? '<button type="button" class="klink" data-tundo="' + x.id + '">↺ לסמן שעוד לא</button>' : '<button type="button" class="kgo" data-tdone="' + x.id + '">✅ עשינו את המשימה</button>') + '</div>'; }).join('')
           : '<p class="kres"><b>עוד אין משימות.</b><span>המשימה הראשונה נפתחת אחרי חלק 1 בקורס.</span></p>') +
         '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
+    } else if (KTAB === 'practice' && T) {
+      h = top + '<h2>👩‍🏫 התלמידים שלי</h2><p class="muted">כל תלמיד שלומד אצלך מופיע כאן לבד, מהדשבורד. לכל תלמיד תוכנית תרגול משלו, 5 דקות ביום.</p>' +
+        '<p class="kn"><b>▶ התרגול של...</b> = מתרגלים עכשיו, במכשיר הזה (למשל בשיעור).<br><b>🔗 הקישור האישי</b> = שולחים להורים, והילד מתרגל בבית מהמכשיר שלו.</p>' +
+        kids.map(function (k) { var nm = esc(k.label || k.name);
+          if (!kidFull(k)) return '<div class="kres"><b>' + nm + '</b><span>חסר: ' + [!k.g ? 'בן או בת' : '', !k.k ? 'כיתה' : ''].filter(Boolean).join(' וגם ') + '</span><button type="button" class="klink" data-tab="kids">✏️ להשלים את הפרטים</button></div>';
+          var s = kidSt(k.id), n = (s.prog && s.prog.n) || 0, td = !!(s.prog && s.prog.last === kDay());
+          return '<a class="kbig' + (td ? ' kdone' : '') + '" href="' + tool(k) + '">' + (s.diag ? (td ? '✅ ' : '⭐ ') : '▶ ') + 'התרגול של ' + nm + ' · ' + KN[k.k] +
+            '<small>' + (!s.diag ? 'פעם ראשונה במכשיר הזה: הכתבה קצרה, ונבנית תוכנית' : td ? 'האימון של היום הושלם במכשיר הזה 🎁' : 'יום ' + ((n % 6) + 1) + ' מתוך 6 · 5 דקות') + '</small></a>' + kidLinkBox(k); }).join('') +
+        '<p class="kn">💡 ההתקדמות נשמרת בכל מכשיר בנפרד. הכי טוב: הילד מתרגל תמיד מהקישור האישי שלו, באותו מכשיר.</p>';
     } else if (KTAB === 'practice') {
       h = top + '<h2>🧒 תרגולים לילד</h2><p class="muted">לכל ילד יש מערכת תרגול משלו: 5 דקות ביום. המערכת בונה 6 ימי תרגול, וכשמסיימים, את 6 הימים הבאים. מתחילים בהכתבה קצרה לפי הכיתה, או ישר בתוכנית הקבועה בלי הכתבה.</p>' +
         kids.map(function (k) { var s = kidSt(k.id), n = (s.prog && s.prog.n) || 0, td = !!(s.prog && s.prog.last === kDay());
@@ -517,15 +537,26 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         '<p class="kn">ההצעה המיוחדת לרוכשי הקורס. הקורס שלכם נשאר פתוח לתמיד.</p></div>' +
         '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else {
-      h = top + '<h2>👨‍👩‍👧 הילדים</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
+      h = top + '<h2>' + (T ? '✏️ פרטי התלמידים' : '👨‍👩‍👧 הילדים') + '</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     }
     var foot = '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p><p class="kcopy">© 2026 כל הזכויות שמורות לאבירם היכל - העוצמה בחינוך</p>';
     // 🖥️ 2.12 (אבירם): "הקורס על כל המסך, כמו המועדון החדש": במחשב תפריט צד קבוע + מסך תוכן רחב. בטלפון: תפריט עליון ותוכן ברוחב מלא
     if (kidsOk(v)) { card.className = 'card ktivhome kwide';
-      card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><img class="kslogo" src="r/club-logo.png" alt=""><b>✍️ מחסלים את שגיאות הכתיב</b><small>הקורס שלכם, חלק אחרי חלק</small></div>' + top +
+      card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><img class="kslogo" src="r/club-logo.png" alt=""><b>✍️ מחסלים את שגיאות הכתיב</b><small>' + (T ? '👩‍🏫 גרסת המורים' : 'הקורס שלכם, חלק אחרי חלק') + '</small></div>' + top +
         '<div class="ksfoot">' + foot + '</div></aside><section class="kmain">' + h.split(top).join('') + '<div class="kphfoot">' + foot.replace('id="kOut"', 'id="kOut2"') + '</div></section>';
     } else card.innerHTML = h + foot;
     function showKids() { var box = document.getElementById('kKids'); if (!box) return;
+      if (T) { var tl = JSON.parse(JSON.stringify(v.kids));
+        var tp = function () {
+          box.innerHTML = '<p class="muted">השמות מגיעים לבד מהדשבורד. כאן משלימים או מתקנים בן/בת וכיתה.</p>' + tl.map(function (k, i) { return '<div class="kkid" data-i="' + i + '"><b>' + esc(k.label || k.name) + '</b>' +
+            '<div class="krow">' + [['b', '👦 בן'], ['g', '👧 בת']].map(function (x) { return '<button type="button" data-g="' + x[0] + '" aria-pressed="' + (k.g === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+            '<div class="krow"><span class="kkl">כיתה:</span>' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" data-k="' + n + '" aria-pressed="' + (+k.k === n) + '">' + KN[n] + '</button>'; }).join('') + '</div></div>'; }).join('') +
+            '<button class="kgo" type="button" id="kSave">שמירה ✓</button><button type="button" class="klink" data-tab="practice">→ חזרה לתלמידים</button>';
+          box.querySelectorAll('.kkid').forEach(function (el) { var k = tl[+el.dataset.i];
+            el.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.g) k.g = b.dataset.g; else if (b.dataset.k) k.k = +b.dataset.k; else return; var y = window.scrollY; tp(); window.scrollTo(0, y); }; });
+          box.querySelector('[data-tab="practice"]').onclick = function () { KTAB = 'practice'; ktivHome(); window.scrollTo(0, 0); };
+          document.getElementById('kSave').onclick = function () { v.kids = tl; v.kAt = Date.now(); kSet(v); KTAB = 'practice'; ktivHome(); window.scrollTo(0, 0); }; };
+        tp(); return; }
       var list = v.kids.length ? JSON.parse(JSON.stringify(v.kids)) : [{ id: '1', name: '', g: '', k: 0 }];
       function paint() {
         box.innerHTML = list.map(function (k, i) { return '<div class="kkid" data-i="' + i + '"><b>' + (i ? 'הילד השני' : 'הילד') + '</b>' +
@@ -632,6 +663,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function kidLinkUrl(kt) { return location.href.split(/[?#]/)[0] + '?c=ktiv/tool&kt=' + kt; }
   function kidLinkBox(k) { var nm = esc(k.name), id = esc(k.id), kt = KLINKS[k.id], url = kt ? kidLinkUrl(kt) : '';
     var wa = 'היי ' + k.name + '! 😊\nזה הקישור שלך לתרגול הכתיב ✍️\nלוחצים, ומתאמנים 5 דקות ביום:\n' + url;
+    if (isT()) wa = 'שלום 😊\nזה הקישור האישי של ' + k.name + ' לתרגול הכתיב ✍️\n5 דקות ביום. כדאי לפתוח אותו תמיד באותו מכשיר, ולשמור במסך הבית:\n' + url;
     var me = (parentAcct() || {}).email || '';
     return '<div class="klk" data-lk="' + id + '">' +
       '<button type="button" class="kgo kqrb" data-qr="' + id + '"' + (url ? '' : ' disabled') + '>📷 ברקוד לטאבלט של ' + nm + '</button>' +
@@ -640,7 +672,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<p class="kn">פותח רק את התרגול של ' + nm + ', בלי הקורס ובלי סיסמה. פותחים פעם אחת במכשיר של ' + nm + ', ומוסיפים אייקון למסך הבית.</p>' +
       '<input class="klkin" dir="ltr" readonly aria-label="הקישור האישי של ' + nm + '" value="' + esc(url || 'רגע, מכינים את הקישור...') + '">' +
       '<div class="klkb"><button type="button" data-lkcopy="' + id + '"' + (url ? '' : ' disabled') + '>📋 להעתיק</button>' +
-      '<a class="kshb" target="_blank" rel="noopener" href="' + (url ? 'https://wa.me/?text=' + encodeURIComponent(wa) : '#') + '">📱 לשלוח לווטסאפ של ' + nm + '</a>' +
+      '<a class="kshb" target="_blank" rel="noopener" href="' + (url ? 'https://wa.me/?text=' + encodeURIComponent(wa) : '#') + '">📱 ' + (isT() ? 'לשלוח להורים של ' : 'לשלוח לווטסאפ של ') + nm + '</a>' +
       '<a class="kshb" href="' + (url ? 'mailto:' + esc(me) + '?subject=' + encodeURIComponent('הקישור האישי של ' + k.name + ' לתרגול הכתיב') + '&body=' + encodeURIComponent(wa) : '#') + '">📧 לשלוח לי למייל</a></div>' +
       '<p class="kn">📱 <b>אייקון במסך הבית:</b> באייפון: ספארי ← שיתוף ← "הוספה למסך הבית". באנדרואיד: כרום ← 3 הנקודות ← "הוספה למסך הבית". במחשב: כרום ← 3 הנקודות ← "שמירה ושיתוף" ← "יצירת קיצור דרך".</p>' +
       '<button type="button" class="klink" data-lkrenew="' + id + '">🔄 ליצור קישור חדש</button><small class="kn">הקישור הקודם של ' + nm + ' יפסיק לעבוד.</small></details></div>'; }
