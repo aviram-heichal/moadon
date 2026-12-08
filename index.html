@@ -325,7 +325,8 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   // בלי קפיצות בין הקורס לתרגול: התרגול נפתח רק כשההורה לוחץ עליו. ההורה מתקדם בלימודים בלי לחכות לילד.
   // 👩‍🏫 KT_TEACHER_0812 (אבירם): "גרסה של מורים כמו במחולל". מורה = רשימת התלמידים מהדשבורד (השרת ממלא), בלי שאלון ובלי הגבלה של 2.
   // תלמיד בלי כיתה או בן/בת = משלימים ב"✏️ פרטי התלמידים". למורה אין משימות הורה, תזכורות או מיילים של הורים.
-  function isT() { var a = store.get('club-acct'); return !!(a && a.teacher && !a.kidOnly); }
+  // KT_TEACHER2_0812: מורה בכתיב = מה שהשרת אומר (כל מורה פעיל/ה; התלמידים = רק קריאה ושפה / ללמוד כיצד ללמוד)
+  function isT() { var a = store.get('club-acct'); return !!(a && a.kteach && !a.kidOnly); }
   function kidFull(k) { return !!(k && k.name && k.g && k.k); }
   function kidsOk(v) { if (isT()) return v.kids.length > 0; return v.kids.length > 0 && v.kids.every(function (k) { return k.name && k.g && k.k; }); }
   function partDone(n) { var v = store.get('club-ktiv-p' + n + '-family-v1'); if (!v || !v.m) return false; for (var id in v.m) if (v.m[id] && v.m[id].done) return true; return false; }
@@ -346,8 +347,9 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     var sent = JSON.stringify(kLocal());
     var p = (kdP || Promise.resolve()).then(function () { return post({ a: 'ktivState', t: a.t, st: JSON.parse(sent) }); }).then(function (r) {
       if (!r || !r.ok || !r.st) return false;
+      var a2 = store.get('club-acct'), tCh = false; if (a2 && !a2.kidOnly && !!r.teacher !== !!a2.kteach) { a2.kteach = !!r.teacher; store.set('club-acct', a2); tCh = true; }
       if (JSON.stringify(kLocal()) !== sent) { kPush(); return false; } // השתנה משהו בזמן השליחה: שולחים שוב
-      kApply(r.st); return JSON.stringify(kLocal()) !== sent; }).catch(function () { return false; });
+      kApply(r.st); return tCh || JSON.stringify(kLocal()) !== sent; }).catch(function () { return false; });
     return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(false); }, ms || 9000); })]); }
   var kPushT = 0; function kPush() { clearTimeout(kPushT); kPushT = setTimeout(function () { kSync(); }, 1200); }
   // משימה שסומנה / בוטלה: זמן חיובי = עשינו, שלילי = "לסמן שעוד לא" (ככה המיזוג יודע מה נעשה אחרון). תאריך ישן (טקסט) = עשינו
@@ -468,7 +470,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         '<li><b>🏠 נכנסים כל פעם מהקישור ששלחנו לכם לווטסאפ ולמייל.</b> מחפשים "שגיאות כתיב", ושם הוא נמצא.</li></ol>' +
         '<button type="button" class="kgo" id="kIntroSeen"' + (v.flow.vintro ? '' : ' disabled') + '>' + (v.flow.vintro ? '✅ צפיתי, ממשיכים ←' : '🔒 הכפתור נפתח בסוף הסרטון') + '</button></div>'; }
     if (T && !kidsOk(v)) {
-      h = '<h2>👩‍🏫 גרסת המורים</h2><p class="kres"><b>עוד אין תלמידים ברשימה שלך.</b><span>התלמידים מגיעים לכאן לבד מהדשבורד, אחרי שהם משובצים אצלך.<br>שאלה? כתבו לנו: service@a-h.co.il</span></p>';
+      h = '<h2>👩‍🏫 גרסת המורים</h2><p class="kres"><b>עוד אין תלמידים ברשימה שלך.</b><span>כאן מופיעים לבד התלמידים שלומדים אצלך קריאה ושפה או ללמוד כיצד ללמוד.<br>שאלה? כתבו לנו: service@a-h.co.il</span></p>';
     } else if (!kidsOk(v)) { // שאלון קצר בהתחלה, כמו בכניסה למועדון
       h = '<h2>ברוכים הבאים לקורס! ✍️</h2><p class="muted">לפני שמתחילים, ספרו לנו בקצרה על הילדים. ככה ההדרכות והתרגול מותאמים להם.</p><div id="kKids"></div>';
     } else if (KTAB === 'intro') {
@@ -501,7 +503,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
           : '<p class="kres"><b>עוד אין משימות.</b><span>המשימה הראשונה נפתחת אחרי חלק 1 בקורס.</span></p>') +
         '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else if (KTAB === 'practice' && T) {
-      h = top + '<h2>👩‍🏫 התלמידים שלי</h2><p class="muted">כל תלמיד שלומד אצלך מופיע כאן לבד, מהדשבורד. לכל תלמיד תוכנית תרגול משלו, 5 דקות ביום.</p>' +
+      h = top + '<h2>👩‍🏫 התלמידים שלי</h2><p class="muted">כל תלמיד שלומד אצלך קריאה ושפה או ללמוד כיצד ללמוד מופיע כאן לבד, מהדשבורד. לכל תלמיד תוכנית תרגול משלו, 5 דקות ביום.</p>' +
         '<p class="kn"><b>▶ התרגול של...</b> = מתרגלים עכשיו, במכשיר הזה (למשל בשיעור).<br><b>🔗 הקישור האישי</b> = שולחים להורים, והילד מתרגל בבית מהמכשיר שלו.</p>' +
         kids.map(function (k) { var nm = esc(k.label || k.name);
           if (!kidFull(k)) return '<div class="kres"><b>' + nm + '</b><span>חסר: ' + [!k.g ? 'בן או בת' : '', !k.k ? 'כיתה' : ''].filter(Boolean).join(' וגם ') + '</span><button type="button" class="klink" data-tab="kids">✏️ להשלים את הפרטים</button></div>';
