@@ -157,6 +157,7 @@ body.duo .q .pic { height: min(18vh, 170px) }
 .ahb { background: #fff; border-radius: 14px; padding: 6px 12px; flex: none; box-shadow: 0 6px 18px -8px rgba(0,0,0,.6) } .ahb img { height: 38px; width: auto; display: block }
 .ahc { font-size: 13px; color: rgba(255,255,255,.62); margin-top: auto; padding-top: 10px; flex: none }
 #end::after { content: "© 2026 כל הזכויות שמורות לאבירם היכל - העוצמה בחינוך"; font-size: 12px; color: rgba(255,255,255,.55) }
+  #end.sumOn .big, #end.sumOn > p, #end.sumOn .spd { display: none; } /* 8.12 סיכום להורה תופס את המקום */
 </style></head><body>
 
 <div class="wrap">
@@ -770,6 +771,61 @@ body.duo .q .pic { height: min(18vh, 170px) }
     }
   }
 
+  // 🔁 8.12 (אבירם): תרגיל שהרובוט חטף (או שנעזרו ב"איך פותרים") חוזר בשקט אחרי 2-3 תרגילים אחרים,
+  // והמשחק נמשך קצת אחרי 10 עד שהילד חוטף אותו בעצמו. בלי שום הודעה לילד.
+  // 3 פעמים שהרובוט חטף את אותו תרגיל -> בפעם הבאה נפתחת לבד ההדגמה "איך פותרים", ואחריה התרגיל חוזר עוד פעם אחת בלבד.
+  var REDO_MAX_EXTRA = 8; // תקרה: לכל היותר 8 תרגילים מעבר ל-10
+  function redoMark(q, ok) {
+    if (st.mode !== 'bot' || !q) return;
+    st.redo = st.redo || [];
+    var it = st.redo.filter(function (r) { return r.q === q; })[0];
+    if (ok) { // אבירם 8.12: תרגיל נסגר אחרי שתי חטיפות של הילד, עם תרגילים אחרים ביניהן
+      if (!it) return;
+      it.wins = (it.wins || 0) + 1;
+      if (it.wins >= 2) st.redo.splice(st.redo.indexOf(it), 1); else it.due = st.n + 1 + R(2, 3);
+      return;
+    }
+    if (!it) { it = { q: q, fails: 0, wins: 0, demo: false, last: false }; st.redo.push(it); }
+    if (it.last) { st.redo.splice(st.redo.indexOf(it), 1); st.dropped.push(q); return; } // כבר הייתה הדגמה + עוד ניסיון -> לא חוזרים יותר
+    if (it.demo) it.last = true; else { it.fails++; if (it.fails >= 3) it.demo = 'next'; }
+    it.due = st.n + 1 + R(2, 3);
+  }
+  function pickQ() {
+    var due = (st.redo || []).filter(function (r) { return st.n >= r.due; })[0];
+    if (due && st.lastRedo && st.n < ROUNDS) due = null; // עד תרגיל 10: תרגיל חוזר לסירוגין עם תרגיל חדש, שלא ייזכר בסדר
+    st.lastRedo = !!due;
+    if (!due) return makeQ(st.topics, st.lv);
+    due.due = 1e9; // מחכה לתוצאה
+    if (due.demo === 'next') { due.demo = true; st.autoHow = true; }
+    LASTANS = due.q.ans; return due.q;
+  }
+  function logFirst(q, clean) { // רק בפעם הראשונה שהתרגיל מופיע
+    if (st.mode !== 'bot' || !q || q._seen) return; q._seen = true;
+    var L = st.log[q.id] = st.log[q.id] || { n: 0, clean: 0, qs: [] };
+    L.n++; if (clean) L.clean++; else L.qs.push(q);
+  }
+  // סיכום להורה: נושא חזק = כל התרגילים נחטפו בפעם הראשונה בלי טעות.
+  // בינוני = היו טעויות אבל הילד סגר אותן במשחק. צריך עוד תרגול = נשאר תרגיל פתוח (גם אחרי הדגמה).
+  function sumUp() {
+    var open = (st.redo || []).map(function (r) { return r.q; }).concat(st.dropped || []), out = { strong: [], mid: [], weak: [] };
+    Object.keys(st.log || {}).forEach(function (id) {
+      var L = st.log[id], name = (T[id] && T[id].name || id).replace(/^\S+\s/, ''), op = open.filter(function (q) { return q.id === id; });
+      var row = { id: id, name: name, n: L.n, clean: L.clean, ex: (op.length ? op : L.qs).map(function (q) { return q.show; }).slice(0, 4) };
+      (op.length ? out.weak : L.clean === L.n ? out.strong : out.mid).push(row);
+    });
+    return out;
+  }
+  function sumHtml(S) {
+    function box(t, c, arr, ex) {
+      if (!arr.length) return '';
+      return '<div style="margin:8px 0;padding:8px 12px;border-radius:12px;background:' + c + ';text-align:right"><b style="font-size:17px">' + t + '</b>' +
+        arr.map(function (r) { return '<div style="margin-top:4px;font-size:16px">• ' + r.name + ' <span style="opacity:.8">(' + r.clean + ' מתוך ' + r.n + ' בפעם הראשונה)</span>' +
+          (ex && r.ex.length ? '<div style="font-size:15px;opacity:.9;margin-right:14px">' + r.ex.map(function (x) { return '<span class="ex-in" style="display:inline-block;margin:2px 6px">' + x + '</span>'; }).join('') + '</div>' : '') + '</div>'; }).join('') + '</div>';
+    }
+    return box('💪 חזק', 'rgba(57,217,138,.22)', S.strong) + box('👍 בינוני (טעה וסגר את זה במשחק)', 'rgba(255,201,60,.22)', S.mid, true) + box('🎯 צריך עוד תרגול', 'rgba(255,107,107,.25)', S.weak, true);
+  }
+  function redoLeft() { return st.mode === 'bot' && (st.redo || []).length > 0 && st.n < ROUNDS + REDO_MAX_EXTRA; }
+
   // ---------- צלילים ----------
   var AC = null;
   function au() { if (st.mute) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; } }
@@ -818,17 +874,18 @@ body.duo .q .pic { height: min(18vh, 170px) }
   }
   function cardHtml(o) { var m = o.match(/^(\d+) (\d+)\/(\d+)$/), f = o.match(/^(\d+)\/(\d+)$/); return m ? FR(m[2], m[3], m[1]) : f ? FR(f[1], f[2]) : o; }
   function newQ() {
-    var q = makeQ(st.topics, st.lv), opts = q.opts.concat([q.ans]).sort(function () { return Math.random() - .5; });
+    var q = pickQ(), opts = q.opts.concat([q.ans]).sort(function () { return Math.random() - .5; });
     $('qx').innerHTML = q.show;
     $('qa').textContent = '';
     $('cards').innerHTML = opts.map(function (o) { return '<button class="card' + (/[א-ת]/.test(o) ? ' txt' : '') + '" data-v="' + o + '">' + cardHtml(o) + '</button>'; }).join('');
-    $('round').textContent = 'תרגיל ' + (st.n + 1) + ' מתוך ' + ROUNDS + ' · ⚡ מהירות הרובוט: ' + speedLv(st.mult);
+    $('round').textContent = 'תרגיל ' + (st.n + 1) + (st.n < ROUNDS ? ' מתוך ' + ROUNDS : '') + ' · ⚡ מהירות הרובוט: ' + speedLv(st.mult);
     var good = [].filter.call($('cards').children, function (c) { return c.dataset.v === q.ans; })[0];
     cur = { q: q, t0: performance.now(), dur: robotMs(q), good: good, wrong: 0, done: false, lastSec: 99, P: howPlan(q) };
     helpOff(); $('howBtn').hidden = !cur.P;
     rest(); $('bhand').classList.add('on');
     cur.wt = setTimeout(wander, 350);
     raf = setTimeout(function () { frame(performance.now()); }, 16);
+    if (st.autoHow) { st.autoHow = false; if (cur.P) setTimeout(function () { if (cur && cur.q === q && !cur.done) $('howBtn').onclick(); }, 700); }
   }
   function frame(now) {
     if (!cur || cur.done || cur.help) return;
@@ -839,7 +896,7 @@ body.duo .q .pic { height: min(18vh, 170px) }
     raf = setTimeout(function () { frame(performance.now()); }, 16);
   }
   function botGrab() {
-    cur.done = true; clearTimeout(cur.wt); st.b++; st.streak = 0; sBot(); $('howBtn').hidden = true;
+    cur.done = true; clearTimeout(cur.wt); st.b++; st.streak = 0; sBot(); $('howBtn').hidden = true; logFirst(cur.q, false); redoMark(cur.q, false);
     if (!cur.wrong) setR(cur.q.id, kidR(cur.q.id) * 1.08);
     st.flow = Math.min(FLOW_MAX, st.flow * 1.1);
     var c = cur;
@@ -856,7 +913,7 @@ body.duo .q .pic { height: min(18vh, 170px) }
     if (cur.help) return helpTap(c);
     var kh = $('khand'); kh.classList.add('on');
     if (c.dataset.v === cur.q.ans) {
-      cur.done = true; clearTimeout(raf); clearTimeout(cur.wt); st.k++; st.streak++; sWin(); $('howBtn').hidden = true;
+      cur.done = true; clearTimeout(raf); clearTimeout(cur.wt); st.k++; st.streak++; sWin(); $('howBtn').hidden = true; logFirst(cur.q, !cur.wrong); redoMark(cur.q, true);
       var r = c.getBoundingClientRect(), ms = performance.now() - cur.t0;
       if (!cur.wrong) { var b0 = (BASE[cur.q.id] || [6, 8, 11])[st.lv - 1] * 1000; setR(cur.q.id, kidR(cur.q.id) * .7 + Math.min(3, ms / b0) * .3); }
       st.flow = Math.max(FLOW_MIN, st.flow * .95);
@@ -878,23 +935,26 @@ body.duo .q .pic { height: min(18vh, 170px) }
     }
   });
   function pile(id) { var i = document.createElement('i'); $(id).appendChild(i); $('sk').textContent = '⭐ ' + st.k; $('sb').textContent = st.b + ' ' + (st.mode === 'bot' ? '🤖' : st.pic); }
-  function next(ms) { st.n++; var g = st.gen; later(function () { if (g !== st.gen) return; if (st.n >= ROUNDS) { $('bhand').classList.remove('on'); end(); } else if (st.mode === 'bot') newQ(); else hostQ(); }, ms); }
+  function next(ms) { st.n++; var g = st.gen; later(function () { if (g !== st.gen) return; if (st.n >= ROUNDS && !redoLeft()) { $('bhand').classList.remove('on'); end(); } else if (st.mode === 'bot') newQ(); else hostQ(); }, ms); }
   function tell(m) { try { var o = window.parent !== window ? window.parent : window.opener; if (o) o.postMessage(m, '*'); } catch (x) {} } // 30.10: המשחק נפתח גם בחלון חדש -> התוצאות חוזרות לדפי התרגול
   function end() {
     live(false);
     if (st.mode !== 'bot') return hEnd();
-    tell({ grab: 'end', k: st.k, b: st.b, topics: st.topics, lv: st.lv });
+    var SUM = sumUp(); tell({ grab: 'end', k: st.k, b: st.b, topics: st.topics, lv: st.lv, sum: { strong: SUM.strong.map(function (r) { return r.id; }), mid: SUM.mid.map(function (r) { return r.id; }), weak: SUM.weak.map(function (r) { return r.id; }) } });
+    try { var SL = JSON.parse(localStorage.getItem('grab-sum') || '[]'); SL.push({ at: Date.now(), k: st.k, b: st.b, sum: SUM }); localStorage.setItem('grab-sum', JSON.stringify(SL.slice(-30))); } catch (x) {}
     var win = st.k > st.b, tie = st.k === st.b, e = $('end');
     e.innerHTML = '<div class="big">' + (win ? '🏆' : tie ? '🤝' : '🤖') + '</div><h1>' + (win ? 'ניצחת את הרובוט!' : tie ? 'תיקו!' : 'הרובוט ניצח הפעם') + '</h1>' +
       '<p style="font-size:30px;color:#fff;font-weight:900">⭐ ' + st.k + ' : ' + st.b + ' 🤖</p><p>' + (win ? 'הרובוט הולך להתאמן... במשחק הבא הוא יתחיל מהר יותר! ⚡' : 'עוד סיבוב? אפשר גם לבחור 🐢 יותר לאט. הפעם מנצחים! 💪') + '</p>' +
-      '<div class="spd"></div><button class="go" id="again">עוד סיבוב! 🔄</button><button class="mute" id="menu" style="font-size:16px;padding:8px 16px">החלפת נושא</button>';
+      '<div class="spd"></div><button class="go" id="again">עוד סיבוב! 🔄</button><button class="mute" id="menu" style="font-size:16px;padding:8px 16px">החלפת נושא</button>' +
+      '<br><button class="mute" id="psum" style="font-size:15px;padding:6px 14px;margin-top:6px">📋 סיכום להורה</button><div id="psumBox" hidden style="max-width:520px;margin:6px auto 0;color:#fff">' + sumHtml(SUM) + '</div>';
     e.hidden = false; if (win) { sWin(); confetti(innerWidth / 2, innerHeight / 3, 120); }
     showSpeed();
     $('again').onclick = function () { e.hidden = true; begin(); };
+    $('psum').onclick = function () { var b = $('psumBox'); b.hidden = !b.hidden; e.classList.toggle('sumOn', !b.hidden); if (!b.hidden) try { b.scrollIntoView({ block: 'nearest' }); } catch (x) {} this.textContent = b.hidden ? '📋 סיכום להורה' : '✕ סגירת הסיכום'; };
     $('menu').onclick = function () { e.hidden = true; $('start').hidden = false; wzBack(2); };
   }
   function begin() {
-    st.k = st.b = st.n = st.streak = 0; st.flow = 1; $('pk').innerHTML = $('pb').innerHTML = ''; pile('pk'); $('pk').innerHTML = '';
+    st.k = st.b = st.n = st.streak = 0; st.flow = 1; st.redo = []; st.lastRedo = false; st.dropped = []; st.log = {}; st.autoHow = false; $('pk').innerHTML = $('pb').innerHTML = ''; pile('pk'); $('pk').innerHTML = '';
     $('cards').innerHTML = $('cards2').innerHTML = ''; $('qx').innerHTML = ''; $('qa').textContent = ''; $('round').textContent = ''; cur = null;
     if (st.mode === 'net' && st.role === 'host') send({ t: 'start' });
     st.gen++; live(true); var g = st.gen; clearInterval(st.cdIv);
@@ -1200,7 +1260,7 @@ body.duo .q .pic { height: min(18vh, 170px) }
   function helpTap(c) {
     var kh = $('khand'); kh.classList.add('on');
     if (c.dataset.v === cur.q.ans) {
-      cur.done = true; sWin(); var r = c.getBoundingClientRect();
+      cur.done = true; sWin(); var r = c.getBoundingClientRect(); logFirst(cur.q, false); redoMark(cur.q, false);
       grab(kh, c, 'kid', function () { kh.classList.remove('on'); });
       confetti(r.left + r.width / 2, r.top + r.height / 2, 30);
       $('kid').classList.remove('glee'); void $('kid').offsetWidth; $('kid').classList.add('glee');
