@@ -399,6 +399,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     if (/#progress/.test(location.hash)) KTAB = 'progress'; else if (/#faq/.test(location.hash)) KTAB = 'faq'; else if (/#club/.test(location.hash)) KTAB = 'club'; else if (/#tasks/.test(location.hash)) KTAB = 'tasks'; else if (/#kids/.test(location.hash)) KTAB = 'kids'; else if (/#practice/.test(location.hash)) KTAB = 'practice'; else if (/#intro/.test(location.hash)) KTAB = 'intro';
     document.title = 'מחסלים את שגיאות הכתיב · אבירם היכל';
     var T = isT(); if (T && !ktivHome.tFirst) { ktivHome.tFirst = 1; if (!location.hash) KTAB = 'practice'; }
+    if (T && ['practice', 'progress', 'kids'].indexOf(KTAB) < 0) KTAB = 'practice'; // KT_TEACHER3_0812: למורה רק האפליקציה, בלי הקורס להורים
     heroSay('מחסלים את שגיאות הכתיב', T ? '👩‍🏫 גרסת המורים: התלמידים שלך' : 'הקורס שלכם, חלק אחרי חלק');
     if (location.search !== '?c=ktiv' || location.hash) history.replaceState(null, '', R + '?c=ktiv');
     card.className = 'card ktivhome'; document.documentElement.classList.add('ktivmode'); (function () { var hh = document.querySelector('.hero'); if (hh && !hh.dataset.home) { hh.dataset.home = 1; hh.style.cursor = 'pointer'; hh.title = 'לדף הבית של הקורס'; hh.onclick = function () { KTAB = 'course'; ktivHome(); window.scrollTo(0, 0); }; } })();
@@ -453,7 +454,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<button type="button" class="ktb' + (KTAB === 'faq' ? ' on' : '') + '" data-tab="faq">❓ שאלות</button>' +
       (clubShow ? '<button type="button" class="ktb kclubb' + (KTAB === 'club' ? ' on' : '') + '" data-tab="club">⭐ הצטרפו למועדון שלנו<small>עם כל התכנים להורים</small></button>' : '') + '</div>';
     if (T) top = '<div class="ktop"><button type="button" class="kham" onclick="this.parentNode.classList.toggle(\'open\')">☰ תפריט</button>' +
-      [['practice', '👩‍🏫 התלמידים שלי ⭐', ' kpr'], ['progress', '📊 איך התלמידים מתקדמים', ''], ['kids', '✏️ פרטי התלמידים', ''], ['course', '📚 ההדרכה (הקורס להורים)', ''], ['faq', '❓ שאלות', '']]
+      [['practice', '👩‍🏫 התלמידים שלי ⭐', ' kpr'], ['progress', '📊 איך התלמידים מתקדמים', ''], ['kids', '✏️ פרטי התלמידים', '']]
         .map(function (x) { return '<button type="button" class="ktb' + x[2] + (KTAB === x[0] ? ' on' : '') + '" data-tab="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     var h = '';
     // 👋 2.12 (אבירם): סרטון הפתיחה ראשון - מאיפה ההדרכה (מועדון ההורים), מי האנשים בהקלטות, ומה הקורס. היה חבוי בתוך חלק 1
@@ -542,6 +543,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       h = top + '<h2>' + (T ? '✏️ פרטי התלמידים' : '👨‍👩‍👧 הילדים') + '</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     }
     var foot = '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p><p class="kcopy">© 2026 כל הזכויות שמורות לאבירם היכל - העוצמה בחינוך</p>';
+    if (T) h = h.split('→ חזרה לקורס').join('→ חזרה לתלמידים');
     // 🖥️ 2.12 (אבירם): "הקורס על כל המסך, כמו המועדון החדש": במחשב תפריט צד קבוע + מסך תוכן רחב. בטלפון: תפריט עליון ותוכן ברוחב מלא
     if (kidsOk(v)) { card.className = 'card ktivhome kwide';
       card.innerHTML = '<aside class="kside" aria-label="תפריט הקורס"><div class="ksbrand"><img class="kslogo" src="r/club-logo.png" alt=""><b>✍️ מחסלים את שגיאות הכתיב</b><small>' + (T ? '👩‍🏫 גרסת המורים' : 'הקורס שלכם, חלק אחרי חלק') + '</small></div>' + top +
