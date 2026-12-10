@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="r/club-logo.png">
 <link rel="icon" href="r/club-logo.png">
-<title>מחולל האימונים · מועדון הדור הבא</title>
+<title>מאמן החשבון הדיגיטלי · מועדון הדור הבא</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -259,7 +259,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   <header class="hero">
     <img class="logo" src="r/club-logo.png" alt="מועדון הדור הבא" width="96" height="96">
     <div class="club">מועדון הדור הבא</div>
-    <h1>מחולל האימונים</h1>
+    <h1>מאמן החשבון הדיגיטלי</h1>
     <p>שבוע אימונים אישי לילד שלכם.<br>בדקה אחת, בלי מאבק.</p>
   </header>
 
@@ -533,7 +533,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     } else if (KTAB === 'club') {
       h = top + '<div class="kclub"><h2>מה עוד אפשר ללמוד אצלנו?<br>מועדון הדור הבא! ⭐</h2>' +
         '<p class="klead">מועדון ההורים שלנו: כל הכלים להורים, במקום אחד.</p>' +
-        '<ul class="kclubl"><li><b>📖 קריאה וחשבון</b><span>מחולל אימונים לילד, 5 דקות ביום, לפי הכיתה.</span></li>' +
+        '<ul class="kclubl"><li><b>📖 קריאה וחשבון</b><span>מאמן דיגיטלי לילד, 5 דקות ביום, לפי הכיתה.</span></li>' +
         '<li><b>👨‍👩‍👧 קורסים להורים</b><span>"לרצות ללמוד!", "המחסום הגדול ביותר בלימודים", "בוקר מנצח".</span></li>' +
         '<li><b>🎥 הרצאות חדשות כל חודש</b><span>כלים מעשיים לבית, בלי מאבקים.</span></li>' +
         '<li><b>💬 ליווי אישי</b><span>שואלים, ומקבלים תשובה מהצוות שלנו.</span></li></ul>' +
@@ -767,7 +767,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     pwshort: 'הסיסמה צריכה לפחות 6 תווים.',
     google: 'הכניסה עם גוגל לא הצליחה. נסו שוב, או היכנסו עם המייל.',
     server: 'משהו השתבש אצלנו. נסו שוב בעוד רגע.',
-    soon: 'מחולל האימונים עוד רגע נפתח למנויי המועדון 🚀',
+    soon: 'מאמן החשבון הדיגיטלי עוד רגע נפתח למנויי המועדון 🚀',
     net: 'אין חיבור כרגע. בדקו את האינטרנט ונסו שוב.',
     kicked: 'נותקתם במכשיר הזה, כי נכנסו לחשבון ממכשיר אחר. אפשר להיכנס בכל מכשיר עד 3 מכשירים, ומכשיר רביעי מנתק את הישן ביותר.',
   };
@@ -787,7 +787,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     b.setAttribute('aria-label', show ? 'להסתיר את הסיסמה' : 'להציג את הסיסמה'); b.title = b.getAttribute('aria-label');
   });
   function ended(r) {
-    return 'המנוי שלכם למועדון הסתיים, ולכן מחולל האימונים נסגר.<br>רוצים לחזור? נשמח מאוד 💙' +
+    return 'המנוי שלכם למועדון הסתיים, ולכן מאמן החשבון הדיגיטלי נסגר.<br>רוצים לחזור? נשמח מאוד 💙' +
       (r && r.join ? '<br><a href="' + esc(r.join) + '" target="_blank" rel="noopener">לחזרה למועדון</a>' : '');
   }
   function errText(r) { return r && r.why === 'notmember' ? notMember(r) : r && r.why === 'ended' ? ended(r) : esc(MSG[r && r.why] || MSG.server); }
@@ -812,11 +812,11 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       return Promise.resolve();
     }
     if (useFirst && !firstOk()) {
-      card.innerHTML = '<h2>השיעור הזה פתוח למורים בלבד 🔒</h2><p>נכנסתם עם חשבון שאינו של מורה.</p><button class="go" type="button" id="toGen">→ למחולל האימונים</button>';
+      card.innerHTML = '<h2>השיעור הזה פתוח למורים בלבד 🔒</h2><p>נכנסתם עם חשבון שאינו של מורה.</p><button class="go" type="button" id="toGen">→ למאמן החשבון הדיגיטלי</button>';
       document.getElementById('toGen').onclick = function () { location.href = base(); };
       return Promise.resolve();
     }
-    loading(useClub && ktivTool ? 'פותחים את התרגול...' : useClub ? 'פותחים את ההדרכות שלך...' : useFirst ? 'פותחים את השיעור הראשון...' : 'פותחים את המחולל...');
+    loading(useClub && ktivTool ? 'פותחים את התרגול...' : useClub ? 'פותחים את ההדרכות שלך...' : useFirst ? 'פותחים את השיעור הראשון...' : 'פותחים את מאמן החשבון...');
     return fetch(useClub ? CBIN[clubPage] : useFirst ? FBIN : BIN).then(function (r) { if (!r.ok) throw new Error('bin'); return r.arrayBuffer(); }).then(function (buf) {
       var u = new Uint8Array(buf);
       return crypto.subtle.importKey('raw', b64(key), 'AES-GCM', false, ['decrypt'])
@@ -859,7 +859,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     document.title = 'מי מתאמן עכשיו? · מועדון הדור הבא';
     heroSay('מי מתאמן עכשיו?', 'בוחרים את השם, ומתחילים 🚀');
     card.className = 'card room';
-    if (!kids.length) { card.innerHTML = '<h2>עוד אין כאן ילדים 🙂</h2><p>בקשו מאמא או מאבא לבנות שבוע אימונים במחולל.</p>'; return; }
+    if (!kids.length) { card.innerHTML = '<h2>עוד אין כאן ילדים 🙂</h2><p>בקשו מאמא או מאבא לבנות שבוע אימונים במאמן החשבון.</p>'; return; }
     card.innerHTML = '<h2>מי מתאמן עכשיו? 👋</h2><div class="who2">' + kids.map(function (k) {
       return '<button type="button" data-i="' + k.i + '"><i aria-hidden="true">' + face(k) + '</i>' + esc(k.name) + '</button>';
     }).join('') + '</div>';
@@ -875,7 +875,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     var top = '<div class="rtop">' + (famMode && many ? '<button type="button" class="rbtn" id="rSwap">→ החלפת ילד</button>' : '<span></span>') +
       '<button type="button" class="rbtn" id="rExit">✕ יציאה</button></div>';
     var h = top + '<p class="hello">היי ' + nm + '! 👋</p><div class="rface" aria-hidden="true">' + face(k) + '</div>';
-    if (!w) h += '<p class="rtoday">עוד אין שבוע אימונים.</p><p class="rnote">בקשו מאמא או מאבא לבנות שבוע במחולל.<br>הוא יופיע כאן לבד 🙂</p>';
+    if (!w) h += '<p class="rtoday">עוד אין שבוע אימונים.</p><p class="rnote">בקשו מאמא או מאבא לבנות שבוע במאמן החשבון.<br>הוא יופיע כאן לבד 🙂</p>';
     else if (w.kind === 'diag') h += '<p class="rtoday"><b>משימת בדיקה קצרה 🩺</b><br>בלי ציונים. ' + g3(k, 'עונה', 'עונה', 'עונים') + ' על כמה שאלות, וזהו.</p><button type="button" class="go big" id="rGo">▶ יאללה, מתחילים!</button>';
     else {
       var day = Math.min(6, w.days + 1), road = '';
@@ -921,7 +921,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     }).catch(kidFail);
   }
   function kidFail(r) { unhide();
-    if (r && r.why === 'kiddev') { card.innerHTML = '<h2>הקישור כבר פתוח במכשירים אחרים 📱</h2><p>אפשר לפתוח את האימון עד 2 מכשירים לכל ילד.</p><p class="muted">הורים: במחולל האימונים, ב"הגדרות נוספות", יש כפתור "איפוס מכשירים". לוחצים, ופותחים את הקישור כאן שוב.</p>'; return; }
+    if (r && r.why === 'kiddev') { card.innerHTML = '<h2>הקישור כבר פתוח במכשירים אחרים 📱</h2><p>אפשר לפתוח את האימון עד 2 מכשירים לכל ילד.</p><p class="muted">הורים: במאמן החשבון הדיגיטלי, ב"הגדרות נוספות", יש כפתור "איפוס מכשירים". לוחצים, ופותחים את הקישור כאן שוב.</p>'; return; }
     card.innerHTML = '<h2>הקישור הזה כבר לא פעיל 🙈</h2><p>בקשו מאמא או מאבא קישור חדש לאימון.</p>';
   }
 
@@ -992,7 +992,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   function askPassword(em) {
     card.innerHTML =
       '<h2>שלום שוב 👋</h2><p class="muted" dir="ltr" style="text-align:right">' + esc(em) + '</p>' +
-      '<form id="fp"><label for="pw">' + (ktivPage ? 'הסיסמה שלכם לקורס' : 'הסיסמה שלכם למחולל') + '</label>' +
+      '<form id="fp"><label for="pw">' + (ktivPage ? 'הסיסמה שלכם לקורס' : 'הסיסמה שלכם למאמן החשבון') + '</label>' +
       '<div class="pw"><input id="pw" type="password" autocomplete="current-password" required>' + EYE + '</div>' +
       '<p class="err" id="er" hidden></p>' +
       '<button class="go" type="submit">כניסה</button></form>' +
@@ -1022,11 +1022,11 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
       '<p class="muted">לא מגיע? חפשו גם בספאם ובקידומי מכירות.</p>' +
       '<form id="fc"><label for="cd">הקוד מהמייל</label>' +
       '<input class="code" id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>' +
-      '<label for="np">' + (reset ? 'סיסמה חדשה' : ktivPage ? 'בחרו סיסמה לקורס' : 'בחרו סיסמה למחולל') + '</label>' +
+      '<label for="np">' + (reset ? 'סיסמה חדשה' : ktivPage ? 'בחרו סיסמה לקורס' : 'בחרו סיסמה למאמן החשבון') + '</label>' +
       '<div class="pw"><input id="np" type="password" autocomplete="new-password" minlength="6" required>' + EYE + '</div>' +
       '<p class="muted" style="margin-top:-6px">לפחות 6 תווים. איתה תיכנסו בפעמים הבאות.</p>' +
       '<p class="err" id="er" hidden></p>' +
-      '<button class="go" type="submit">' + (ktivPage ? 'כניסה לקורס 🚀' : 'כניסה למחולל 🚀') + '</button></form>' +
+      '<button class="go" type="submit">' + (ktivPage ? 'כניסה לקורס 🚀' : 'כניסה למאמן החשבון 🚀') + '</button></form>' +
       '<button class="link" type="button" id="resend">שלחו לי קוד חדש</button>' +
       '<button class="link" type="button" id="other">כניסה עם מייל אחר</button>';
     var f = document.getElementById('fc'), er = document.getElementById('er');
@@ -1069,7 +1069,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     card.innerHTML = '<h2>הדפדפן הזה ישן מדי 😕</h2><p>פתחו את הקישור בכרום או בספארי מעודכנים.</p>';
     return;
   }
-  if (firstMode && !kidMode) { document.title = 'השיעור הראשון בחשבון · למורים'; heroSay('השיעור הראשון בחשבון', 'כניסה למורים, עם המשתמש של המחולל'); }
+  if (firstMode && !kidMode) { document.title = 'השיעור הראשון בחשבון · למורים'; heroSay('השיעור הראשון בחשבון', 'כניסה למורים, עם המשתמש של מאמן החשבון'); }
   if (clubMode && !kidMode && !ktivPage) { document.title = 'מועדון הדור הבא · ההדרכות שלי'; heroSay('ההדרכות שלי במועדון', 'נכנסים עם המייל של המועדון'); }
   if (ktivPage && !kidMode) { document.title = 'מחסלים את שגיאות הכתיב · אבירם היכל'; heroSay('מחסלים את שגיאות הכתיב', 'הדרכה להורה + תרגול לילד, 5 דקות ביום'); }
   // 🔗 4.12: קישור אישי של ילד / מכשיר של ילד / הורה שפתח קישור של ילד
