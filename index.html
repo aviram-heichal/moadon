@@ -278,7 +278,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-34bfffb26a.bin","boker/p1":"c-f915916414.bin","boker/p2":"c-e57a656213.bin","boker/p3":"c-5e69e74b0f.bin","boker/p4":"c-87a7653a77.bin","boker/p5":"c-a3001be664.bin","home":"c-3ef65f83b3.bin","ktiv/grab":"c-e8d95afd1d.bin","ktiv/p1":"c-c40f6312fb.bin","ktiv/p2":"c-9b8cfc2ebb.bin","ktiv/p3":"c-687b193e4d.bin","ktiv/p4":"c-fec6f617a5.bin","ktiv/p5":"c-2bd0bf8526.bin","ktiv/p6":"c-812e6f854e.bin","ktiv/p7":"c-e2b2c5db19.bin","ktiv/print":"c-8bb6d77301.bin","ktiv/tool":"c-f1aeeb0cf5.bin","ktiv/tool1":"c-0d6ed4efdf.bin","ktiv/tool2":"c-8906c89b90.bin","lib":"c-824b509ccb.bin","mahsom/p1":"c-1647bf92c2.bin","mahsom/p2":"c-64fa488776.bin","mahsom/p3":"c-4ec744d8d6.bin","morah/p1":"c-56d63602af.bin","morah/p2":"c-82f9ad02f1.bin","morah/p3":"c-4aa71a3e52.bin","morah/p4":"c-1db6499ebc.bin","p1":"c-f2f7d69ea4.bin","p2":"c-0d275b0413.bin","p3":"c-b10ea3ebd0.bin","p4":"c-c11058f13d.bin","p5":"c-6164f7e5db.bin"};
+  var CBIN = {"all":"c-34bfffb26a.bin","boker/p1":"c-f915916414.bin","boker/p2":"c-e57a656213.bin","boker/p3":"c-5e69e74b0f.bin","boker/p4":"c-87a7653a77.bin","boker/p5":"c-a3001be664.bin","home":"c-3ef65f83b3.bin","ktiv/grab":"c-e8d95afd1d.bin","ktiv/p1":"c-c40f6312fb.bin","ktiv/p2":"c-9b8cfc2ebb.bin","ktiv/p3":"c-687b193e4d.bin","ktiv/p4":"c-fec6f617a5.bin","ktiv/p5":"c-2bd0bf8526.bin","ktiv/p6":"c-812e6f854e.bin","ktiv/p7":"c-e2b2c5db19.bin","ktiv/print":"c-670dafaee2.bin","ktiv/tool":"c-831bcfe42b.bin","ktiv/tool1":"c-a7b63e25f0.bin","ktiv/tool2":"c-150528b30b.bin","lib":"c-824b509ccb.bin","mahsom/p1":"c-1647bf92c2.bin","mahsom/p2":"c-64fa488776.bin","mahsom/p3":"c-4ec744d8d6.bin","morah/p1":"c-56d63602af.bin","morah/p2":"c-82f9ad02f1.bin","morah/p3":"c-4aa71a3e52.bin","morah/p4":"c-1db6499ebc.bin","p1":"c-f2f7d69ea4.bin","p2":"c-0d275b0413.bin","p3":"c-b10ea3ebd0.bin","p4":"c-c11058f13d.bin","p5":"c-6164f7e5db.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
@@ -295,7 +295,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var KTIV_BTN = '<script>(function(){try{var R=location.href.split(/[?#]/)[0],o=document.getElementById("topOut"),b=document.createElement("a");b.href=R+"?c=ktiv";b.className="topOut";b.id="toKtiv";b.textContent="✍️ קורס שגיאות כתיב";b.style.textDecoration="none";b.style.display="inline-flex";b.style.alignItems="center";' +
     'if(o&&o.parentNode)o.parentNode.insertBefore(b,o);else{b.style.cssText+=";position:fixed;top:56px;left:10px;z-index:99;background:#13294b;color:#fff;padding:8px 14px;border-radius:999px";document.body.appendChild(b)}}catch(e){}})();<\/script>';
   // 🪜 1.12 (אבירם): "סדר בלי להתפזר - צעד 1, צעד 2, צעד 3". מסלול קבוע, כל צעד נפתח אחרי הקודם:
-  // 1 מי הילדים (עד 2) · 2 הדרכה להורה: שכפול (חובה) · 3 תרגילי שכפול עם הילד · 4 סרטון: איך עובד התרגול · 5 הילד מתחיל (מבדק לפי כיתה)
+  // 1 מי הילדים (עד 3, מ-11.12) · 2 הדרכה להורה: שכפול (חובה) · 3 תרגילי שכפול עם הילד · 4 סרטון: איך עובד התרגול · 5 הילד מתחיל (מבדק לפי כיתה)
   // אחרי זה במקביל: ההדרכה הבאה (חלק אחד בכל פעם) + האימון של היום לכל ילד.
   var KTIV_VID = '__KTIV_VID__'; // סרטון "איך עובד תרגול הכתיב" (ריק = עוד אין)
   if (/^__/.test(KTIV_VID)) KTIV_VID = '';
@@ -564,19 +564,19 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         tp(); return; }
       var list = v.kids.length ? JSON.parse(JSON.stringify(v.kids)) : [{ id: '1', name: '', g: '', k: 0 }];
       function paint() {
-        box.innerHTML = list.map(function (k, i) { return '<div class="kkid" data-i="' + i + '"><b>' + (i ? 'הילד השני' : 'הילד') + '</b>' +
+        box.innerHTML = list.map(function (k, i) { return '<div class="kkid" data-i="' + i + '"><b>' + (['הילד','הילד השני','הילד השלישי'][i] || 'הילד') + '</b>' +
           '<input class="kin" maxlength="20" placeholder="השם של הילד" value="' + esc(k.name) + '">' +
           '<div class="krow">' + [['b', '👦 בן'], ['g', '👧 בת']].map(function (x) { return '<button type="button" data-g="' + x[0] + '" aria-pressed="' + (k.g === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
           '<div class="krow"><span class="kkl">כיתה:</span>' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" data-k="' + n + '" aria-pressed="' + (+k.k === n) + '">' + KN[n] + '</button>'; }).join('') + '</div>' +
           (i ? '<button class="klink" type="button" data-del>✕ להסיר</button>' : '') + '</div>'; }).join('') +
-          (list.length < 2 ? '<button class="klink" type="button" id="kAdd">➕ יש עוד ילד (עד 2)</button>' : '') +
+          (list.length < 3 ? '<button class="klink" type="button" id="kAdd">➕ יש עוד ילד (עד 3)</button>' : '') +
           '<button class="kgo" type="button" id="kSave">' + (kidsOk(v) ? 'שמירה ✓' : 'שמירה, ומתחילים את הקורס ←') + '</button><p class="kn kwarn" id="kMsg"></p>';
         box.querySelectorAll('.kkid').forEach(function (el) { var k = list[+el.dataset.i];
           el.querySelector('.kin').oninput = function (e) { k.name = e.target.value.trim(); };
           el.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
             if (b.dataset.g) { k.g = b.dataset.g; paint(); } else if (b.dataset.k) { k.k = +b.dataset.k; paint(); } else if (b.hasAttribute('data-del')) { list.splice(+el.dataset.i, 1); paint(); } };
         });
-        var add = document.getElementById('kAdd'); if (add) add.onclick = function () { list.push({ id: list.some(function (x) { return x.id === '2'; }) ? '3' : '2', name: '', g: '', k: 0 }); paint(); };
+        var add = document.getElementById('kAdd'); if (add) add.onclick = function () { list.push({ id: ['2', '3', '4'].filter(function (d) { return !list.some(function (x) { return x.id === d; }); })[0], name: '', g: '', k: 0 }) /* 11.12 (אבירם): עד 3 ילדים לכולם */; paint(); };
         document.getElementById('kSave').onclick = function () {
           list.forEach(function (k) { k.name = String(k.name || '').trim(); });
           if (!list.every(function (k) { return k.name && k.g && k.k; })) { document.getElementById('kMsg').textContent = 'חסר משהו: לכל ילד צריך שם, בן או בת, וכיתה.'; return; }
@@ -648,7 +648,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var KFAQ = [
     ['😕 הילד לא רוצה לתרגל', 'מתחילים קטן: 5 דקות, באותה שעה בכל יום.<br>בפעמים הראשונות יושבים לידו, ומחמיאים על כל מילה נכונה.<br>כל יום שמסיימים = סקוויש חדש לאוסף 🧸, וזה עושה חשק לחזור.'],
     ['📅 פספסנו כמה ימים', 'לא נורא בכלל 💛<br>התרגול ממשיך בדיוק מאיפה שעצרתם. לא מתחילים מחדש, ולא מפסידים כלום.'],
-    ['👨‍👩‍👧‍👦 יש לי יותר מ-2 ילדים', 'בקורס יש מקום ל-2 ילדים.<br>יש לכם עוד ילד? כתבו לנו ל-service@a-h.co.il, ונמצא פתרון.'],
+    ['👨‍👩‍👧‍👦 יש לי יותר מ-3 ילדים', 'בקורס יש מקום ל-3 ילדים.<br>יש לכם עוד ילד? כתבו לנו ל-service@a-h.co.il, ונמצא פתרון.'],
     ['📱 איך מוסיפים אייקון למסך הבית', '<b>באייפון:</b> פותחים את הקישור בספארי ← כפתור השיתוף ← "הוספה למסך הבית".<br><b>באנדרואיד:</b> פותחים בכרום ← 3 הנקודות ← "הוספה למסך הבית".<br><b>במחשב:</b> בכרום ← 3 הנקודות ← "שמירה ושיתוף" ← "יצירת קיצור דרך".<br>את הקישור האישי של הילד מוצאים ב"🧒 תרגולים לילד".'],
     ['💻 התרגול על הטלפון או על המחשב?', 'גם וגם. הכי נוח: טאבלט או מחשב, כי המסך והמקלדת גדולים יותר.<br>כדאי שהילד יתאמן תמיד באותו מכשיר, עם הקישור האישי שלו. ככה התוכנית ממשיכה בדיוק מאיפה שעצר.'],
     ['📝 יש הכתבה בבית הספר', 'מעולה! מוסיפים את המילים של ההכתבה בתרגול של הילד, ב"המילים שלנו".<br>המערכת מתרגלת אותן איתו, עד שהוא כותב אותן בלי שגיאות.'],
