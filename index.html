@@ -528,7 +528,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
         '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else if (KTAB === 'faq') {
       h = top + '<h2>❓ שאלות</h2><div class="kfaq">' + KFAQ.map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div>' +
-        '<p class="kres"><b>לא מצאתם תשובה?</b><span>כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a>, ואנחנו עונים בכיף 💙</span></p>' +
+        '<p class="kres"><b>לא מצאתם תשובה?</b><span>כתבו לנו: <a href="mailto:service@a-h.co.il" onclick="kSup(this)">service@a-h.co.il</a>, ואנחנו עונים בכיף 💙</span></p>' +
         '<button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     } else if (KTAB === 'club') {
       h = top + '<div class="kclub"><h2>מה עוד אפשר ללמוד אצלנו?<br>מועדון הדור הבא! ⭐</h2>' +
@@ -543,7 +543,10 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     } else {
       h = top + '<h2>' + (T ? '✏️ פרטי התלמידים' : '👨‍👩‍👧 הילדים') + '</h2><div id="kKids"></div><button type="button" class="klink" data-tab="course">→ חזרה לקורס</button>';
     }
-    var foot = '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il">service@a-h.co.il</a></p><p class="kcopy">© 2026 כל הזכויות שמורות לאבירם היכל - העוצמה בחינוך</p>';
+    // 16.12 (גזית): במחשב בלי תוכנת מייל הקישור לא עושה כלום. מעתיקים את הכתובת ומראים הודעה, וגם מנסים לפתוח מייל
+window.kSup = function (a) { var m = 'service@a-h.co.il', done = function () { var n = a.nextElementSibling; if (!n || !n.classList.contains('kSupOk')) { n = document.createElement('span'); n.className = 'kSupOk'; n.style.cssText = 'display:block;font-weight:bold;color:#1b7f3b;margin-top:4px'; a.insertAdjacentElement('afterend', n); } n.textContent = '📋 הכתובת הועתקה. אפשר להדביק אותה במייל שלכם'; };
+  try { (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(done, function () { var t = document.createElement('textarea'); t.value = m; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }); } catch (e) { done(); } };
+var foot = '<button class="kout" type="button" id="kOut">✕ יציאה מהחשבון</button><p class="muted ksup">שאלה? כתבו לנו: <a href="mailto:service@a-h.co.il" onclick="kSup(this)">service@a-h.co.il</a></p><p class="kcopy">© 2026 כל הזכויות שמורות לאבירם היכל - העוצמה בחינוך</p>';
     if (T) h = h.split('→ חזרה לקורס').join('→ חזרה לתלמידים');
     // 🖥️ 2.12 (אבירם): "הקורס על כל המסך, כמו המועדון החדש": במחשב תפריט צד קבוע + מסך תוכן רחב. בטלפון: תפריט עליון ותוכן ברוחב מלא
     if (kidsOk(v)) { card.className = 'card ktivhome kwide';
