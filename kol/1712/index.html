@@ -22,6 +22,13 @@ h1{font-size:26px;margin:8px 0}
 .send{display:block;width:100%;font-size:22px;padding:14px;border-radius:14px;border:0;background:#2f6fe0;color:#fff;cursor:pointer;margin:20px 0 8px}
 .msg{font-size:19px;text-align:center;min-height:30px}
 .cnt{font-size:17px;color:#445}
+.nq{display:none;margin-top:12px;background:#fffbe9;border:1px solid #e8d48a;border-radius:12px;padding:12px}
+.nq.open{display:block}.nqb{font-size:16px;padding:6px 12px;border-radius:10px;border:1px solid #c9a93a;background:#fff3c4;cursor:pointer;margin-top:10px}
+.nq .t{font-size:30px;width:100%;box-sizing:border-box;padding:6px 10px;border-radius:10px;border:1px solid #bbb;font-family:Arial,sans-serif}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.keys button{font-size:15px;padding:5px 9px;border-radius:9px;border:1px solid #bbb;background:#fff;cursor:pointer}
+.keys button b{font-size:24px;display:block;line-height:1.1}
+.str{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.str button{font-size:16px;padding:7px 12px;border-radius:10px;border:1px solid #bbb;background:#fff;cursor:pointer}
+.str button.sel{background:#2f6fe0;color:#fff;border-color:#2f6fe0}
 </style></head><body>
 <div class="top"><button class="back" onclick="history.length>1?history.back():window.close()">→ חזרה</button><span class="cnt" id="cnt"></span><button class="back" onclick="window.close()">✕ יציאה</button></div>
 <div class="wrap">
@@ -31,7 +38,8 @@ h1{font-size:26px;margin:8px 0}
 1. לוחצים על הכפתורים ושומעים את מאיה: המילה, המשפט, ולפעמים גם חצי משפט.<br>
 2. אם הכל נשמע נכון: <b>✅ נשמע טוב</b>.<br>
 3. אם משהו לא נשמע נכון: <b>❌ לא טוב</b>, וכותבים במילה אחת מה לא בסדר (למשל "אמרה אֶרְאֶה").<br>
-4. בסוף הדף לוחצים <b>שליחה</b>. מה שסימנת נשמר גם אם סוגרים את הדף באמצע.
+4. <b>✍️ ניקוד והטעמה</b> (נפתח לבד כשלוחצים ❌): כותבים את המילה עם הניקוד הנכון בכפתורי הניקוד, ובוחרים איפה הטעם: בהברה האחרונה (מלרע, כמו "שולחָן") או בהברה שלפני האחרונה (מלעיל, כמו "ילֶד"). ככה אני מקליט מחדש בדיוק נכון.<br>
+5. בסוף הדף לוחצים <b>שליחה</b>. מה שסימנת נשמר גם אם סוגרים את הדף באמצע.
 </div>
 <div id="list"></div>
 <button class="send" id="send">📤 שליחה</button>
@@ -43,19 +51,33 @@ const V=JSON.parse(localStorage.getItem(KEY)||'{}');const save=()=>{localStorage
 const LAB={b:'▶ מילה',s:'▶ משפט',p:'▶ חצי משפט'};let au=null,cur=null;
 function play(btn,f){if(au){au.pause();if(cur)cur.classList.remove('on')}if(cur===btn){cur=null;return}au=new Audio('a/'+f);cur=btn;btn.classList.add('on');au.onended=()=>{btn.classList.remove('on');cur=null};au.play()}
 function cnt(){const n=D.filter(x=>V[x.w]&&V[x.w].v).length;document.getElementById('cnt').textContent='סומנו '+n+' מתוך '+D.length}
+const NQ=[['ְ','שווא'],['ִ','חיריק'],['ֵ','צירה'],['ֶ','סגול'],['ַ','פתח'],['ָ','קמץ'],['ֹ','חולם'],['ֻ','קובוץ'],['וּ','שורוק','raw'],['ּ','דגש'],['ׁ','שין ימנית'],['ׂ','שין שמאלית'],['ֲ','חטף פתח'],['ֱ','חטף סגול'],['ֳ','חטף קמץ']];
+const STR=[['r','הטעם בהברה האחרונה (מלרע)'],['l','הטעם בהברה שלפני האחרונה (מלעיל)'],['u','לא בטוחה']];
+const SL={r:'מלרע',l:'מלעיל',u:'לא בטוחה'};
 const L=document.getElementById('list');
 D.forEach((x,i)=>{const r=document.createElement('div');r.className='row';const st=V[x.w]||{};
- r.innerHTML='<div class="w">'+(i+1)+'. '+x.w+'</div><div class="s">'+x.s+'</div><div class="pl"></div><div class="vd"><button class="y">✅ נשמע טוב</button><button class="n">❌ לא טוב</button><input placeholder="מה לא בסדר? (רק אם ❌)"></div>';
+ r.innerHTML='<div class="w">'+(i+1)+'. '+x.w+'</div><div class="s">'+x.s+'</div><div class="pl"></div><div class="vd"><button class="y">✅ נשמע טוב</button><button class="n">❌ לא טוב</button><input class="note" placeholder="מה לא בסדר? (רק אם ❌)"></div><button class="nqb">✍️ ניקוד והטעמה</button><div class="nq"><div>כתבי את המילה עם הניקוד הנכון (לוחצים במקום הנכון במילה ואז על סימן הניקוד):</div><input class="t"><div class="keys"></div><div>איפה הטעם?</div><div class="str"></div></div>';
  const pl=r.querySelector('.pl');['b','s','p'].forEach(t=>{if(!x.c[t])return;const b=document.createElement('button');b.textContent=LAB[t];b.onclick=()=>play(b,x.c[t]);pl.appendChild(b)});
- const y=r.querySelector('.y'),n=r.querySelector('.n'),inp=r.querySelector('input');inp.value=st.note||'';
+ const y=r.querySelector('.y'),n=r.querySelector('.n'),inp=r.querySelector('.note');inp.value=st.note||'';
  const paint=()=>{const v=(V[x.w]||{}).v;y.classList.toggle('sel',v==='y');n.classList.toggle('sel',v==='n');r.classList.toggle('ok',v==='y');r.classList.toggle('bad',v==='n')};
- y.onclick=()=>{V[x.w]=Object.assign(V[x.w]||{},{v:'y'});save();paint()};n.onclick=()=>{V[x.w]=Object.assign(V[x.w]||{},{v:'n'});save();paint();inp.focus()};
+ y.onclick=()=>{V[x.w]=Object.assign(V[x.w]||{},{v:'y'});save();paint()};n.onclick=()=>{V[x.w]=Object.assign(V[x.w]||{},{v:'n'});save();paint();nq.classList.add('open');inp.focus()};
+ const nq=r.querySelector('.nq'),t=r.querySelector('.t'),K=r.querySelector('.keys'),S=r.querySelector('.str');
+ r.querySelector('.nqb').onclick=()=>nq.classList.toggle('open');
+ t.value=st.nq||x.w;if(st.nq||st.str||st.v==='n')nq.classList.add('open');
+ const setNq=()=>{V[x.w]=Object.assign(V[x.w]||{},{nq:t.value});save()};t.oninput=setNq;
+ NQ.forEach(([ch,name,raw])=>{const b=document.createElement('button');b.innerHTML='<b>'+(raw?ch:'ב'+ch)+'</b>'+name;
+  b.onmousedown=e=>e.preventDefault();
+  b.onclick=()=>{const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+ch+t.value.slice(z);t.focus();t.setSelectionRange(a+ch.length,a+ch.length);setNq()};K.appendChild(b)});
+ const del=document.createElement('button');del.innerHTML='<b>⌫</b>מחיקה';del.onmousedown=e=>e.preventDefault();
+ del.onclick=()=>{const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;if(a===z&&a>0){t.value=t.value.slice(0,a-1)+t.value.slice(a);t.setSelectionRange(a-1,a-1)}else{t.value=t.value.slice(0,a)+t.value.slice(z);t.setSelectionRange(a,a)}t.focus();setNq()};K.appendChild(del);
+ const rs=document.createElement('button');rs.innerHTML='<b>↺</b>להתחיל מחדש';rs.onmousedown=e=>e.preventDefault();rs.onclick=()=>{t.value=x.w;setNq()};K.appendChild(rs);
+ STR.forEach(([k,lab])=>{const b=document.createElement('button');b.textContent=lab;b.dataset.k=k;b.onclick=()=>{V[x.w]=Object.assign(V[x.w]||{},{str:k});save();S.querySelectorAll('button').forEach(q=>q.classList.toggle('sel',q.dataset.k===k))};if(st.str===k)b.classList.add('sel');S.appendChild(b)});
  inp.oninput=()=>{V[x.w]=Object.assign(V[x.w]||{},{note:inp.value});save()};paint();L.appendChild(r)});
 cnt();
 document.getElementById('send').onclick=async()=>{const M=document.getElementById('msg');
  const left=D.filter(x=>!(V[x.w]&&V[x.w].v));if(left.length){M.textContent='עוד '+left.length+' מילים בלי סימון: '+left.slice(0,5).map(x=>x.w).join(', ')+(left.length>5?'...':'');return}
  const bad=D.filter(x=>V[x.w].v==='n');
- const text='בדיקת קול שבועית '+WEEK+' (אורית): '+(D.length-bad.length)+' ✅, '+bad.length+' ❌\n'+D.map(x=>(V[x.w].v==='y'?'✅ ':'❌ ')+x.w+(V[x.w].note?' - '+V[x.w].note:'')).join('\n');
+ const text='בדיקת קול שבועית '+WEEK+' (אורית): '+(D.length-bad.length)+' ✅, '+bad.length+' ❌\n'+D.map(x=>(V[x.w].v==='y'?'✅ ':'❌ ')+x.w+(V[x.w].note?' - '+V[x.w].note:'')+((V[x.w].nq&&V[x.w].nq!==x.w)?' | ניקוד: '+V[x.w].nq:'')+(V[x.w].str?' | טעם: '+SL[V[x.w].str]:'')).join('\n');
  M.textContent='שולח...';
  try{const r=await fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'feedback',text,kid:'אורית',screen:'בדיקת קול '+WEEK,ver:'soundcheck',ua:navigator.userAgent})});const j=await r.json();
   M.textContent=j.ok?'✅ נשלח! תודה רבה אורית. אפשר לסגור את הדף.':'לא הצלחתי לשלוח. נסי שוב בעוד דקה.'}catch(e){M.textContent='לא הצלחתי לשלוח. בדקי שיש אינטרנט ונסי שוב.'}};
