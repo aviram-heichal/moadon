@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>בדיקת הקול - מילים חדשות באימון הכתיב</title>
+<style>
+body{font-family:Arial,sans-serif;font-size:19px;background:#f6f7fb;color:#1d2330;margin:0;line-height:1.6}
+.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}
+.top a,.top button{font-size:17px}
+.back{background:#eef;border:1px solid #ccd;border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none;color:#223}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0}
+.how{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:18px;border:1px solid #e3e5ee}
+.row{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:14px;border:2px solid #e3e5ee}
+.row.ok{border-color:#3bb36a;background:#f2fbf5}.row.bad{border-color:#e0574f;background:#fdf3f2}
+.w{font-size:28px;font-weight:bold}.s{color:#556;font-size:17px;margin:2px 0 10px}
+.pl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.pl button{font-size:18px;padding:9px 16px;border-radius:10px;border:1px solid #9ab;background:#eaf2ff;cursor:pointer}
+.pl button.on{background:#ffd966}
+.vd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vd button{font-size:19px;padding:9px 18px;border-radius:10px;border:1px solid #bbb;background:#fff;cursor:pointer}
+.vd .y.sel{background:#3bb36a;color:#fff;border-color:#3bb36a}.vd .n.sel{background:#e0574f;color:#fff;border-color:#e0574f}
+.vd input{flex:1;min-width:200px;font-size:18px;padding:8px 10px;border-radius:10px;border:1px solid #bbb}
+.send{display:block;width:100%;font-size:22px;padding:14px;border-radius:14px;border:0;background:#2f6fe0;color:#fff;cursor:pointer;margin:20px 0 8px}
+.msg{font-size:19px;text-align:center;min-height:30px}
+.cnt{font-size:17px;color:#445}
+</style></head><body>
+<div class="top"><button class="back" onclick="history.length>1?history.back():window.close()">→ חזרה</button><span class="cnt" id="cnt"></span><button class="back" onclick="window.close()">✕ יציאה</button></div>
+<div class="wrap">
+<h1>🎧 בדיקת הקול של המילים החדשות (שבוע 1712)</h1>
+<div class="how">
+<b>מה עושים:</b><br>
+1. לוחצים על הכפתורים ושומעים את מאיה: המילה, המשפט, ולפעמים גם חצי משפט.<br>
+2. אם הכל נשמע נכון: <b>✅ נשמע טוב</b>.<br>
+3. אם משהו לא נשמע נכון: <b>❌ לא טוב</b>, וכותבים במילה אחת מה לא בסדר (למשל "אמרה אֶרְאֶה").<br>
+4. בסוף הדף לוחצים <b>שליחה</b>. מה שסימנת נשמר גם אם סוגרים את הדף באמצע.
+</div>
+<div id="list"></div>
+<button class="send" id="send">📤 שליחה</button>
+<div class="msg" id="msg"></div>
+</div>
+<script>
+const D=[{"w": "לרוץ", "s": "בהפסקה אני אוהב לרוץ בחצר.", "c": {"b": "h324362a329.mp3", "s": "h94ac3ed180.mp3", "p": "ha6ec17024d.mp3"}}, {"w": "לקפוץ", "s": "הילדים אוהבים לקפוץ על הטרמפולינה.", "c": {"b": "h96d264f5ec.mp3", "s": "hc1dad596ae.mp3", "p": "h8b2cd6efd8.mp3"}}, {"w": "לשיר", "s": "אני אוהבת לשיר שירים של חנוכה.", "c": {"b": "h5dfb8d3393.mp3", "s": "h63776504ec.mp3", "p": "h8f11acff9b.mp3"}}, {"w": "לכתוב", "s": "המורה ביקשה לכתוב את התאריך במחברת.", "c": {"b": "h28b61e353b.mp3", "s": "he2f0fa9c96.mp3", "p": "he90ea0d9b6.mp3"}}, {"w": "לרקוד", "s": "בחתונה כולם קמו לרקוד.", "c": {"b": "h6764257d57.mp3", "s": "hf0b85ae154.mp3", "p": "h715d919b2c.mp3"}}, {"w": "לשחות", "s": "בקיץ אני לומד לשחות בבריכה.", "c": {"b": "h4d877f6e86.mp3", "s": "hbbf0cd4595.mp3", "p": "he102994dfc.mp3"}}, {"w": "עוד", "s": "אני רוצה עוד ארטיק.", "c": {"b": "h281806f27d.mp3", "s": "he366459bf7.mp3", "p": "hb82990d96b.mp3"}}, {"w": "קול", "s": "יש לה קול יפה כשהיא שרה.", "c": {"b": "hf5dbc1a0b1.mp3", "s": "h8da3947375.mp3", "p": "h6e49ad44a8.mp3"}}, {"w": "סבלנות", "s": "צריך סבלנות כדי לבנות מגדל גבוה.", "c": {"b": "hb41aa856ff.mp3", "s": "h2007210ee1.mp3", "p": "h694f1c3913.mp3"}}, {"w": "יופי", "s": "איזה יופי של ציור!", "c": {"b": "h88b6f5a7ea.mp3", "s": "hc74e4bf0e9.mp3", "p": "h6a483acd7e.mp3"}}, {"w": "אנגלית", "s": "אני לומד אנגלית בבית הספר.", "c": {"b": "h3f198cf48e.mp3", "s": "h08a5eddeb1.mp3", "p": "hf5c93b0c1f.mp3"}}, {"w": "אנגליה", "s": "אנגליה היא מדינה באירופה.", "c": {"b": "hb5092c2f4c.mp3", "s": "h41d020039c.mp3"}}, {"w": "גאווה", "s": "הרגשתי גאווה כשסיימתי את הציור.", "c": {"b": "h164075fab2.mp3", "s": "hd26f77d4e1.mp3", "p": "h087d24162d.mp3"}}, {"w": "אושר", "s": "כשניצחנו הרגשתי אושר גדול.", "c": {"b": "h66a2b06094.mp3", "s": "hccc9ddf8e1.mp3", "p": "h4c036ef198.mp3"}}, {"w": "ייאוש", "s": "ייאוש לא עוזר, צריך לנסות שוב.", "c": {"b": "h5e6f586fe2.mp3", "s": "h33f61a101e.mp3"}}, {"w": "שנאה", "s": "שנאה היא ההפך מאהבה.", "c": {"b": "hbe8c889c73.mp3", "s": "h06ddb5977e.mp3"}}, {"w": "אכזבה", "s": "כשהטיול בוטל הייתה אכזבה גדולה.", "c": {"b": "h2e973f7c2c.mp3", "s": "hdd34031915.mp3", "p": "hbdf32150eb.mp3"}}, {"w": "אדישות", "s": "אדישות זה כשלא אכפת לך משום דבר.", "c": {"b": "h91028fb8b3.mp3", "s": "hb6e77d9b24.mp3"}}, {"w": "אשמה", "s": "הוא הרגיש אשמה כי שבר את הכוס.", "c": {"b": "hdf3a03bbba.mp3", "s": "h31b6e1f2ec.mp3", "p": "h00e6c15c97.mp3"}}, {"w": "אחווה", "s": "בקבוצה שלנו יש אחווה גדולה.", "c": {"b": "h0249143f64.mp3", "s": "hc5a460105a.mp3", "p": "h2cf690a00f.mp3"}}, {"w": "להיכנס", "s": "אפשר להיכנס לכיתה?", "c": {"b": "haa1c8fbd58.mp3", "s": "hdd188e824b.mp3", "p": "he3b7928dd0.mp3"}}, {"w": "כמות", "s": "יש פה כמות גדולה של ספרים.", "c": {"b": "h6e4a843e71.mp3", "s": "hc93b13468e.mp3", "p": "h7af6d20dee.mp3"}}, {"w": "להספיק", "s": "אני רוצה להספיק לסיים לפני ההפסקה.", "c": {"b": "h1cb1f881e7.mp3", "s": "h921d69b1e2.mp3", "p": "hb82990d96b.mp3"}}, {"w": "מטבע", "s": "מצאתי מטבע של עשרה שקלים.", "c": {"b": "h5a41171ba7.mp3", "s": "h9ebd0e46f5.mp3", "p": "hadacb975c5.mp3"}}, {"w": "שקט", "s": "בספרייה צריך שקט.", "c": {"b": "h305775a550.mp3", "s": "h4d066fcbff.mp3", "p": "h661ab0053d.mp3"}}, {"w": "דווקא", "s": "אמרתי לא, והוא דווקא עשה את זה.", "c": {"b": "hb8015da185.mp3", "s": "he94eea0eed.mp3", "p": "h88f4c18f71.mp3"}}, {"w": "אינם", "s": "הילדים אינם בבית, הם בחוג.", "c": {"b": "hbf1f40bdc9.mp3", "s": "h02a0c0ab85.mp3", "p": "hee88ef5ae8.mp3"}}, {"w": "מצלתיים", "s": "מצלתיים עושים רעש חזק בתזמורת.", "c": {"b": "h443369f436.mp3", "s": "hb8ecabdafa.mp3"}}, {"w": "תווים", "s": "למדתי לקרוא תווים של שירים.", "c": {"b": "h6454e67dba.mp3", "s": "h71c5f66eb2.mp3", "p": "h1046977572.mp3"}}, {"w": "תרועה", "s": "בראש השנה שומעים תרועה של שופר.", "c": {"b": "h6f4a6799d7.mp3", "s": "h1835a2aae5.mp3", "p": "h3f4f1d377f.mp3"}}, {"w": "תזמורת", "s": "תזמורת גדולה ניגנה בטקס.", "c": {"b": "heecb7df94f.mp3", "s": "h722143d351.mp3"}}, {"w": "תקליט", "s": "סבא שם תקליט ישן ושמענו שיר.", "c": {"b": "h209dffd37a.mp3", "s": "hf225b78d94.mp3", "p": "hfb6524c0e4.mp3"}}, {"w": "תקיעה", "s": "שמענו תקיעה ארוכה בשופר.", "c": {"b": "h5e42d3acd5.mp3", "s": "h0940b2fa33.mp3", "p": "hcd30b50c95.mp3"}}, {"w": "מקלדת", "s": "המקלדת של המחשב נשברה.", "c": {"b": "h42741db8be.mp3", "s": "h0fd07882c0.mp3"}}, {"w": "נגינה", "s": "אני הולכת לשיעור נגינה בפסנתר.", "c": {"b": "h5fd9f9ef4f.mp3", "s": "hb8246c37ff.mp3", "p": "ha9070eebfc.mp3"}}, {"w": "מה", "s": "מה שלומך?", "c": {"b": "hd1fbf1441f.mp3", "s": "h6f8723b786.mp3"}}, {"w": "לחקות", "s": "התוכי יודע לחקות את הקול שלי.", "c": {"b": "h2a5f81fb00.mp3", "s": "h59573f4aaf.mp3", "p": "h5c2ffc6a11.mp3"}}, {"w": "אורתופד", "s": "האורתופד בדק לי את הרגל.", "c": {"b": "ha3e72b4d3a.mp3", "s": "h85f2f41a15.mp3"}}, {"w": "מברג", "s": "אבא סגר את הבורג עם מברג.", "c": {"b": "h501ba64af3.mp3", "s": "hd83ea6f749.mp3", "p": "h4b6f05b1c2.mp3"}}, {"w": "חשב", "s": "הוא חשב הרבה לפני שענה.", "c": {"b": "h6bffca4496.mp3", "s": "h84f731eef8.mp3", "p": "h33752a19b9.mp3"}}, {"w": "תן", "s": "תן לי בבקשה את העיפרון.", "c": {"b": "h7d580770c2.mp3", "s": "hb86880de72.mp3"}}, {"w": "לי", "s": "תן לי בבקשה את העיפרון.", "c": {"b": "h5fc5242d07.mp3", "s": "hb86880de72.mp3", "p": "h6c84b7e5a5.mp3"}}, {"w": "בית", "s": "יש לנו בית עם גינה.", "c": {"b": "h248124826a.mp3", "s": "h395d692ed0.mp3", "p": "h5238bb8b65.mp3"}}, {"w": "עניבה", "s": "אבא שם עניבה לחתונה.", "c": {"b": "h8d10408d77.mp3", "s": "h8229d6b20f.mp3", "p": "h8b254191eb.mp3"}}, {"w": "צבוע", "s": "הקיר צבוע בכחול.", "c": {"b": "h514cf0990a.mp3", "s": "ha2fe41f90f.mp3", "p": "h18a8dbc703.mp3"}}, {"w": "גרוע", "s": "הסרט היה ממש גרוע.", "c": {"b": "h9c89fe11d6.mp3", "s": "heb45415117.mp3", "p": "h66a46dc679.mp3"}}],WEEK='1712',URL='https://script.google.com/macros/s/AKfycbx9VEANkpfuMCsm3b2cQ2Y2oO7zpYqWBzh0WGQCb6dGzxj4eoNbY8PcjLfmzz9ZX1y_eg/exec',KEY='soundcheck-'+WEEK;
+const V=JSON.parse(localStorage.getItem(KEY)||'{}');const save=()=>{localStorage.setItem(KEY,JSON.stringify(V));cnt()};
+const LAB={b:'▶ מילה',s:'▶ משפט',p:'▶ חצי משפט'};let au=null,cur=null;
+function play(btn,f){if(au){au.pause();if(cur)cur.classList.remove('on')}if(cur===btn){cur=null;return}au=new Audio('a/'+f);cur=btn;btn.classList.add('on');au.onended=()=>{btn.classList.remove('on');cur=null};au.play()}
+function cnt(){const n=D.filter(x=>V[x.w]&&V[x.w].v).length;document.getElementById('cnt').textContent='סומנו '+n+' מתוך '+D.length}
+const L=document.getElementById('list');
+D.forEach((x,i)=>{const r=document.createElement('div');r.className='row';const st=V[x.w]||{};
+ r.innerHTML='<div class="w">'+(i+1)+'. '+x.w+'</div><div class="s">'+x.s+'</div><div class="pl"></div><div class="vd"><button class="y">✅ נשמע טוב</button><button class="n">❌ לא טוב</button><input placeholder="מה לא בסדר? (רק אם ❌)"></div>';
+ const pl=r.querySelector('.pl');['b','s','p'].forEach(t=>{if(!x.c[t])return;const b=document.createElement('button');b.textContent=LAB[t];b.onclick=()=>play(b,x.c[t]);pl.appendChild(b)});
+ const y=r.querySelector('.y'),n=r.querySelector('.n'),inp=r.querySelector('input');inp.value=st.note||'';
+ const paint=()=>{const v=(V[x.w]||{}).v;y.classList.toggle('sel',v==='y');n.classList.toggle('sel',v==='n');r.classList.toggle('ok',v==='y');r.classList.toggle('bad',v==='n')};
+ y.onclick=()=>{V[x.w]=Object.assign(V[x.w]||{},{v:'y'});save();paint()};n.onclick=()=>{V[x.w]=Object.assign(V[x.w]||{},{v:'n'});save();paint();inp.focus()};
+ inp.oninput=()=>{V[x.w]=Object.assign(V[x.w]||{},{note:inp.value});save()};paint();L.appendChild(r)});
+cnt();
+document.getElementById('send').onclick=async()=>{const M=document.getElementById('msg');
+ const left=D.filter(x=>!(V[x.w]&&V[x.w].v));if(left.length){M.textContent='עוד '+left.length+' מילים בלי סימון: '+left.slice(0,5).map(x=>x.w).join(', ')+(left.length>5?'...':'');return}
+ const bad=D.filter(x=>V[x.w].v==='n');
+ const text='בדיקת קול שבועית '+WEEK+' (אורית): '+(D.length-bad.length)+' ✅, '+bad.length+' ❌\n'+D.map(x=>(V[x.w].v==='y'?'✅ ':'❌ ')+x.w+(V[x.w].note?' - '+V[x.w].note:'')).join('\n');
+ M.textContent='שולח...';
+ try{const r=await fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'feedback',text,kid:'אורית',screen:'בדיקת קול '+WEEK,ver:'soundcheck',ua:navigator.userAgent})});const j=await r.json();
+  M.textContent=j.ok?'✅ נשלח! תודה רבה אורית. אפשר לסגור את הדף.':'לא הצלחתי לשלוח. נסי שוב בעוד דקה.'}catch(e){M.textContent='לא הצלחתי לשלוח. בדקי שיש אינטרנט ונסי שוב.'}};
+</script></body></html>
