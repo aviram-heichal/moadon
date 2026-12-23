@@ -132,17 +132,21 @@ function login(err){
   modeEl.hidden = true;
   app.innerHTML = '<div class="login"><h2 style="margin:0 0 6px">ברוכים הבאים למילון הפשוט 📖</h2>' +
     '<p style="margin:0;color:var(--soft)">כל מילה, מכל תחום, מוסברת בפשטות: להורה וגם לילד.</p>' +
-    '<p style="margin:16px 0 0">🎁 המילון פתוח לכם במתנה. כותבים את המייל שלכם ונכנסים:</p>' +
-    '<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com">' +
-    '<label style="display:flex;gap:8px;align-items:flex-start;font-size:16px;color:var(--soft);margin:0 0 12px;cursor:pointer"><input id="nw" type="checkbox" style="width:auto;margin:4px 0 0">אשמח לקבל מאבירם היכל טיפים להורים במייל (אפשר להסיר בכל רגע)</label>' +
+    '<p style="margin:16px 0 0">🎁 המילון פתוח לכם במתנה. כותבים שם ומייל ונכנסים:</p>' +
+    '<input id="nm" type="text" autocomplete="given-name" placeholder="השם שלכם" style="direction:rtl;text-align:right">' +
+    '<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="margin-top:0">' +
+    '<p style="font-size:16px;color:var(--soft);margin:0 0 12px">בכניסה מצטרפים גם לטיפים להורים מאבירם היכל במייל. אפשר להסיר בכל רגע.</p>' +
     '<button class="btn" id="go">כניסה למילון</button><div class="err" id="er">' + (err || '') + '</div></div>';
-  var em = document.getElementById('em'), go = document.getElementById('go');
-  em.focus();
+  var em = document.getElementById('em'), go = document.getElementById('go'), nm = document.getElementById('nm');
+  nm.focus();
+  nm.onkeydown = function (e) { if (e.key === 'Enter') em.focus(); };
   em.onkeydown = function (e) { if (e.key === 'Enter') go.click(); };
   go.onclick = function () {
     go.disabled = true; go.textContent = 'בודקים...';
-    call({ a: 'dictIn', email: em.value, news: document.getElementById('nw').checked ? 1 : 0 }).then(function (r) {
-      if (r.ok) { localStorage.setItem('milon-dt', r.dt); if (r.guest) localStorage.setItem('milon-guest', '1'); else localStorage.removeItem('milon-guest'); start(); return; }
+    call({ a: 'dictIn', email: em.value, name: nm.value }).then(function (r) {
+      if (r.ok) { localStorage.setItem('milon-dt', r.dt); localStorage.setItem('milon-name', nm.value.trim());
+        if (r.mailLink) localStorage.setItem('milon-maillink', '1'); else localStorage.removeItem('milon-maillink');
+        if (r.guest) { localStorage.setItem('milon-guest', '1'); localStorage.removeItem('milon-saved'); } else localStorage.removeItem('milon-guest'); start(); return; }
       go.disabled = false; go.textContent = 'כניסה למילון';
       document.getElementById('er').innerHTML = r.why === 'email' ? 'צריך לכתוב מייל מלא, למשל name@gmail.com' : 'משהו לא עבד. נסו שוב בעוד רגע.';
     }).catch(function () { go.disabled = false; go.textContent = 'כניסה למילון'; document.getElementById('er').textContent = 'אין חיבור כרגע. נסו שוב בעוד רגע.'; });
@@ -165,10 +169,35 @@ function home(){
   app.innerHTML = searchBar('') +
     '<p class="hint">כל מילה מכל תחום: מילה מהשיעורים, מספר, מהחדשות או מהמחברת.</p>' +
     (r.length ? '<div class="recent">' + r.map(function (w) { return '<button class="chip" data-w="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') +
+    saveBox() +
     (localStorage.getItem('milon-guest') === '1' && !localStorage.getItem('club-acct') ?
       '<div class="box" style="margin-top:28px;text-align:center"><p style="margin:0 0 6px">🎁 המילון הוא מתנה מאבירם היכל, העוצמה בחינוך.</p>' +
       '<p style="margin:0">רוצים כלים כאלה כל שבוע, בלי מאבקים בשיעורי הבית? <a href="https://heichal.ravpage.co.il/moadon-hw" target="_blank">מועדון הדור הבא</a></p></div>' : '');
-  bindSearch(); bindChips(); document.getElementById('q').focus();
+  bindSearch(); bindChips(); bindSave(); document.getElementById('q').focus();
+}
+// 23.12 אבירם: שתי דלתות לשמור את המילון - לשמור את הקישור עכשיו, או לקבל אותו למייל
+var SITE = 'https://aviram-heichal.github.io/moadon/milon/';
+function saveBox(){
+  if (localStorage.getItem('milon-guest') !== '1' || localStorage.getItem('milon-saved') === 'x') return '';
+  var mail = localStorage.getItem('milon-maillink') === '1';
+  return '<div class="box" id="savebox" style="margin-top:22px;border:2px solid var(--blue)">' +
+    '<h3><b>📌</b>שמרו את המילון, כדי לחזור אליו מתי שרוצים</h3>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
+    '<button class="btn" id="svcopy">📋 העתקת הקישור</button>' +
+    '<a class="btn" style="text-decoration:none;background:#1f9d63" target="_blank" href="https://wa.me/?text=' + encodeURIComponent('📖 המילון הפשוט: ' + SITE) + '">💬 לשלוח לעצמי בווטסאפ</a>' +
+    (mail ? '<button class="btn" id="svmail" style="background:#c2540a">📧 שלחו לי את הקישור למייל</button>' : '') +
+    '</div><p style="font-size:17px;color:var(--soft);margin:12px 0 0">📲 בטלפון אפשר גם: בתפריט (שלוש הנקודות או החץ) בוחרים "הוספה למסך הבית".</p>' +
+    '<p id="svmsg" style="font-weight:700;color:var(--ok);margin:8px 0 0"></p>' +
+    '<button class="btn2" id="svx" style="margin-top:10px">✕ סגירה, כבר שמרתי</button></div>';
+}
+function bindSave(){
+  var c = document.getElementById('svcopy'); if (!c) return;
+  var msg = function (t) { document.getElementById('svmsg').textContent = t; };
+  c.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(SITE) : Promise.reject()).then(function () { msg('✅ הקישור הועתק. אפשר להדביק אותו בפתק או בהודעה לעצמכם.'); }, function () { msg('הקישור: ' + SITE); }); };
+  var m = document.getElementById('svmail');
+  if (m) m.onclick = function () { m.disabled = true; msg('שולחים...');
+    call({ a: 'dictMailLink', name: localStorage.getItem('milon-name') || '' }).then(function (r) { msg(r.ok ? '✅ נשלח! הקישור מחכה לכם במייל (אם לא רואים, כדאי להציץ גם בקידומי מכירות).' : 'לא הצלחנו לשלוח כרגע. אפשר להעתיק את הקישור במקום.'); m.disabled = false; }, function () { msg('אין חיבור כרגע. נסו שוב בעוד רגע.'); m.disabled = false; }); };
+  document.getElementById('svx').onclick = function () { localStorage.setItem('milon-saved', 'x'); var b = document.getElementById('savebox'); if (b) b.remove(); };
 }
 function bindChips(){ [].forEach.call(app.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { look(b.dataset.w); }; }); }
 
