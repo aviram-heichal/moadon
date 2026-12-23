@@ -171,7 +171,7 @@ function look(w){
   app.innerHTML = searchBar(w) + '<div class="msg"><div class="spin"></div><h2>מחפשים את "' + esc(w) + '"...</h2>' +
     '<p style="margin:0;color:var(--soft)" id="slow"></p></div>';
   bindSearch();
-  var t = setTimeout(function () { var s = document.getElementById('slow'); if (s) s.textContent = 'המילה הזאת חדשה במילון, אז אנחנו כותבים לה עכשיו ערך מלא. זה לוקח עד דקה, ורק בפעם הראשונה ✍️'; }, 2500);
+  var t = setTimeout(function () { var s = document.getElementById('slow'); if (s) s.textContent = 'אם זו מילה חדשה במילון, אנחנו כותבים לה עכשיו ערך מלא. זה לוקח עד דקה, ורק בפעם הראשונה ✍️'; }, 6000);
   call({ a: 'dict', w: w }).then(function (r) {
     clearTimeout(t);
     if (r.ok) { addRecent(r.e.plain || w); CUR = r.e; show(r.e); return; }
