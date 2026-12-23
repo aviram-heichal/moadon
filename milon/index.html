@@ -186,7 +186,7 @@ function list(a){ return a && a.length ? '<ul>' + a.map(function (x) { return '<
 function show(e){
   modeEl.hidden = false;
   var tags = [e.gender, e.pos, e.field].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
-  var pic = e.pic && e.pic.src ? '<div class="pic"><img src="' + esc(e.pic.src) + '" alt="' + esc(e.plain) + '" onerror="this.parentNode.remove()"><a href="' + esc(e.pic.page) + '" target="_blank" rel="noopener">תמונה: ויקישיתוף</a></div>' : '';
+  var pic = e.pic && e.pic.src ? '<div class="pic"><img src="' + esc(String(e.pic.src).replace(/\/\d+px-/, '/330px-')) + '" alt="' + esc(e.plain) + '" onerror="this.parentNode.remove()"><a href="' + esc(e.pic.page) + '" target="_blank" rel="noopener">תמונה: ויקישיתוף</a></div>' : '';
   var head = '<div class="head"><div><div class="w">' + esc(e.word || e.plain) + '</div><div class="tags">' + tags + '</div></div>' + pic + '</div>';
   var syn = e.synonyms && e.synonyms.length ? '<div class="syn">' + e.synonyms.map(function (s) { return '<button class="chip" data-w="' + esc(s.split('(')[0].trim()) + '">' + esc(s) + '</button>'; }).join('') + '</div>' : '';
   var idi = e.idioms && e.idioms.length ? '<ul>' + e.idioms.map(function (i) { return '<li><b>' + esc(i.t) + '</b>' + (i.m ? ' - ' + esc(i.m) : '') + '</li>'; }).join('') + '</ul>' : '';
