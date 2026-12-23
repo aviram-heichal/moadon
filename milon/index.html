@@ -124,19 +124,19 @@ function login(err){
   modeEl.hidden = true;
   app.innerHTML = '<div class="login"><h2 style="margin:0 0 6px">ברוכים הבאים למילון הפשוט 📖</h2>' +
     '<p style="margin:0;color:var(--soft)">כל מילה, מכל תחום, מוסברת בפשטות: להורה וגם לילד.</p>' +
-    '<p style="margin:16px 0 0">כותבים את המייל שאיתו נרשמתם למועדון:</p>' +
+    '<p style="margin:16px 0 0">🎁 המילון פתוח לכם במתנה. כותבים את המייל שלכם ונכנסים:</p>' +
     '<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com">' +
+    '<label style="display:flex;gap:8px;align-items:flex-start;font-size:16px;color:var(--soft);margin:0 0 12px;cursor:pointer"><input id="nw" type="checkbox" style="width:auto;margin:4px 0 0">אשמח לקבל מאבירם היכל טיפים להורים במייל (אפשר להסיר בכל רגע)</label>' +
     '<button class="btn" id="go">כניסה למילון</button><div class="err" id="er">' + (err || '') + '</div></div>';
   var em = document.getElementById('em'), go = document.getElementById('go');
   em.focus();
   em.onkeydown = function (e) { if (e.key === 'Enter') go.click(); };
   go.onclick = function () {
     go.disabled = true; go.textContent = 'בודקים...';
-    call({ a: 'dictIn', email: em.value }).then(function (r) {
-      if (r.ok) { localStorage.setItem('milon-dt', r.dt); start(); return; }
+    call({ a: 'dictIn', email: em.value, news: document.getElementById('nw').checked ? 1 : 0 }).then(function (r) {
+      if (r.ok) { localStorage.setItem('milon-dt', r.dt); if (r.guest) localStorage.setItem('milon-guest', '1'); else localStorage.removeItem('milon-guest'); start(); return; }
       go.disabled = false; go.textContent = 'כניסה למילון';
-      document.getElementById('er').innerHTML = r.why === 'email' ? 'צריך לכתוב מייל מלא, למשל name@gmail.com' :
-        'המייל הזה לא מופיע אצלנו במועדון. אולי נרשמתם עם מייל אחר? <br>עוד לא במועדון? <a href="' + esc(r.join) + '">להצטרפות</a>';
+      document.getElementById('er').innerHTML = r.why === 'email' ? 'צריך לכתוב מייל מלא, למשל name@gmail.com' : 'משהו לא עבד. נסו שוב בעוד רגע.';
     }).catch(function () { go.disabled = false; go.textContent = 'כניסה למילון'; document.getElementById('er').textContent = 'אין חיבור כרגע. נסו שוב בעוד רגע.'; });
   };
 }
@@ -156,7 +156,10 @@ function home(){
   var r = recent();
   app.innerHTML = searchBar('') +
     '<p class="hint">כל מילה מכל תחום: מילה מהשיעורים, מספר, מהחדשות או מהמחברת.</p>' +
-    (r.length ? '<div class="recent">' + r.map(function (w) { return '<button class="chip" data-w="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '');
+    (r.length ? '<div class="recent">' + r.map(function (w) { return '<button class="chip" data-w="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') +
+    (localStorage.getItem('milon-guest') === '1' && !localStorage.getItem('club-acct') ?
+      '<div class="box" style="margin-top:28px;text-align:center"><p style="margin:0 0 6px">🎁 המילון הוא מתנה מאבירם היכל, העוצמה בחינוך.</p>' +
+      '<p style="margin:0">רוצים כלים כאלה כל שבוע, בלי מאבקים בשיעורי הבית? <a href="https://heichal.ravpage.co.il/moadon-hw" target="_blank">מועדון הדור הבא</a></p></div>' : '');
   bindSearch(); bindChips(); document.getElementById('q').focus();
 }
 function bindChips(){ [].forEach.call(app.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { look(b.dataset.w); }; }); }
@@ -195,7 +198,8 @@ function show(e){
   if (MODE === 'kid') {
     body = box('🧒', 'מה זה?', e.kid_def ? '<p>' + esc(e.kid_def) + '</p>' : '', 1) +
       box('🧩', 'ככה זה', e.kid_explain ? '<p>' + esc(e.kid_explain) + '</p>' : '', 1) +
-      box('✍️', 'משפטים עם המילה', list(e.examples)) +
+      box('✍️', 'משפטים עם המילה', list(e.kid_examples && e.kid_examples.length ? e.kid_examples : e.examples), 1) +
+      box('📜', 'מאיפה המילה הגיעה', (e.kid_origin || e.origin) ? '<p>' + esc(e.kid_origin || e.origin) + '</p>' : '', 1) +
       box('🇬🇧', 'באנגלית', e.en ? '<div class="en">' + esc(e.en) + '</div>' : '');
   } else {
     body = box(1, 'מה זה אומר', def) +
@@ -204,7 +208,9 @@ function show(e){
       box(4, 'מילים נרדפות', syn) +
       box(5, 'מאיפה המילה הגיעה', e.origin ? '<p>' + esc(e.origin) + '</p>' : '') +
       box(6, 'ההגדרה לילד', e.kid_def ? '<p>' + esc(e.kid_def) + '</p>' : '', 1) +
-      box(7, 'איך להסביר לילד', e.kid_explain ? '<p>' + esc(e.kid_explain) + '</p>' : '', 1) +
+      box(7, 'איך להסביר לילד', (e.kid_explain ? '<p>' + esc(e.kid_explain) + '</p>' : '') +
+        (e.kid_examples && e.kid_examples.length ? '<p style="margin:10px 0 4px;font-weight:700">משפטים לילד:</p>' + list(e.kid_examples) : '') +
+        (e.kid_origin ? '<p style="margin:10px 0 4px;font-weight:700">המקור, בשפה של ילד:</p><p>' + esc(e.kid_origin) + '</p>' : ''), 1) +
       box(8, 'באנגלית', e.en ? '<div class="en">' + esc(e.en) + '</div>' : '') +
       box(9, 'מאיפה המילה האנגלית הגיעה', e.en_origin ? '<p>' + esc(e.en_origin) + '</p>' : '');
   }
