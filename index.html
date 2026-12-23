@@ -278,7 +278,7 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
   var FBIN = "f-67465a7a28.bin";          // 🧠 26.11: השיעור הראשון בחשבון למורים (#first), קובץ מוצפן נפרד
   var firstMode = /^#first(?:&|$)/.test(location.hash);
   // 📚 28.11 (אבירם): אפליקציית המועדון (ההדרכות והקורסים) בתוך אותה כניסה. ?c=<דף> פותח דף מוצפן מתוך CBIN. בפיילוט: רק הבודקים
-  var CBIN = {"all":"c-34bfffb26a.bin","boker/p1":"c-f915916414.bin","boker/p2":"c-e57a656213.bin","boker/p3":"c-5e69e74b0f.bin","boker/p4":"c-87a7653a77.bin","boker/p5":"c-a3001be664.bin","home":"c-3ef65f83b3.bin","ktiv/grab":"c-e8d95afd1d.bin","ktiv/p1":"c-c40f6312fb.bin","ktiv/p2":"c-9b8cfc2ebb.bin","ktiv/p3":"c-687b193e4d.bin","ktiv/p4":"c-fec6f617a5.bin","ktiv/p5":"c-2bd0bf8526.bin","ktiv/p6":"c-812e6f854e.bin","ktiv/p7":"c-e2b2c5db19.bin","ktiv/print":"c-670dafaee2.bin","ktiv/tool":"c-e02809a52f.bin","ktiv/tool1":"c-a56f0406ec.bin","ktiv/tool2":"c-fca3ec04c0.bin","lib":"c-824b509ccb.bin","mahsom/p1":"c-1647bf92c2.bin","mahsom/p2":"c-135cffb25b.bin","mahsom/p3":"c-4ec744d8d6.bin","morah/p1":"c-56d63602af.bin","morah/p2":"c-82f9ad02f1.bin","morah/p3":"c-4aa71a3e52.bin","morah/p4":"c-1db6499ebc.bin","p1":"c-f2f7d69ea4.bin","p2":"c-0d275b0413.bin","p3":"c-b10ea3ebd0.bin","p4":"c-c11058f13d.bin","p5":"c-6164f7e5db.bin"};
+  var CBIN = {"all":"c-34bfffb26a.bin","boker/p1":"c-f915916414.bin","boker/p2":"c-e57a656213.bin","boker/p3":"c-5e69e74b0f.bin","boker/p4":"c-87a7653a77.bin","boker/p5":"c-a3001be664.bin","home":"c-3ef65f83b3.bin","ktiv/grab":"c-e8d95afd1d.bin","ktiv/p1":"c-c40f6312fb.bin","ktiv/p2":"c-9b8cfc2ebb.bin","ktiv/p3":"c-687b193e4d.bin","ktiv/p4":"c-fec6f617a5.bin","ktiv/p5":"c-2bd0bf8526.bin","ktiv/p6":"c-812e6f854e.bin","ktiv/p7":"c-e2b2c5db19.bin","ktiv/print":"c-670dafaee2.bin","ktiv/tool":"c-ca92f1cf32.bin","ktiv/tool1":"c-a56f0406ec.bin","ktiv/tool2":"c-0d7b45bbeb.bin","lib":"c-824b509ccb.bin","mahsom/p1":"c-1647bf92c2.bin","mahsom/p2":"c-135cffb25b.bin","mahsom/p3":"c-4ec744d8d6.bin","morah/p1":"c-56d63602af.bin","morah/p2":"c-82f9ad02f1.bin","morah/p3":"c-4aa71a3e52.bin","morah/p4":"c-1db6499ebc.bin","p1":"c-f2f7d69ea4.bin","p2":"c-0d275b0413.bin","p3":"c-b10ea3ebd0.bin","p4":"c-c11058f13d.bin","p5":"c-6164f7e5db.bin"};
   var clubPage = (location.search.match(/[?&]c=([\w\/-]+)/) || [])[1] || '';
   var clubMode = !!clubPage && !!CBIN[clubPage];
   // ✍️ 1.12 (אבירם): קורס "מחסלים שגיאות כתיב". ?c=ktiv = דף הבית של הקורס (נבנה כאן), ?c=ktiv/p1..p7 = החלקים, ?c=ktiv/tool = תרגול הכתיב לילד.
@@ -377,11 +377,12 @@ html.clubload body::after{content:"";position:fixed;top:50%;left:50%;width:42px;
     '<span id="kmFill" style="position:absolute;inset:0;width:0;background:#c9a227;opacity:.55;transition:none"></span><span style="position:relative">🔒 להורה</span></button>' +
     '<small style="background:#fffbe9;color:#13294b;border-radius:8px;padding:2px 8px;font-size:12px">לחיצה ארוכה = חזרה להורה</small></div>' +
     '<script>(function(){var b=document.getElementById("kmBtn"),f=document.getElementById("kmFill"),t=0,s=0,raf=0;' +
-    'function stop(){clearTimeout(t);cancelAnimationFrame(raf);f.style.width="0"}' +
+    'function stop(){clearTimeout(t);cancelAnimationFrame(raf);f.style.width="0";s=0}' +
     'function tick(){var p=Math.min(1,(Date.now()-s)/2000);f.style.width=(p*100)+"%";if(p<1)raf=requestAnimationFrame(tick)}' +
     'function go(){try{localStorage.removeItem("ktiv-kidmode")}catch(e){}location.href=' + JSON.stringify(R + '?c=ktiv#practice') + '}' +
-    'b.addEventListener("pointerdown",function(e){e.preventDefault();s=Date.now();tick();t=setTimeout(go,2000)});' +
-    '["pointerup","pointerleave","pointercancel"].forEach(function(n){b.addEventListener(n,stop)});' +
+    'function st0(e){if(e.cancelable)e.preventDefault();if(s)return;s=Date.now();tick();t=setTimeout(go,2000);try{if(e.pointerId!=null)b.setPointerCapture(e.pointerId)}catch(x){}}' + /* 23.12 גזית: בטלפון הלחיצה הארוכה לא עבדה. עכשיו גם מגע וגם עכבר, והאצבע יכולה לזוז קצת */
+    'b.addEventListener("pointerdown",st0);b.addEventListener("touchstart",st0,{passive:false});b.addEventListener("mousedown",st0);' +
+    '["pointerup","pointercancel","touchend","touchcancel","mouseup"].forEach(function(n){b.addEventListener(n,stop)});' +
     'b.addEventListener("click",function(e){e.preventDefault()});b.addEventListener("contextmenu",function(e){e.preventDefault()})})();<\/script>'; };
   // 📱 אייקון יפה במסך הבית (כתיב נכון): מניפסט + אייקון לאייפון, רק בדפי התרגול של הילד
   function homeIconTags(R) {
