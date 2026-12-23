@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>המילון הפשוט - מועדון הדור הבא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2540;--soft:#5b6480;--line:#e6e9f2;--bg:#f6f7fb;--card:#fff;--blue:#2f5bea;--blue2:#e9efff;--kid:#ff8a3d;--kid2:#fff2e8;--ok:#1f9d63}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,Arial,sans-serif;font-size:19px;line-height:1.6}
+button,input{font-family:inherit;font-size:inherit}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.back{background:none;border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer;color:var(--ink);font-weight:500;white-space:nowrap}
+.back:hover{border-color:var(--blue)}
+.brand{font-weight:800;font-size:21px}
+.brand small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.mode{margin-inline-start:auto;display:flex;background:var(--bg);border-radius:14px;padding:4px}
+.mode button{border:0;background:none;border-radius:10px;padding:6px 12px;cursor:pointer;color:var(--soft)}
+.mode button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 4px #0001}
+main{max-width:820px;margin:0 auto;padding:22px 16px 60px}
+.search{display:flex;gap:10px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 4px 18px #1d254010}
+.search:focus-within{border-color:var(--blue)}
+.search input{flex:1;border:0;outline:0;font-size:24px;padding:8px 12px;min-width:0;background:none}
+.search button{border:0;background:var(--blue);color:#fff;border-radius:14px;padding:0 22px;font-weight:700;cursor:pointer}
+.hint{color:var(--soft);font-size:16px;margin:10px 6px 0}
+.recent{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.msg{background:#fff;border-radius:20px;padding:26px;margin-top:22px;text-align:center;border:1px solid var(--line)}
+.msg h2{margin:0 0 8px;font-size:24px}
+.spin{width:44px;height:44px;border:5px solid var(--blue2);border-top-color:var(--blue);border-radius:50%;margin:6px auto 14px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.head{background:#fff;border-radius:22px;padding:22px 24px;margin-top:22px;border:1px solid var(--line);display:flex;gap:20px;align-items:center}
+.head .w{font-size:46px;font-weight:800;line-height:1.2}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{background:var(--blue2);color:var(--blue);border-radius:999px;padding:2px 12px;font-size:16px;font-weight:500}
+.pic{margin-inline-start:auto;text-align:center;flex-shrink:0}
+.pic img{width:170px;height:170px;object-fit:cover;border-radius:18px;background:var(--bg)}
+.pic a{display:block;font-size:12px;color:var(--soft);text-decoration:none}
+.grid{display:grid;gap:14px;margin-top:14px}
+.box{background:#fff;border-radius:20px;padding:18px 22px;border:1px solid var(--line)}
+.box h3{margin:0 0 6px;font-size:17px;color:var(--soft);font-weight:500;display:flex;gap:8px;align-items:center}
+.box h3 b{background:var(--blue2);color:var(--blue);border-radius:8px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.box p{margin:0}
+.box ul{margin:0;padding-inline-start:22px}
+.box li{margin:4px 0}
+.kidbox{background:var(--kid2);border-color:#ffd9bf}
+.kidbox h3 b{background:var(--kid);color:#fff}
+.syn{display:flex;flex-wrap:wrap;gap:8px}
+.en{font-size:28px;font-weight:700;direction:ltr;text-align:right}
+.kid .head .w{font-size:64px}
+.kid .box p,.kid .box li{font-size:24px}
+.flag{background:none;border:0;color:var(--soft);cursor:pointer;margin-top:18px;font-size:15px;text-decoration:underline}
+.login{max-width:520px;margin:30px auto;background:#fff;border-radius:22px;padding:28px;border:1px solid var(--line)}
+.login input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:20px;margin:12px 0;direction:ltr;text-align:right}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:14px;padding:12px 26px;font-weight:700;cursor:pointer}
+.btn2{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 22px;cursor:pointer}
+.err{color:#c62828;margin-top:6px}
+.modal{position:fixed;inset:0;background:#1d254066;display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+.modal .in{background:#fff;border-radius:20px;padding:22px;max-width:480px;width:100%}
+.modal textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px;font-family:inherit;font-size:18px}
+.row{display:flex;gap:10px;justify-content:flex-start;margin-top:12px;flex-wrap:wrap}
+footer{text-align:center;color:var(--soft);font-size:15px;margin-top:30px}
+@media (max-width:640px){.head{flex-direction:column-reverse;align-items:flex-start}.pic{margin:0}.head .w{font-size:38px}.mode button{padding:6px 8px;font-size:16px}.brand small{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="back" id="back">→ חזרה</button>
+  <div class="brand">📖 המילון הפשוט<small>של מועדון הדור הבא</small></div>
+  <div class="mode" id="mode" hidden>
+    <button data-m="parent" class="on">👨‍👩‍👧 להורה</button>
+    <button data-m="kid">🧒 לילד</button>
+  </div>
+</div>
+<main id="app"></main>
+<footer>המילון הפשוט · אבירם היכל - העוצמה בחינוך</footer>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbx9VEANkpfuMCsm3b2cQ2Y2oO7zpYqWBzh0WGQCb6dGzxj4eoNbY8PcjLfmzz9ZX1y_eg/exec';
+var HOME = 'https://aviram-heichal.github.io/moadon/';
+var P = new URLSearchParams(location.search);
+var app = document.getElementById('app');
+var MODE = P.get('kid') === '1' || localStorage.getItem('milon-mode') === 'kid' ? 'kid' : 'parent';
+var CUR = null;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function auth(){
+  var q = {};
+  try { var a = JSON.parse(localStorage.getItem('club-acct') || 'null'); if (a && a.t) q.t = a.t; } catch (e) {}
+  var kt = P.get('kt') || localStorage.getItem('milon-kt'); if (kt) { q.kt = kt; localStorage.setItem('milon-kt', kt); }
+  var dt = localStorage.getItem('milon-dt'); if (dt) q.dt = dt;
+  return q;
+}
+function hasAuth(){ var q = auth(); return !!(q.t || q.kt || q.dt); }
+function call(q){
+  var b = Object.assign(auth(), q);
+  return fetch(API, { method: 'POST', body: JSON.stringify(b) }).then(function (r) { return r.json(); });
+}
+
+// ---- חזרה: תמיד עובד (גם בלשונית חדשה) ----
+document.getElementById('back').onclick = function () {
+  if (CUR && app.querySelector('.head')) { CUR = null; history.replaceState(null, '', location.pathname + (MODE === 'kid' ? '?kid=1' : '')); home(); return; }
+  if (history.length > 1 && document.referrer) history.back(); else location.href = HOME;
+};
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = document.querySelector('.modal'); if (m) m.remove(); } });
+
+// ---- מצב הורה / ילד ----
+var modeEl = document.getElementById('mode');
+function setMode(m){
+  MODE = m; localStorage.setItem('milon-mode', m);
+  [].forEach.call(modeEl.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.m === m); });
+  document.body.classList.toggle('kid', m === 'kid');
+  if (CUR) show(CUR);
+}
+[].forEach.call(modeEl.querySelectorAll('button'), function (b) { b.onclick = function () { setMode(b.dataset.m); }; });
+
+// ---- כניסה ----
+function login(err){
+  modeEl.hidden = true;
+  app.innerHTML = '<div class="login"><h2 style="margin:0 0 6px">ברוכים הבאים למילון הפשוט 📖</h2>' +
+    '<p style="margin:0;color:var(--soft)">כל מילה, מכל תחום, מוסברת בפשטות: להורה וגם לילד.</p>' +
+    '<p style="margin:16px 0 0">כותבים את המייל שאיתו נרשמתם למועדון:</p>' +
+    '<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com">' +
+    '<button class="btn" id="go">כניסה למילון</button><div class="err" id="er">' + (err || '') + '</div></div>';
+  var em = document.getElementById('em'), go = document.getElementById('go');
+  em.focus();
+  em.onkeydown = function (e) { if (e.key === 'Enter') go.click(); };
+  go.onclick = function () {
+    go.disabled = true; go.textContent = 'בודקים...';
+    call({ a: 'dictIn', email: em.value }).then(function (r) {
+      if (r.ok) { localStorage.setItem('milon-dt', r.dt); start(); return; }
+      go.disabled = false; go.textContent = 'כניסה למילון';
+      document.getElementById('er').innerHTML = r.why === 'email' ? 'צריך לכתוב מייל מלא, למשל name@gmail.com' :
+        'המייל הזה לא מופיע אצלנו במועדון. אולי נרשמתם עם מייל אחר? <br>עוד לא במועדון? <a href="' + esc(r.join) + '">להצטרפות</a>';
+    }).catch(function () { go.disabled = false; go.textContent = 'כניסה למילון'; document.getElementById('er').textContent = 'אין חיבור כרגע. נסו שוב בעוד רגע.'; });
+  };
+}
+
+// ---- מסך הבית ----
+function recent(){ try { return JSON.parse(localStorage.getItem('milon-recent') || '[]'); } catch (e) { return []; } }
+function addRecent(w){ var r = recent().filter(function (x) { return x !== w; }); r.unshift(w); localStorage.setItem('milon-recent', JSON.stringify(r.slice(0, 12))); }
+function searchBar(val){
+  return '<form class="search" id="sf"><input id="q" autocomplete="off" placeholder="איזו מילה נבדוק?" value="' + esc(val || '') + '"><button>חיפוש</button></form>';
+}
+function bindSearch(){
+  var f = document.getElementById('sf'); if (!f) return;
+  f.onsubmit = function (e) { e.preventDefault(); var w = document.getElementById('q').value.trim(); if (w) look(w); };
+}
+function home(){
+  modeEl.hidden = false;
+  var r = recent();
+  app.innerHTML = searchBar('') +
+    '<p class="hint">כל מילה מכל תחום: מילה מהשיעורים, מספר, מהחדשות או מהמחברת.</p>' +
+    (r.length ? '<div class="recent">' + r.map(function (w) { return '<button class="chip" data-w="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '');
+  bindSearch(); bindChips(); document.getElementById('q').focus();
+}
+function bindChips(){ [].forEach.call(app.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { look(b.dataset.w); }; }); }
+
+// ---- חיפוש ----
+function look(w){
+  w = String(w).replace(/[֑-ׇ]/g, '').trim();
+  history.replaceState(null, '', location.pathname + '?w=' + encodeURIComponent(w) + (MODE === 'kid' ? '&kid=1' : ''));
+  app.innerHTML = searchBar(w) + '<div class="msg"><div class="spin"></div><h2>מחפשים את "' + esc(w) + '"...</h2>' +
+    '<p style="margin:0;color:var(--soft)" id="slow"></p></div>';
+  bindSearch();
+  var t = setTimeout(function () { var s = document.getElementById('slow'); if (s) s.textContent = 'המילה הזאת חדשה במילון, אז אנחנו כותבים לה עכשיו ערך מלא. זה לוקח עד דקה, ורק בפעם הראשונה ✍️'; }, 2500);
+  call({ a: 'dict', w: w }).then(function (r) {
+    clearTimeout(t);
+    if (r.ok) { addRecent(r.e.plain || w); CUR = r.e; show(r.e); return; }
+    if (r.why === 'out') { localStorage.removeItem('milon-dt'); login(); return; }
+    var m = r.why === 'queued' ? '<h2>✨ את "' + esc(w) + '" עוד אין במילון</h2><p style="margin:0">הכנסנו אותה לרשימה, והיא תהיה מוכנה עד מחר בבוקר.<br>מחפשים אותה שוב מחר, ומקבלים ערך מלא.</p>' :
+      r.why === 'notword' ? '<h2>לא מצאנו את "' + esc(w) + '"</h2>' + (r.suggest ? '<p>אולי התכוונתם ל:</p><button class="chip" data-w="' + esc(r.suggest) + '" style="font-size:24px">' + esc(r.suggest) + '</button>' : '<p style="margin:0">כדאי לבדוק את הכתיב ולנסות שוב.</p>') :
+      '<h2>כותבים את המילה בעברית</h2><p style="margin:0">לפחות 2 אותיות.</p>';
+    app.innerHTML = searchBar(w) + '<div class="msg">' + m + '</div>'; bindSearch(); bindChips();
+  }).catch(function () { clearTimeout(t); app.innerHTML = searchBar(w) + '<div class="msg"><h2>אין חיבור כרגע</h2><p style="margin:0">נסו שוב בעוד רגע.</p></div>'; bindSearch(); });
+}
+
+// ---- הערך ----
+function box(n, title, html, kid){ return html ? '<div class="box' + (kid ? ' kidbox' : '') + '"><h3><b>' + n + '</b>' + title + '</h3>' + html + '</div>' : ''; }
+function list(a){ return a && a.length ? '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
+function show(e){
+  modeEl.hidden = false;
+  var tags = [e.gender, e.pos, e.field].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+  var pic = e.pic && e.pic.src ? '<div class="pic"><img src="' + esc(e.pic.src) + '" alt="' + esc(e.plain) + '" onerror="this.parentNode.remove()"><a href="' + esc(e.pic.page) + '" target="_blank" rel="noopener">תמונה: ויקישיתוף</a></div>' : '';
+  var head = '<div class="head"><div><div class="w">' + esc(e.word || e.plain) + '</div><div class="tags">' + tags + '</div></div>' + pic + '</div>';
+  var syn = e.synonyms && e.synonyms.length ? '<div class="syn">' + e.synonyms.map(function (s) { return '<button class="chip" data-w="' + esc(s.split('(')[0].trim()) + '">' + esc(s) + '</button>'; }).join('') + '</div>' : '';
+  var idi = e.idioms && e.idioms.length ? '<ul>' + e.idioms.map(function (i) { return '<li><b>' + esc(i.t) + '</b>' + (i.m ? ' - ' + esc(i.m) : '') + '</li>'; }).join('') + '</ul>' : '';
+  var def = e.def ? '<p>' + esc(e.def) + '</p>' + (e.more && e.more.length ? '<p style="margin-top:8px;color:var(--soft)">עוד משמעות:</p>' + list(e.more) : '') : '';
+  var body;
+  if (MODE === 'kid') {
+    body = box('🧒', 'מה זה?', e.kid_def ? '<p>' + esc(e.kid_def) + '</p>' : '', 1) +
+      box('🧩', 'ככה זה', e.kid_explain ? '<p>' + esc(e.kid_explain) + '</p>' : '', 1) +
+      box('✍️', 'משפטים עם המילה', list(e.examples)) +
+      box('🇬🇧', 'באנגלית', e.en ? '<div class="en">' + esc(e.en) + '</div>' : '');
+  } else {
+    body = box(1, 'מה זה אומר', def) +
+      box(2, 'משפטים לדוגמה', list(e.examples)) +
+      box(3, 'ניבים וביטויים', idi) +
+      box(4, 'מילים נרדפות', syn) +
+      box(5, 'מאיפה המילה הגיעה', e.origin ? '<p>' + esc(e.origin) + '</p>' : '') +
+      box(6, 'ההגדרה לילד', e.kid_def ? '<p>' + esc(e.kid_def) + '</p>' : '', 1) +
+      box(7, 'איך להסביר לילד', e.kid_explain ? '<p>' + esc(e.kid_explain) + '</p>' : '', 1) +
+      box(8, 'באנגלית', e.en ? '<div class="en">' + esc(e.en) + '</div>' : '') +
+      box(9, 'מאיפה המילה האנגלית הגיעה', e.en_origin ? '<p>' + esc(e.en_origin) + '</p>' : '');
+  }
+  app.innerHTML = searchBar('') + head + '<div class="grid">' + body + '</div>' +
+    '<div style="text-align:center"><button class="flag" id="flag">🚩 משהו כאן לא מדויק?</button></div>';
+  bindSearch(); bindChips();
+  document.getElementById('flag').onclick = function () { flag(e); };
+  window.scrollTo(0, 0);
+}
+function flag(e){
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="in"><h3 style="margin:0 0 8px">מה לא מדויק ב"' + esc(e.plain) + '"?</h3><textarea id="nt" placeholder="למשל: הניקוד, ההגדרה, המשפט..."></textarea>' +
+    '<div class="row"><button class="btn" id="snd">לשלוח</button><button class="btn2" id="cx">✕ ביטול</button></div></div>';
+  document.body.appendChild(m);
+  m.onclick = function (ev) { if (ev.target === m) m.remove(); };
+  document.getElementById('cx').onclick = function () { m.remove(); };
+  document.getElementById('snd').onclick = function () {
+    call({ a: 'dictFlag', w: e.plain, note: document.getElementById('nt').value });
+    m.querySelector('.in').innerHTML = '<h3 style="margin:0 0 8px">תודה! 🙏</h3><p style="margin:0">נבדוק ונתקן.</p><div class="row"><button class="btn2" id="cx2">✕ סגירה</button></div>';
+    document.getElementById('cx2').onclick = function () { m.remove(); };
+  };
+}
+
+function start(){ setMode(MODE); var w = P.get('w'); if (w) look(w); else home(); }
+if (hasAuth()) start(); else login();
+</script>
+</body>
+</html>
