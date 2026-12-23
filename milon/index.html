@@ -71,6 +71,28 @@ main{max-width:820px;margin:0 auto;padding:22px 16px 60px}
 .flag{background:none;border:0;color:var(--soft);cursor:pointer;margin-top:18px;font-size:15px;text-decoration:underline}
 .login{max-width:520px;margin:30px auto;background:#fff;border-radius:22px;padding:28px;border:1px solid var(--line)}
 .login input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:20px;margin:12px 0;direction:ltr;text-align:right}
+.save{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px 22px;margin-top:26px;box-shadow:0 6px 24px #1d25400d}
+.save .x{position:absolute;top:14px;left:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px;font-size:15px;color:var(--soft);cursor:pointer}
+.save .x:hover{border-color:var(--blue);color:var(--blue)}
+.save h3{margin:0;font-size:25px;font-weight:800;color:var(--ink)}
+.save .sub{margin:4px 0 18px;color:var(--soft);font-size:18px}
+.save .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.save .opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:19px;font-weight:700;text-decoration:none;text-align:center;transition:border-color .15s,transform .15s}
+.save .opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.save .opt i{font-style:normal;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px}
+.save .o1 i{background:var(--blue2)}.save .o2 i{background:#e3f6ec}.save .o3 i{background:#fff0e4}
+.save .tip{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}
+.save .ok{font-weight:700;color:var(--ok);margin:12px 0 0;font-size:18px}
+.save .ok:empty{display:none}
+.friend{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#fff7ec,#fff);border:1px solid #f6d9b8;border-radius:22px;padding:20px 24px;margin-top:18px}
+.friend .gi{font-size:40px;line-height:1}
+.friend .tx{flex:1}
+.friend h3{margin:0;font-size:22px;font-weight:800}
+.friend p{margin:2px 0 0;color:var(--soft);font-size:17px}
+.fbtn{border:0;background:var(--kid);color:#fff;border-radius:14px;padding:12px 22px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;white-space:nowrap}
+.fbtn:hover{filter:brightness(.95)}
+.flagrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){.friend{flex-direction:column;text-align:center}}
 .btn{border:0;background:var(--blue);color:#fff;border-radius:14px;padding:12px 26px;font-weight:700;cursor:pointer}
 .btn2{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 22px;cursor:pointer}
 .err{color:#c62828;margin-top:6px}
@@ -187,27 +209,41 @@ function home(){
   app.innerHTML = searchBar('') +
     '<p class="hint">כל מילה מכל תחום: מילה מהשיעורים, מספר, מהחדשות או מהמחברת.</p>' +
     (r.length ? '<div class="recent">' + r.map(function (w) { return '<button class="chip" data-w="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') +
-    saveBox() +
+    saveBox() + friendBox() +
     (localStorage.getItem('milon-guest') === '1' && !localStorage.getItem('club-acct') ?
       '<div class="box" style="margin-top:28px;text-align:center"><p style="margin:0 0 6px">🎁 המילון הוא מתנה מאבירם היכל, העוצמה בחינוך.</p>' +
       '<p style="margin:0">רוצים כלים כאלה כל שבוע, בלי מאבקים בשיעורי הבית? <a href="https://heichal.ravpage.co.il/moadon-hw" target="_blank">מועדון הדור הבא</a></p></div>' : '');
-  bindSearch(); bindChips(); bindSave(); document.getElementById('q').focus();
+  bindSearch(); bindChips(); bindSave(); bindFriend(); document.getElementById('q').focus();
 }
 // 23.12 אבירם: שתי דלתות לשמור את המילון - לשמור את הקישור עכשיו, או לקבל אותו למייל
 var SITE = 'https://aviram-heichal.github.io/moadon/milon/';
 function saveBox(){
   if (localStorage.getItem('milon-guest') !== '1' || localStorage.getItem('milon-saved') === 'x') return '';
   var mail = localStorage.getItem('milon-maillink') === '1';
-  return '<div class="box" id="savebox" style="margin-top:22px;border:2px solid var(--blue)">' +
-    '<h3><b>📌</b>שמרו את המילון, כדי לחזור אליו מתי שרוצים</h3>' +
-    '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
-    '<button class="btn" id="svcopy">📋 העתקת הקישור</button>' +
-    '<a class="btn" style="text-decoration:none;background:#1f9d63" target="_blank" href="https://wa.me/?text=' + encodeURIComponent('📖 המילון הפשוט: ' + SITE) + '">💬 לשלוח לעצמי בווטסאפ</a>' +
-    (mail ? '<button class="btn" id="svmail" style="background:#c2540a">📧 שלחו לי את הקישור למייל</button>' : '') +
-    '</div><p style="font-size:17px;color:var(--soft);margin:12px 0 0">📲 בטלפון אפשר גם: בתפריט (שלוש הנקודות או החץ) בוחרים "הוספה למסך הבית".</p>' +
-    '<p id="svmsg" style="font-weight:700;color:var(--ok);margin:8px 0 0"></p>' +
-    '<button class="btn2" id="svx" style="margin-top:10px">✕ סגירה, כבר שמרתי</button></div>';
+  return '<div class="save" id="savebox">' +
+    '<button class="x" id="svx">✕ סגירה</button>' +
+    '<h3>📌 שמרו את המילון אצלכם</h3>' +
+    '<p class="sub">כדי לחזור אליו בכל פעם שעולה מילה חדשה.</p>' +
+    '<div class="opts">' +
+    '<button class="opt o1" id="svcopy"><i>📋</i>העתקת הקישור</button>' +
+    '<a class="opt o2" target="_blank" href="https://wa.me/?text=' + encodeURIComponent('📖 המילון הפשוט: ' + SITE) + '"><i>💬</i>שליחה לעצמי בווטסאפ</a>' +
+    (mail ? '<button class="opt o3" id="svmail"><i>📧</i>קבלת הקישור במייל</button>' : '') +
+    '</div>' +
+    '<p class="ok" id="svmsg"></p>' +
+    '<p class="tip">📲 בטלפון: בתפריט הדפדפן בוחרים "הוספה למסך הבית", והמילון נפתח כמו אפליקציה.</p></div>';
 }
+// 23.12 אבירם: המילון = פרסומת מהלכת למועדון. "שלחו לחבר" בבית ובכל ערך
+var FRIEND_TXT = 'מצאתי משהו שיעזור לכם בשיעורי הבית 🎁\n\n"המילון הפשוט" של אבירם היכל:\nכל מילה מהשיעורים, מוסברת פעמיים.\nפעם להורה, ופעם במילים של ילד.\nעם משפטים, ניקוד ותמונה.\n\nמתנה, נכנסים מכאן:\n' + SITE;
+function friendBox(){
+  return '<div class="friend"><div class="gi">🎁</div><div class="tx"><h3>מכירים הורה שזה יעזור לו?</h3>' +
+    '<p>שלחו לו את המילון במתנה. לוקח שנייה.</p></div>' +
+    '<button class="fbtn" data-fr="1">💬 לשלוח לחבר</button></div>';
+}
+function shareFriend(){
+  if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ text: FRIEND_TXT }).catch(function () {}); return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(FRIEND_TXT), '_blank');
+}
+function bindFriend(){ [].forEach.call(app.querySelectorAll('[data-fr]'), function (b) { b.onclick = shareFriend; }); }
 function bindSave(){
   var c = document.getElementById('svcopy'); if (!c) return;
   var msg = function (t) { document.getElementById('svmsg').textContent = t; };
@@ -280,9 +316,9 @@ function show(e){
       box(9, 'מאיפה המילה האנגלית הגיעה', e.en_origin ? '<p>' + esc(e.en_origin) + '</p>' : '');
   }
   app.innerHTML = searchBar('') + head + '<div class="grid">' + body + '</div>' +
-    '<div style="text-align:center"><button class="flag" id="flag">🚩 משהו כאן לא מדויק?</button></div>';
+    '<div class="flagrow"><button class="flag fsh" data-fr="1">🎁 לשלוח את המילון לחבר</button><button class="flag" id="flag">🚩 משהו כאן לא מדויק?</button></div>';
   bindSearch(); bindChips();
-  document.getElementById('flag').onclick = function () { flag(e); };
+  document.getElementById('flag').onclick = function () { flag(e); }; bindFriend();
   [].forEach.call(app.querySelectorAll('[data-sn]'), function (b) { b.onclick = function () { look(e.plain, b.dataset.sn, b.dataset.sh); }; });
   var nb = document.getElementById('nqb');
   if (nb) nb.onclick = function () { localStorage.setItem('milon-nq', NQ ? '0' : '1'); show(e); };
