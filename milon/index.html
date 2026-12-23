@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>המילון הפשוט - מועדון הדור הבא</title>
+<title>המילון הפשוט - אבירם היכל</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -86,7 +86,7 @@ footer{text-align:center;color:var(--soft);font-size:15px;margin-top:30px}
 <body>
 <div class="top">
   <button class="back" id="back">→ חזרה</button>
-  <div class="brand">📖 המילון הפשוט<small>של מועדון הדור הבא</small></div>
+  <div class="brand">📖 המילון הפשוט<small>אבירם היכל - העוצמה בחינוך</small></div>
   <div class="mode" id="mode" hidden>
     <button data-m="parent" class="on">👨‍👩‍👧 הסבר להורה</button>
     <button data-m="kid">🧒 הסבר לילד</button>
@@ -118,9 +118,18 @@ function call(q){
 }
 
 // ---- חזרה: תמיד עובד (גם בלשונית חדשה) ----
+// 23.12 אבירם: המילון עומד בפני עצמו, החזרה לא מובילה למחולל האימונים.
+// ממילה / הודעה -> מסך החיפוש של המילון. ממסך החיפוש -> לדף שממנו הגיעו (קורס וכו'), ואם הגיעו ישר מקישור אין לאן לחזור, אז הכפתור לא מוצג שם.
+var ONHOME = false;
+function canBack(){
+  var r = document.referrer || '';
+  if (history.length < 2 || !r || r.indexOf(location.origin + location.pathname) === 0) return false;
+  return !/^https:\/\/aviram-heichal\.github\.io\/moadon\/?(index\.html)?(\?|#|$)/.test(r);
+}
+function updBack(){ document.getElementById('back').style.visibility = ONHOME && !canBack() ? 'hidden' : 'visible'; }
 document.getElementById('back').onclick = function () {
-  if (CUR && app.querySelector('.head')) { CUR = null; history.replaceState(null, '', location.pathname + (MODE === 'kid' ? '?kid=1' : '')); home(); return; }
-  if (history.length > 1 && document.referrer) history.back(); else location.href = HOME;
+  if (!ONHOME) { CUR = null; history.replaceState(null, '', location.pathname + (MODE === 'kid' ? '?kid=1' : '')); if (hasAuth()) home(); else login(); return; }
+  if (canBack()) history.back();
 };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = document.querySelector('.modal'); if (m) m.remove(); } });
 
@@ -136,6 +145,7 @@ function setMode(m){
 
 // ---- כניסה ----
 function login(err){
+  ONHOME = true; updBack();
   modeEl.hidden = true;
   app.innerHTML = '<div class="login"><h2 style="margin:0 0 6px">ברוכים הבאים למילון הפשוט 📖</h2>' +
     '<p style="margin:0;color:var(--soft)">כל מילה, מכל תחום, מוסברת בפשטות: להורה וגם לילד.</p>' +
@@ -171,6 +181,7 @@ function bindSearch(){
   f.onsubmit = function (e) { e.preventDefault(); var w = document.getElementById('q').value.trim(); if (w) look(w); };
 }
 function home(){
+  ONHOME = true; updBack();
   modeEl.hidden = false;
   var r = recent();
   app.innerHTML = searchBar('') +
@@ -210,6 +221,7 @@ function bindChips(){ [].forEach.call(app.querySelectorAll('[data-w]'), function
 
 // ---- חיפוש ----
 function look(w, n, h){
+  ONHOME = false; updBack();
   w = String(w).replace(/[֑-ׇ]/g, '').trim();
   history.replaceState(null, '', location.pathname + '?w=' + encodeURIComponent(w) + (n ? '&n=' + encodeURIComponent(n) : '') + (MODE === 'kid' ? '&kid=1' : ''));
   app.innerHTML = searchBar(w) + '<div class="msg"><div class="spin"></div><h2>מחפשים את "' + esc(w) + '"...</h2>' +
