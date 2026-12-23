@@ -348,6 +348,7 @@ function candidates(id){
 var SES = null;
 function session(id){
   SES = { subj: id, skips: 0, reviews: dueList().slice(0, MAX_REVIEW), ri: 0 };
+  PSUB = id; KID.last = id;
   nqb.hidden = false; setBack(kidHome, '✕ יציאה');
   app.innerHTML = '<div class="prep"><div class="spin"></div>מכינים את המילה שלך...</div>';
   getCards(SES.reviews).then(nextReview, offline);
@@ -530,7 +531,8 @@ function cert(id, t, back){
 var PSUB = '';
 function parentArea(){
   nqb.hidden = true; REDRAW = null; setBack(kidHome);
-  var ss = subjects(); if (!PSUB || !ss.some(function (s) { return s.id === PSUB; })) PSUB = ss[0] && ss[0].id;
+  var ss = subjects(); if (!PSUB && KID.last) PSUB = KID.last;
+  if (!PSUB || !ss.some(function (s) { return s.id === PSUB; })) PSUB = ss[0] && ss[0].id;
   var s = subjOf(PSUB), sm = sums(KID);
   var tps = s.grades[KID.g] || [], f = (KID.focus || {})[PSUB] || '';
   app.innerHTML = '<h1>👨‍👩‍👧 ' + esc(KID.name) + ' · כיתה ' + esc(KID.g) + "'</h1>" +
