@@ -22,6 +22,13 @@ button,input{font-family:inherit;font-size:inherit}
 .mode button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 18px;cursor:pointer;color:var(--ink);font-size:20px;font-weight:700}
 .mode button[data-m=parent].on{background:var(--blue);border-color:var(--blue);color:#fff}
 .mode button[data-m=kid].on{background:var(--kid);border-color:var(--kid);color:#fff}
+.senses{background:#fff8e1;border:2px solid #f3c74b;border-radius:20px;padding:14px 18px;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.senses .st{width:100%;font-size:21px;font-weight:800;color:#7a5a00}
+.sense{border:2px solid #f3c74b;background:#fff;border-radius:14px;padding:8px 16px;cursor:pointer;text-align:right;color:var(--ink);display:flex;flex-direction:column}
+.sense b{font-size:26px}
+.sense span{font-size:16px;color:var(--soft)}
+.sense.on{background:#f3c74b;cursor:default}
+.sense:not(.on):hover{border-color:var(--blue)}
 .nqbtn{border:2px solid var(--kid);background:#fff;color:#c2540a;border-radius:14px;padding:8px 18px;font-size:20px;font-weight:800;cursor:pointer;margin-top:12px}
 .nqbtn.on{background:var(--kid);color:#fff}
 .nqnote{font-size:16px;color:var(--soft);margin-top:6px}
@@ -202,14 +209,14 @@ function bindSave(){
 function bindChips(){ [].forEach.call(app.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { look(b.dataset.w); }; }); }
 
 // ---- חיפוש ----
-function look(w){
+function look(w, n, h){
   w = String(w).replace(/[֑-ׇ]/g, '').trim();
-  history.replaceState(null, '', location.pathname + '?w=' + encodeURIComponent(w) + (MODE === 'kid' ? '&kid=1' : ''));
+  history.replaceState(null, '', location.pathname + '?w=' + encodeURIComponent(w) + (n ? '&n=' + encodeURIComponent(n) : '') + (MODE === 'kid' ? '&kid=1' : ''));
   app.innerHTML = searchBar(w) + '<div class="msg"><div class="spin"></div><h2>מחפשים את "' + esc(w) + '"...</h2>' +
     '<p style="margin:0;color:var(--soft)" id="slow"></p></div>';
   bindSearch();
   var t = setTimeout(function () { var s = document.getElementById('slow'); if (s) s.textContent = 'אם זו מילה חדשה במילון, אנחנו כותבים לה עכשיו ערך מלא. זה לוקח עד דקה, ורק בפעם הראשונה ✍️'; }, 6000);
-  call({ a: 'dict', w: w }).then(function (r) {
+  call({ a: 'dict', w: w, n: n || '', h: h || '' }).then(function (r) {
     clearTimeout(t);
     if (r.ok) { addRecent(r.e.plain || w); CUR = r.e; show(r.e); return; }
     if (r.why === 'out') { localStorage.removeItem('milon-dt'); login(); return; }
@@ -232,7 +239,11 @@ function show(e){
     (NQ && !nq ? '<div class="nqnote">הניקוד לכל ההסברים של המילה הזאת יהיה מוכן עד מחר בבוקר.</div>' : '') + '</div>' : '';
   var K = NQ && nq ? { def: nq.def || e.kid_def, explain: nq.explain || e.kid_explain, examples: nq.examples && nq.examples.length ? nq.examples : e.kid_examples, origin: nq.origin || e.kid_origin } :
     { def: e.kid_def, explain: e.kid_explain, examples: e.kid_examples, origin: e.kid_origin };
-  var head = '<div class="head"><div><div class="w">' + esc(e.word || e.plain) + '</div><div class="tags">' + tags + '</div>' + nqBtn + '</div>' + pic + '</div>';
+  // 23.12 אבירם (אטום / אָטוּם): אותן אותיות, מילים אחרות -> בוחרים למה התכוונו
+  var senses = e.others && e.others.length ? '<div class="senses"><div class="st">❓ "' + esc(e.plain) + '" יכולה להיות כמה מילים. למה התכוונתם?</div>' +
+    '<button class="sense on" disabled><b>' + esc(e.word || e.plain) + '</b>' + (e.def ? '<span>' + esc(String(e.kid_def || e.def).split(/[.,:]/)[0].slice(0, 60)) + '</span>' : '') + '</button>' +
+    e.others.map(function (o) { return '<button class="sense" data-sn="' + esc(o.word) + '" data-sh="' + esc(o.hint || '') + '"><b>' + esc(o.word) + '</b>' + (o.hint ? '<span>' + esc(o.hint) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';
+  var head = senses + '<div class="head"><div><div class="w">' + esc(e.word || e.plain) + '</div><div class="tags">' + tags + '</div>' + nqBtn + '</div>' + pic + '</div>';
   var syn = e.synonyms && e.synonyms.length ? '<div class="syn">' + e.synonyms.map(function (s) { return '<button class="chip" data-w="' + esc(s.split('(')[0].trim()) + '">' + esc(s) + '</button>'; }).join('') + '</div>' : '';
   var idi = e.idioms && e.idioms.length ? '<ul>' + e.idioms.map(function (i) { return '<li><b>' + esc(i.t) + '</b>' + (i.m ? ' - ' + esc(i.m) : '') + '</li>'; }).join('') + '</ul>' : '';
   var def = e.def ? '<p>' + esc(e.def) + '</p>' + (e.more && e.more.length ? '<p style="margin-top:8px;color:var(--soft)">עוד משמעות:</p>' + list(e.more) : '') : '';
@@ -260,6 +271,7 @@ function show(e){
     '<div style="text-align:center"><button class="flag" id="flag">🚩 משהו כאן לא מדויק?</button></div>';
   bindSearch(); bindChips();
   document.getElementById('flag').onclick = function () { flag(e); };
+  [].forEach.call(app.querySelectorAll('[data-sn]'), function (b) { b.onclick = function () { look(e.plain, b.dataset.sn, b.dataset.sh); }; });
   var nb = document.getElementById('nqb');
   if (nb) nb.onclick = function () { localStorage.setItem('milon-nq', NQ ? '0' : '1'); show(e); };
   window.scrollTo(0, 0);
@@ -278,7 +290,7 @@ function flag(e){
   };
 }
 
-function start(){ setMode(MODE); var w = P.get('w'); if (w) look(w); else home(); }
+function start(){ setMode(MODE); var w = P.get('w'); if (w) look(w, P.get('n') || ''); else home(); }
 if (hasAuth()) start(); else login();
 </script>
 </body>
