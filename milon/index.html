@@ -268,7 +268,7 @@ function look(w, n, h){
     clearTimeout(t);
     if (r.ok) { addRecent(r.e.plain || w); CUR = r.e; show(r.e); return; }
     if (r.why === 'out') { localStorage.removeItem('milon-dt'); login(); return; }
-    var m = r.why === 'queued' ? '<h2>✨ את "' + esc(w) + '" עוד אין במילון</h2><p style="margin:0">הכנסנו אותה לרשימה, והיא תהיה מוכנה עד מחר בבוקר.<br>מחפשים אותה שוב מחר, ומקבלים ערך מלא.</p>' :
+    var m = r.why === 'block' ? '<h2>המילה הזו לא נמצאת במילון שלנו</h2>' : r.why === 'queued' ? '<h2>✨ את "' + esc(w) + '" עוד אין במילון</h2><p style="margin:0">הכנסנו אותה לרשימה, והיא תהיה מוכנה עד מחר בבוקר.<br>מחפשים אותה שוב מחר, ומקבלים ערך מלא.</p>' :
       r.why === 'notword' ? '<h2>לא מצאנו את "' + esc(w) + '"</h2>' + (r.suggest ? '<p>אולי התכוונתם ל:</p><button class="chip" data-w="' + esc(r.suggest) + '" style="font-size:24px">' + esc(r.suggest) + '</button>' : '<p style="margin:0">כדאי לבדוק את הכתיב ולנסות שוב.</p>') :
       '<h2>כותבים את המילה בעברית</h2><p style="margin:0">לפחות 2 אותיות.</p>';
     app.innerHTML = searchBar(w) + '<div class="msg">' + m + '</div>'; bindSearch(); bindChips();

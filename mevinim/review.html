@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>בדיקה: מבינים בכיתה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Rubik,Arial,sans-serif;background:#eef1f8;color:#1d2540}
+.wrap{display:flex;height:100vh}
+.app{flex:1.4;border-left:2px solid #d9deea;display:flex;flex-direction:column}
+.app .bar{background:#1d2540;color:#fff;padding:8px 14px;display:flex;gap:10px;align-items:center;font-size:17px}
+.app .bar button{border:0;background:#fff;color:#1d2540;border-radius:10px;padding:5px 12px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700}
+iframe{flex:1;border:0;width:100%;background:#fff}
+.notes{flex:1;overflow:auto;padding:18px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:#5b6480;font-size:16px;margin:0 0 14px}
+.part{background:#fff;border:1px solid #e0e4ef;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.part b{font-size:18px;display:block}
+.part span{font-size:15px;color:#5b6480;display:block;margin:2px 0 6px}
+textarea{width:100%;min-height:62px;border:2px solid #e0e4ef;border-radius:12px;padding:8px 10px;font-family:inherit;font-size:17px;resize:vertical}
+textarea:focus{outline:0;border-color:#2f5bea}
+.ok{font-size:14px;color:#1f9d63;min-height:18px}
+@media (max-width:900px){.wrap{flex-direction:column;height:auto}.app{height:80vh}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="app">
+    <div class="bar">🎓 האפליקציה עצמה (כמו שהילד רואה)
+      <button id="rl">🔄 מההתחלה</button><button id="nw">↗ בלשונית חדשה</button>
+    </div>
+    <iframe id="fr" src="index.html?review=1"></iframe>
+  </div>
+  <div class="notes">
+    <h1>📝 ההערות שלך</h1>
+    <p class="sub">כותבים מתחת לכל חלק. נשמר לבד, ו-Claude קורא משם ומתקן.</p>
+    <div id="parts"></div>
+  </div>
+</div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbx9VEANkpfuMCsm3b2cQ2Y2oO7zpYqWBzh0WGQCb6dGzxj4eoNbY8PcjLfmzz9ZX1y_eg/exec';
+var PARTS = [
+  ['כניסה', 'מסך הכניסה עם מאיה (שם + מייל)'],
+  ['פרטי ילד', 'שם, בן/בת, כיתה'],
+  ['מסך הבית', 'מאיה + המקצועות של הכיתה + כמה מילים כבר יודע'],
+  ['מה זה? (לפני מילה)', 'שאלה אחת מתוך 3. יודע = מדלגים. לא יודע = לומדים'],
+  ['שלב 1 מכירים', 'המילה + תמונה + הגדרה לילד'],
+  ['שלב 2 מבינים', 'המחשה + 2 משפטים'],
+  ['שלב 3 שכפול', 'הילד כותב את ההגדרה במילים שלו, ומשווה'],
+  ['שלב 4 בוחרים', 'ההגדרה הנכונה מתוך 3'],
+  ['שלב 5 הפוך', 'רואים הגדרה וכותבים את המילה'],
+  ['חגיגה', 'אחרי כל מילה + "עוד מילה" עד 3 ביום'],
+  ['חזרות', 'אחרי 3 ימים ואחרי שבוע (וי ירוק)'],
+  ['להורים', 'צ\'קליסט + "השבוע לומדים בכיתה על..."'],
+  ['תעודה', 'בסוף כל נושא'],
+  ['ההגדרות', 'האם 3 האפשרויות דומות מספיק, כך שאי אפשר לנחש?'],
+  ['כללי', 'כל דבר אחר']
+];
+function auth(){ var q = {}, dt = localStorage.getItem('milon-dt'); if (dt) q.dt = dt; try { var a = JSON.parse(localStorage.getItem('club-acct') || 'null'); if (a && a.t) q.t = a.t; } catch (e) {} return q; }
+var box = document.getElementById('parts');
+box.innerHTML = PARTS.map(function (p, i) { return '<div class="part"><b>' + p[0] + '</b><span>' + p[1] + '</span><textarea data-i="' + i + '"></textarea><div class="ok" id="ok' + i + '"></div></div>'; }).join('');
+[].forEach.call(box.querySelectorAll('textarea'), function (t) {
+  var i = +t.dataset.i, key = 'mv-rev-' + i, sent = localStorage.getItem(key + '-sent') || '';
+  t.value = localStorage.getItem(key) || '';
+  var timer;
+  var send = function () {
+    var v = t.value.trim(); localStorage.setItem(key, t.value);
+    if (!v || v === sent) return;
+    var w = ''; try { var s = document.getElementById('fr').contentWindow.__mv.step; w = s ? s.word : ''; } catch (e) {}
+    fetch(API, { method: 'POST', body: JSON.stringify(Object.assign(auth(), { a: 'mvNote', part: PARTS[i][0], w: w, note: v, email: 'aviram@a-h.co.il' })) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (r.ok) { sent = v; localStorage.setItem(key + '-sent', v); document.getElementById('ok' + i).textContent = '✅ נשמר'; } });
+  };
+  t.oninput = function () { localStorage.setItem(key, t.value); document.getElementById('ok' + i).textContent = '...'; clearTimeout(timer); timer = setTimeout(send, 2500); };
+  t.onblur = send;
+});
+document.getElementById('rl').onclick = function () { document.getElementById('fr').src = 'index.html?review=1&r=' + Date.now(); };
+document.getElementById('nw').onclick = function () { window.open('index.html', '_blank'); };
+</script>
+</body>
+</html>

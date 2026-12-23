@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>מבינים בכיתה - אבירם היכל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2540;--soft:#5b6480;--line:#e6e9f2;--bg:#f4f6fc;--card:#fff;--blue:#2f5bea;--blue2:#e9efff;--kid:#ff8a3d;--kid2:#fff2e8;--ok:#1f9d63;--ok2:#e3f6ec;--bad:#d93a3a;--bad2:#fdeaea;--gold:#f3b61f;--pur:#7b4dff;--pur2:#f0eaff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,Arial,sans-serif;font-size:20px;line-height:1.6}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.back{background:none;border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer;color:var(--ink);font-weight:500;white-space:nowrap}
+.back:hover{border-color:var(--blue)}
+.brand{font-weight:800;font-size:22px}
+.brand small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.tright{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.nq{border:2px solid var(--kid);background:#fff;color:#c2540a;border-radius:12px;padding:5px 14px;font-weight:800;cursor:pointer}
+.nq.on{background:var(--kid);color:#fff}
+main{max-width:860px;margin:0 auto;padding:22px 16px 80px}
+h1{font-size:34px;margin:0 0 6px;line-height:1.25}
+h2{font-size:27px;margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 4px 18px #1d25400a}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:16px;padding:14px 28px;font-weight:700;cursor:pointer;font-size:22px}
+.btn:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.kid{background:var(--kid)}
+.btn.ok{background:var(--ok)}
+.btn2{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:12px 24px;cursor:pointer;font-weight:500}
+.btn2:hover{border-color:var(--blue)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.err{color:var(--bad);margin-top:8px}
+input.f,select.f,textarea.f{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:22px;background:#fff;color:var(--ink)}
+input.f:focus,textarea.f:focus{outline:0;border-color:var(--blue)}
+label.l{display:block;font-weight:700;margin:16px 0 6px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 18px;cursor:pointer;font-weight:700;color:var(--ink);min-width:58px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* ילדים */
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+.kidc{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;cursor:pointer;text-align:center;transition:transform .15s,border-color .15s}
+.kidc:hover{transform:translateY(-3px);border-color:var(--kid)}
+.kidc .av{font-size:52px;line-height:1}
+.kidc b{display:block;font-size:28px;margin-top:6px}
+.kidc span{color:var(--soft);font-size:18px}
+.kidc.add{border-style:dashed;color:var(--soft)}
+/* מאיה */
+.maya{display:flex;gap:16px;align-items:flex-start;margin:4px 0 20px}
+.maya img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex-shrink:0;border:4px solid #fff;box-shadow:0 4px 14px #1d254022}
+.bubble{position:relative;background:#fff;border:2px solid var(--pur2);border-radius:22px;padding:14px 20px;font-size:24px;font-weight:500;flex:1;box-shadow:0 4px 14px #7b4dff14}
+.bubble:before{content:"";position:absolute;top:30px;right:-12px;border:10px solid transparent;border-left-color:var(--pur2);border-right:0}
+.bubble b{color:var(--pur)}
+/* מקצועות */
+.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.subj{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;cursor:pointer;text-align:right;color:var(--ink);transition:transform .15s,border-color .15s}
+.subj:hover{transform:translateY(-3px);border-color:var(--pur)}
+.subj .ic{font-size:40px;line-height:1}
+.subj b{display:block;font-size:25px;margin-top:6px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#5cd39a);border-radius:9px}
+.subj small{color:var(--soft);font-size:16px}
+.today{background:linear-gradient(135deg,#fff7ec,#fff);border:2px solid #f6d9b8;border-radius:22px;padding:16px 20px;margin-bottom:18px;font-size:21px}
+/* שאלה */
+.word{font-size:58px;font-weight:800;line-height:1.2;color:var(--pur);text-align:center;margin:6px 0 4px}
+.steps{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--soft);font-size:18px}
+.steps .bar{flex:1;margin:0}
+.steps .bar i{background:linear-gradient(90deg,var(--pur),#a98bff)}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:18px;padding:16px 20px;text-align:right;font-size:23px;cursor:pointer;color:var(--ink);line-height:1.5;transition:border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--pur)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok2)}
+.opt.wrong{border-color:var(--bad);background:var(--bad2)}
+.dunno{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;margin-top:12px;font-size:19px}
+.fb{margin-top:16px;font-size:22px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.def{font-size:28px;line-height:1.6;background:var(--pur2);border-radius:18px;padding:18px 22px;margin-top:14px}
+.pic{text-align:center;margin:10px 0}
+.pic img{max-width:280px;max-height:240px;border-radius:18px;object-fit:contain;background:#fff}
+.pic a{display:block;font-size:12px;color:var(--soft);text-decoration:none}
+.ex{list-style:none;padding:0;margin:14px 0 0}
+.ex li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:24px}
+.ex mark{background:#ffe7a3;border-radius:6px;padding:0 3px}
+.explain{font-size:25px;line-height:1.65;background:var(--kid2);border-radius:18px;padding:18px 22px}
+.cmp{display:grid;gap:12px;margin-top:14px}
+.cmp div{border-radius:16px;padding:14px 18px;font-size:23px}
+.cmp .a{background:#fff;border:2px solid var(--line)}
+.cmp .b{background:var(--pur2)}
+.cmp small{display:block;font-size:16px;color:var(--soft);font-weight:700}
+/* חגיגה: תמיד למטה באמצע, אף פעם לא על הפנים */
+.cheer{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--ok);color:#fff;border-radius:999px;padding:12px 28px;font-size:23px;font-weight:800;z-index:20;transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 8px 24px #1f9d6355;white-space:nowrap}
+.cheer.show{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:19}
+.done{text-align:center}
+.done .big{font-size:76px;line-height:1}
+/* צ'קליסט */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;cursor:pointer;font-weight:700;color:var(--ink)}
+.tabs button.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.topic{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;margin-top:14px}
+.topic h3{margin:0 0 10px;font-size:23px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topic h3 small{font-weight:400;color:var(--soft);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.wc{border-radius:999px;padding:4px 14px;font-size:19px;border:1px solid var(--line);background:#fff}
+.wc.G{background:var(--ok2);border-color:#9fdcbc;color:#126b42;font-weight:700}
+.wc.P{background:#fff8e1;border-color:#f3d27a}
+.wc.L{background:var(--blue2);border-color:#c6d4ff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:17px;color:var(--soft);margin-top:6px}
+.cert-btn{border:0;background:var(--gold);color:#4a3500;border-radius:12px;padding:6px 14px;font-weight:800;cursor:pointer;font-size:17px}
+/* תעודה */
+.cert{background:#fff;border:10px solid var(--gold);outline:3px solid #f7dc8a;outline-offset:-22px;border-radius:26px;padding:46px 34px;text-align:center;max-width:760px;margin:0 auto}
+.cert .t{font-size:24px;color:var(--soft);letter-spacing:1px}
+.cert .n{font-size:58px;font-weight:800;color:var(--pur);margin:10px 0}
+.cert .w{font-size:28px;line-height:1.6}
+.cert .s{margin-top:30px;font-size:20px;color:var(--soft)}
+.modal{position:fixed;inset:0;background:#1d254066;display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal .in{background:#fff;border-radius:22px;padding:24px;max-width:520px;width:100%}
+.note{font-size:17px;color:var(--soft)}
+.prep{text-align:center;padding:30px}
+.spin{width:46px;height:46px;border:5px solid var(--pur2);border-top-color:var(--pur);border-radius:50%;margin:8px auto 14px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--soft);font-size:15px;margin-top:30px}
+@media (max-width:640px){.word{font-size:44px}.maya img{width:70px;height:70px}.bubble{font-size:20px}h1{font-size:28px}.brand small{display:none}}
+@media print{.top,footer,.noprint{display:none!important}body{background:#fff}main{padding:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="back" id="back">→ חזרה</button>
+  <div class="brand">🎓 מבינים בכיתה<small>אבירם היכל - העוצמה בחינוך</small></div>
+  <div class="tright"><button class="nq" id="nqb" hidden>אֲ ניקוד</button></div>
+</div>
+<main id="app"></main>
+<canvas id="confetti"></canvas>
+<div class="cheer" id="cheer"></div>
+<footer>מבינים בכיתה · אבירם היכל - העוצמה בחינוך</footer>
+<script src="lists.js?v=1"></script>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbx9VEANkpfuMCsm3b2cQ2Y2oO7zpYqWBzh0WGQCb6dGzxj4eoNbY8PcjLfmzz9ZX1y_eg/exec';
+var P = new URLSearchParams(location.search);
+var app = document.getElementById('app');
+var GRADES = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
+var MAX_DAY = 3;          // מילה ביום + "עוד מילה" עד 3 (אבירם 23.12)
+var MAX_REVIEW = 6;       // חזרות בכל פעם
+var KIDS = [], KID = null, CARDS = {};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function plainOf(s){return String(s||'').replace(/[\u0591-\u05C7]/g,'').replace(/[^א-ת ]/g,' ').replace(/\s+/g,' ').trim()}
+function auth(){
+  var q = {};
+  try { var a = JSON.parse(localStorage.getItem('club-acct') || 'null'); if (a && a.t) q.t = a.t; } catch (e) {}
+  var kt = P.get('kt') || localStorage.getItem('milon-kt'); if (kt) { q.kt = kt; localStorage.setItem('milon-kt', kt); }
+  var dt = localStorage.getItem('milon-dt'); if (dt) q.dt = dt;
+  return q;
+}
+function hasAuth(){ var q = auth(); return !!(q.t || q.kt || q.dt); }
+function call(q){ return fetch(API, { method: 'POST', body: JSON.stringify(Object.assign(auth(), q)) }).then(function (r) { return r.json(); }); }
+function day(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); }
+function G(m, f){ return KID && KID.sex === 'g' ? f : m; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+// ---- חזרה: תמיד יש (כל מסך קובע לאן) ----
+var BACK = null;
+function setBack(fn, label){ BACK = fn; var b = document.getElementById('back'); b.textContent = label || '→ חזרה'; b.style.visibility = fn ? 'visible' : 'hidden'; }
+document.getElementById('back').onclick = function () { if (BACK) BACK(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = document.querySelector('.modal'); if (m) m.remove(); } });
+function rootBack(){
+  var r = document.referrer || '';
+  if (history.length > 1 && r && r.indexOf(location.origin + location.pathname) !== 0) return function () { history.back(); };
+  return null;
+}
+
+// ---- ניקוד לכל (לילד שמתחיל לקרוא) ----
+var NQ = localStorage.getItem('mv-nq') === '1';
+var nqb = document.getElementById('nqb');
+function nqLabel(){ nqb.textContent = NQ ? 'אֲ בְּלִי נִקּוּד' : 'אֲ נִקּוּד'; nqb.classList.toggle('on', NQ); }
+nqb.onclick = function () { NQ = !NQ; localStorage.setItem('mv-nq', NQ ? '1' : '0'); nqLabel(); if (REDRAW) REDRAW(); };
+nqLabel();
+var REDRAW = null;
+function T(c, f, i){ // טקסט של הכרטיס, עם ניקוד אם ביקשו ואם יש
+  var nq = NQ && c.nq;
+  if (f === 'def') return nq && c.nq.def ? c.nq.def : c.def;
+  if (f === 'explain') return nq && c.nq.explain ? c.nq.explain : c.explain;
+  if (f === 'ex') return nq && c.nq.ex && c.nq.ex[i] ? c.nq.ex[i] : c.ex[i];
+  if (f === 'wrong') return nq && c.nq.wrong && c.nq.wrong[i] ? c.nq.wrong[i] : c.wrong[i];
+}
+
+// ---- חגיגה (למטה באמצע, לא על הפנים) ----
+var cheerT;
+function cheer(t, big){
+  var c = document.getElementById('cheer'); c.textContent = t; c.classList.add('show');
+  clearTimeout(cheerT); cheerT = setTimeout(function () { c.classList.remove('show'); }, big ? 2600 : 1600);
+  if (big) confetti();
+}
+function confetti(){
+  var cv = document.getElementById('confetti'), x = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  var cols = ['#7b4dff', '#ff8a3d', '#1f9d63', '#f3b61f', '#2f5bea', '#ff5d8f'], ps = [];
+  for (var i = 0; i < 140; i++) ps.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .75, vx: (Math.random() - .5) * 14, vy: -Math.random() * 16 - 6, r: Math.random() * 7 + 4, c: cols[i % cols.length], a: Math.random() * 6 });
+  var t0 = performance.now();
+  (function f(t){
+    x.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(function (p) { p.vy += .45; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+    if (t - t0 < 2400) requestAnimationFrame(f); else x.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
+}
+function maya(html){ return '<div class="maya"><img src="maya.jpg" alt="מאיה"><div class="bubble">' + html + '</div></div>'; }
+
+// ---- כניסה (אותה כניסה כמו המילון הפשוט, פתוח לכולם במתנה) ----
+function login(err){
+  setBack(rootBack()); nqb.hidden = true; REDRAW = null;
+  app.innerHTML = '<div class="card" style="max-width:560px;margin:20px auto">' +
+    maya('היי! אני מאיה 👋<br>כאן לומדים כל יום <b>מילה אחת</b> מהשיעורים.<br>ככה מבינים בכיתה הכל.') +
+    '<p style="margin:0">🎁 פתוח לכם במתנה. כותבים שם ומייל ונכנסים:</p>' +
+    '<label class="l">השם שלכם (של ההורה)</label><input class="f" id="nm" autocomplete="given-name">' +
+    '<label class="l">המייל שלכם</label><input class="f" id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="direction:ltr;text-align:right">' +
+    '<p class="note">חברי המועדון: כותבים את המייל שרשום במועדון. בכניסה מצטרפים גם לטיפים להורים מאבירם היכל במייל. אפשר להסיר בכל רגע.</p>' +
+    '<button class="btn" id="go">כניסה</button><div class="err" id="er">' + (err || '') + '</div></div>';
+  var nm = document.getElementById('nm'), em = document.getElementById('em'), go = document.getElementById('go');
+  nm.value = localStorage.getItem('milon-name') || ''; nm.focus();
+  nm.onkeydown = function (e) { if (e.key === 'Enter') em.focus(); };
+  em.onkeydown = function (e) { if (e.key === 'Enter') go.click(); };
+  go.onclick = function () {
+    go.disabled = true; go.textContent = 'בודקים...';
+    call({ a: 'dictIn', email: em.value, name: nm.value }).then(function (r) {
+      if (r.ok) { localStorage.setItem('milon-dt', r.dt); localStorage.setItem('milon-name', nm.value.trim()); if (r.guest) localStorage.setItem('milon-guest', '1'); else localStorage.removeItem('milon-guest'); start(); return; }
+      go.disabled = false; go.textContent = 'כניסה';
+      document.getElementById('er').textContent = r.why === 'email' ? 'צריך לכתוב מייל מלא, למשל name@gmail.com' : 'משהו לא עבד. נסו שוב בעוד רגע.';
+    }).catch(function () { go.disabled = false; go.textContent = 'כניסה'; document.getElementById('er').textContent = 'אין חיבור כרגע. נסו שוב בעוד רגע.'; });
+  };
+}
+
+// ---- שמירה בענן ----
+var saveT, OLDNAME = '';
+function sums(k){
+  var g = 0, wk = 0, d0 = day() - 7;
+  Object.keys(k.w || {}).forEach(function (w) { var r = k.w[w]; if (r.s === 'G') g++; if (r.l && r.l > d0) wk++; });
+  return { green: g, week: wk };
+}
+function save(now){
+  if (!KID) return;
+  KID.u = Date.now();
+  localStorage.setItem('mv-kids', JSON.stringify(KIDS));
+  clearTimeout(saveT);
+  var k = KID, old = OLDNAME; OLDNAME = '';
+  var go = function () { call({ a: 'mvSave', kid: k, sum: sums(k), oldName: old }).catch(function () { setTimeout(go, 20000); }); };
+  if (now) go(); else saveT = setTimeout(go, 700);
+}
+
+// ---- מי לומד היום? ----
+function loadKids(){
+  app.innerHTML = '<div class="prep"><div class="spin"></div>רגע...</div>';
+  return call({ a: 'mvKids' }).then(function (r) {
+    if (!r.ok) { if (r.why === 'out') { localStorage.removeItem('milon-dt'); login(); } return false; }
+    var local = []; try { local = JSON.parse(localStorage.getItem('mv-kids') || '[]'); } catch (e) {}
+    KIDS = r.kids.map(function (k) { var l = local.filter(function (x) { return x.name === k.name; })[0]; return l && (l.u || 0) > (k.u || 0) ? l : k; });
+    return true;
+  }).catch(function () { try { KIDS = JSON.parse(localStorage.getItem('mv-kids') || '[]'); } catch (e) { KIDS = []; } return true; });
+}
+function kidsScreen(){
+  KID = null; nqb.hidden = true; REDRAW = null; setBack(rootBack());
+  if (!KIDS.length) return kidForm(null, true);
+  app.innerHTML = '<h1>מי לומד היום? 🎓</h1><p class="sub">בוחרים ילד, ומתחילים את המילה של היום.</p><div class="kids">' +
+    KIDS.map(function (k, i) { var s = sums(k); return '<div class="kidc" data-i="' + i + '"><div class="av">' + (k.sex === 'g' ? '👧' : '👦') + '</div><b>' + esc(k.name) + '</b><span>כיתה ' + esc(k.g) + "' · " + s.green + ' מילים ירוקות ✅</span></div>'; }).join('') +
+    (KIDS.length < 3 ? '<div class="kidc add" id="add"><div class="av">➕</div><b>ילד/ה נוסף/ת</b><span>עד 3 ילדים</span></div>' : '') + '</div>';
+  [].forEach.call(app.querySelectorAll('[data-i]'), function (d) { d.onclick = function () { KID = KIDS[+d.dataset.i]; kidHome(); }; });
+  var a = document.getElementById('add'); if (a) a.onclick = function () { kidForm(null); };
+}
+function kidForm(k, first){
+  nqb.hidden = true; REDRAW = null;
+  setBack(first ? rootBack() : function () { k ? parentArea() : kidsScreen(); });
+  var sex = k ? k.sex : '', g = k ? k.g : '';
+  app.innerHTML = '<div class="card" style="max-width:600px;margin:0 auto">' +
+    (first ? maya('נעים מאוד! 😊<br>ספרו לי על הילד/ה, ואכין <b>מילה אחת</b> לכל יום, לפי מה שלומדים בכיתה.') : '<h2>' + (k ? '✏️ פרטי הילד/ה' : '➕ ילד/ה נוסף/ת') + '</h2>') +
+    '<label class="l">השם של הילד/ה</label><input class="f" id="kn" value="' + esc(k ? k.name : '') + '">' +
+    '<label class="l">בן או בת?</label><div class="seg" id="ks"><button data-v="b">👦 בן</button><button data-v="g">👧 בת</button></div>' +
+    '<label class="l">באיזו כיתה?</label><div class="seg" id="kg">' + GRADES.map(function (x) { return '<button data-v="' + x + '">' + x + "'</button>"; }).join('') + '</div>' +
+    '<div class="row"><button class="btn" id="ksv">' + (k ? 'שמירה' : 'מתחילים ←') + '</button>' + (first ? '' : '<button class="btn2" id="kcx">✕ ביטול</button>') + '</div><div class="err" id="ker"></div></div>';
+  var seg = function (id, val, set) { [].forEach.call(document.querySelectorAll('#' + id + ' button'), function (b) { b.classList.toggle('on', b.dataset.v === val); b.onclick = function () { set(b.dataset.v); seg(id, b.dataset.v, set); }; }); };
+  seg('ks', sex, function (v) { sex = v; }); seg('kg', g, function (v) { g = v; });
+  var cx = document.getElementById('kcx'); if (cx) cx.onclick = BACK;
+  document.getElementById('ksv').onclick = function () {
+    var n = document.getElementById('kn').value.replace(/[<>"|]/g, '').trim().slice(0, 30), er = document.getElementById('ker');
+    if (!n) return er.textContent = 'כותבים את השם של הילד/ה';
+    if (!sex) return er.textContent = 'בוחרים בן או בת';
+    if (!g) return er.textContent = 'בוחרים כיתה';
+    if (KIDS.some(function (x) { return x !== k && x.name === n; })) return er.textContent = 'כבר יש ילד/ה בשם הזה';
+    if (k) { if (k.name !== n) OLDNAME = k.name; k.name = n; k.sex = sex; k.g = g; KID = k; save(true); parentArea(); return; }
+    KID = { name: n, sex: sex, g: g, w: {}, days: {}, focus: {}, c0: Date.now() }; KIDS.push(KID); save(true); kidHome();
+  };
+}
+
+// ---- רשימות המילים ----
+function subjOf(id){ return MV_LISTS.filter(function (s) { return s.id === id; })[0]; }
+function subjects(){ return MV_LISTS.filter(function (s) { return s.grades[KID.g]; }); }
+// המילים של מקצוע: קודם הכיתה של הילד, אחר כך הכיתות הקודמות (בלי כפילויות)
+function subjWords(id){
+  var s = subjOf(id), gi = GRADES.indexOf(KID.g), out = [], seen = {};
+  for (var i = gi; i >= 0; i--) (s.grades[GRADES[i]] || []).forEach(function (t) { t[1].forEach(function (w) { if (!seen[w]) { seen[w] = 1; out.push({ k: w, topic: t[0], g: GRADES[i] }); } }); });
+  return out;
+}
+function rec(k){ return (KID.w || {})[k]; }
+function todayCount(){ return (KID.days || {})[day()] || 0; }
+
+function kidHome(){
+  nqb.hidden = true; REDRAW = null; setBack(kidsScreen, '→ הילדים שלי');
+  if (!KIDS.length || !KID) return kidsScreen();
+  var n = todayCount(), due = dueList().length;
+  var hi = n >= MAX_DAY ? 'היום למדת כבר ' + n + ' מילים! 🌟<br>מחר מחכה לך מילה חדשה.' :
+    n ? 'כבר למדת היום מילה ✅<br>רוצה עוד אחת? בוחרים מקצוע.' : 'היי ' + esc(KID.name) + '! 👋<br>באיזה מקצוע ' + G('נלמד', 'נלמד') + ' היום <b>מילה חדשה</b>?';
+  app.innerHTML = maya(hi) +
+    (due ? '<div class="today">🔁 יש ' + due + ' ' + (due === 1 ? 'מילה' : 'מילים') + ' לחזרה קצרה. הן יבואו קודם, לפני המילה החדשה.</div>' : '') +
+    '<div class="subjs">' + subjects().map(function (s) {
+      var ws = subjWords(s.id), mine = ws.filter(function (x) { return x.g === KID.g; }), done = mine.filter(function (x) { var r = rec(x.k); return r && (r.s === 'P' || r.s === 'G'); }).length;
+      return '<button class="subj" data-s="' + esc(s.id) + '"><div class="ic">' + s.icon + '</div><b>' + esc(s.name) + '</b><small>' + done + ' מתוך ' + mine.length + ' המילים של כיתה ' + KID.g + "'</small><div class=\"bar\"><i style=\"width:" + Math.round(done * 100 / Math.max(1, mine.length)) + '%"></i></div></button>';
+    }).join('') + '</div>' +
+    '<div class="row" style="justify-content:center;margin-top:26px"><button class="btn2" id="par">👨‍👩‍👧 להורים: מה ' + esc(KID.name) + ' ' + G('יודע', 'יודעת') + ', והשבוע בכיתה</button></div>';
+  [].forEach.call(app.querySelectorAll('[data-s]'), function (b) { b.onclick = function () { session(b.dataset.s); }; });
+  document.getElementById('par').onclick = parentArea;
+}
+
+// ---- כרטיסים מהענן ----
+function getCards(keys){
+  var need = keys.filter(function (k) { return !(k in CARDS) || (CARDS[k] && !CARDS[k].ready && !CARDS[k]._t) || CARDS[k] === null; });
+  if (!need.length) return Promise.resolve();
+  return call({ a: 'mvCards', keys: need }).then(function (r) {
+    if (!r.ok) { if (r.why === 'out') { localStorage.removeItem('milon-dt'); login(); } throw new Error('out'); }
+    Object.keys(r.cards).forEach(function (k) { CARDS[k] = r.cards[k]; if (CARDS[k]) CARDS[k]._t = 1; });
+    need.forEach(function (k) { if (!(k in r.cards)) CARDS[k] = null; });
+  });
+}
+function dueList(){
+  var d = day();
+  return Object.keys(KID.w || {}).filter(function (k) { var r = KID.w[k]; return r.s === 'P' && r.due <= d; }).sort(function (a, b) { return KID.w[a].due - KID.w[b].due; });
+}
+// המילים הבאות: קודם מה שצריך ללמוד שוב, אחר כך "השבוע לומדים בכיתה על", אחר כך לפי הסדר
+function candidates(id){
+  var ws = subjWords(id), f = (KID.focus || {})[id], again = [], focus = [], rest = [];
+  ws.forEach(function (x) { var r = rec(x.k); if (r && r.s === 'L') again.push(x); else if (!r) (f && x.topic === f ? focus : rest).push(x); });
+  return again.concat(focus, rest);
+}
+
+// ---- שיעור ----
+var SES = null;
+function session(id){
+  SES = { subj: id, skips: 0, reviews: dueList().slice(0, MAX_REVIEW), ri: 0 };
+  nqb.hidden = false; setBack(kidHome, '✕ יציאה');
+  app.innerHTML = '<div class="prep"><div class="spin"></div>מכינים את המילה שלך...</div>';
+  getCards(SES.reviews).then(nextReview, offline);
+}
+function offline(){ app.innerHTML = maya('אוי, אין חיבור כרגע 📶<br>נסו שוב בעוד רגע.') + '<div class="row"><button class="btn" id="rt">לנסות שוב</button></div>'; document.getElementById('rt').onclick = function () { session(SES.subj); }; }
+function nextReview(){
+  while (SES.ri < SES.reviews.length && !(CARDS[SES.reviews[SES.ri]] && CARDS[SES.reviews[SES.ri]].ready)) SES.ri++;
+  if (SES.ri >= SES.reviews.length) return nextWord();
+  var k = SES.reviews[SES.ri++], c = CARDS[k];
+  choose(c, 'review', 'חזרה קצרה 🔁 (' + SES.ri + ' מתוך ' + SES.reviews.length + ')<br>מה זה <b>' + esc(c.word) + '</b>?').then(function (res) {
+    var r = KID.w[k], d = day();
+    if (res === 'right') {
+      r.c = (r.c || 0) + 1;
+      if (r.c === 1) { r.a = d; r.due = d + 3; } else if (r.c === 2) r.due = (r.a || d) + 7; else { r.s = 'G'; r.g = d; delete r.due; }
+    } else { r.s = 'L'; r.c = 0; delete r.due; }
+    save(); nextReview();
+  });
+}
+function nextWord(){
+  if (todayCount() >= MAX_DAY) return dayDone();
+  var cs = candidates(SES.subj).slice(0, 14).map(function (x) { return x.k; });
+  if (!cs.length) return subjDone();
+  app.innerHTML = '<div class="prep"><div class="spin"></div>מכינים את המילה שלך...</div>';
+  getCards(cs).then(function () {
+    var k = cs.filter(function (x) { return CARDS[x] && CARDS[x].ready; })[0];
+    if (!k) return notReady();
+    var c = CARDS[k], r = rec(k);
+    if (r && r.s === 'L') return learn(c);   // טעה בחזרה = לומד שוב, בלי שאלה לפני
+    choose(c, 'pre', 'לפני שמתחילים: מה זה <b>' + esc(c.word) + '</b>?').then(function (res) {
+      if (res === 'right') {
+        KID.w[k] = { s: 'P', c: 1, a: day(), due: day() + 3, l: 0 }; save();
+        SES.skips++;
+        cheer('👏 ' + G('אתה כבר יודע', 'את כבר יודעת') + '! עוד מילה...');
+        if (SES.skips >= 10) return knowsLots();
+        return nextWord();
+      }
+      learn(c);
+    });
+  }, offline);
+}
+function notReady(){
+  nqb.hidden = true;
+  app.innerHTML = maya('המילים הבאות ב' + esc(subjOf(SES.subj).name) + ' עוד בהכנה 🌙<br>מחר בבוקר הן מחכות לך.') +
+    '<div class="row"><button class="btn" id="oh">🏠 למקצוע אחר</button></div>';
+  document.getElementById('oh').onclick = kidHome;
+}
+function knowsLots(){
+  app.innerHTML = '<div class="done">' + maya('וואו, ' + G('אתה יודע', 'את יודעת') + ' כבר המון מילים! 🌟<br>כל אחת תחזור בעוד כמה ימים, לבדוק שהיא עדיין זכורה.') + '</div>' +
+    '<div class="row" style="justify-content:center"><button class="btn kid" id="mo">עוד מילים ←</button><button class="btn2" id="hm">🏠 סיימתי</button></div>';
+  document.getElementById('mo').onclick = function () { SES.skips = 0; nextWord(); };
+  document.getElementById('hm').onclick = kidHome;
+}
+
+// ---- "מה זה X?" מתוך 3 (3 הגדרות דומות, רק אחת מדויקת) ----
+function choose(c, kind, ask, top, back){
+  return new Promise(function (resolve) {
+    var order = shuffle([0, 1, 2]), picked = -1;
+    function draw(){
+      REDRAW = draw;
+      var txt = function (i) { return i === 0 ? T(c, 'def') : T(c, 'wrong', i - 1); };
+      app.innerHTML = (top || '') + maya(ask) + '<div class="word">' + esc(c.word) + '</div><div class="opts">' +
+        order.map(function (i) { return '<button class="opt' + (picked < 0 ? '' : i === 0 ? ' right' : i === picked ? ' wrong' : '') + '" data-o="' + i + '"' + (picked < 0 ? '' : ' disabled') + '>' + esc(txt(i)) + '</button>'; }).join('') + '</div>' +
+        (picked < 0 ? (kind === 'pre' ? '<button class="dunno" id="dk">🤔 עוד לא ' + G('יודע', 'יודעת') + '</button>' : '') :
+          '<div class="fb ' + (picked === 0 ? 'ok">✅ נכון!' : 'no">' + (picked === 9 ? 'אין בעיה, עכשיו נלמד אותה 💪' : 'לא נכון. התשובה הנכונה מסומנת בירוק.') + (kind === 'pre' && picked !== 9 ? ' עכשיו נלמד אותה 💪' : kind === 'path' ? ' ' + G('קרא', 'קראי') + ' אותה, ונסה שוב.'.replace('ונסה', G('ונסה', 'ונסי')) : '')) + '</div>' +
+          '<div class="row"><button class="btn kid" id="nx">' + (picked === 0 ? 'הלאה ←' : kind === 'review' ? 'הבנתי ←' : kind === 'path' ? 'ננסה שוב ←' : 'ללמוד את המילה ←') + '</button></div>') +
+        (back && picked < 0 ? '<div class="row"><button class="btn2" id="cbk">→ צעד אחורה</button></div>' : '');
+      [].forEach.call(app.querySelectorAll('[data-o]'), function (b) { b.onclick = function () { if (picked >= 0) return; picked = +b.dataset.o; if (picked === 0) cheer(kind === 'review' ? '✅ ' + G('זכרת', 'זכרת') + '!' : '✅ נכון!'); if (picked === 0 && kind === 'pre') { REDRAW = null; setTimeout(function () { resolve('right'); }, 900); draw(); var n = document.getElementById('nx'); if (n) n.remove(); return; } draw(); }; });
+      var cbk = document.getElementById('cbk'); if (cbk) cbk.onclick = function () { REDRAW = null; back(); };
+      var dk = document.getElementById('dk'); if (dk) dk.onclick = function () { picked = 9; draw(); };
+      var nx = document.getElementById('nx'); if (nx) nx.onclick = function () { REDRAW = null; resolve(picked === 0 ? 'right' : picked === 9 ? 'dunno' : 'wrong'); };
+      window.__mv.q = { kind: kind, right: order.indexOf(0), picked: picked };
+    }
+    draw();
+  });
+}
+
+// ---- המסלול של מילה: 5 שלבים, בלי קול ----
+function learn(c){
+  var st = 1, first4 = null, typed = '', wrote = '', showCmp = false, tries5 = 0;
+  setBack(kidHome, '✕ יציאה'); nqb.hidden = false;
+  function head(){ return '<div class="steps"><span>שלב ' + st + ' מתוך 5</span><div class="bar"><i style="width:' + st * 20 + '%"></i></div></div>'; }
+  function nav(nextTxt, id){ return '<div class="row">' + (st > 1 ? '<button class="btn2" id="sb">→ צעד אחורה</button>' : '') + '<button class="btn kid" id="' + (id || 'sn') + '">' + nextTxt + '</button></div>'; }
+  function mark(s){ var p = plainOf(c.plain); if (NQ || !p) return esc(s); return esc(s).replace(new RegExp('([ובכלמשה]?' + p.replace(/ /g, '\\s') + '[א-ת]{0,3})', 'g'), '<mark>$1</mark>'); }
+  function pic(){
+    var sp = window.MV_SAFA && MV_SAFA[c.k];
+    if (sp) return '<div class="pic"><img src="' + esc(sp) + '" alt=""></div>';
+    return c.pic && c.pic.src ? '<div class="pic"><img src="' + esc(c.pic.src) + '" alt="" onerror="this.parentNode.remove()"><a href="' + esc(c.pic.page || '') + '" target="_blank" rel="noopener">תמונה: ויקישיתוף</a></div>' : '';
+  }
+  function draw(){
+    REDRAW = draw; var h = '';
+    if (st === 1) h = maya('🌟 המילה החדשה שלך: <b>' + esc(c.word) + '</b>') + head() + '<div class="word">' + esc(c.word) + '</div>' + pic() + '<div class="def">' + esc(T(c, 'def')) + '</div>' + nav('הבנתי, הלאה ←');
+    if (st === 2) h = maya('ככה זה 🧩') + head() + '<div class="word" style="font-size:40px">' + esc(c.word) + '</div><div class="explain">' + esc(T(c, 'explain')) + '</div>' +
+      '<ul class="ex">' + [0, 1].filter(function (i) { return c.ex[i]; }).map(function (i) { return '<li>' + mark(T(c, 'ex', i)) + '</li>'; }).join('') + '</ul>' + nav('הלאה ←');
+    if (st === 3) {
+      h = maya('עכשיו ' + G('אתה', 'את') + ' המורה ✍️<br>' + G('כתוב', 'כתבי') + ' במילים שלך: מה זה <b>' + esc(c.word) + '</b>?') + head();
+      if (!showCmp) h += '<textarea class="f" id="dup" rows="3" placeholder="' + esc(c.word) + ' זה...">' + esc(wrote) + '</textarea><div class="err" id="der"></div>' + nav('סיימתי לכתוב ←', 'dupok');
+      else h += '<div class="cmp"><div class="a"><small>מה ש' + G('כתבת', 'כתבת') + ':</small>' + esc(wrote) + '</div><div class="b"><small>ההגדרה:</small>' + esc(T(c, 'def')) + '</div></div>' +
+        '<p style="font-size:22px;font-weight:700;margin:16px 0 0">' + G('כתבת', 'כתבת') + ' את אותו הרעיון?</p><p class="note" style="margin:2px 0 0">אפשר לבקש מאמא או מאבא לבדוק יחד.</p>' +
+        '<div class="row"><button class="btn ok" id="dyes">✅ כן, אותו רעיון</button><button class="btn2" id="dno">✏️ אכתוב שוב</button></div>';
+    }
+    if (st === 4) { choose(c, 'path', 'בואו נבדוק: מה זה <b>' + esc(c.word) + '</b>?', head(), function () { st = 3; draw(); }).then(function (res) {
+        if (first4 === null) first4 = res === 'right';
+        if (res === 'right') { st = 5; draw(); } else draw(); // טעות = רואים את הנכונה ומנסים שוב
+      }); return; }
+    if (st === 5) h = maya('ועכשיו הפוך 🔄<br>איזו מילה מתאימה להגדרה הזאת?') + head() + '<div class="def">' + esc(T(c, 'def')) + '</div>' +
+      '<input class="f" id="w5" autocomplete="off" style="margin-top:16px;font-size:30px;text-align:center" value="' + esc(typed) + '" placeholder="' + G('כתוב', 'כתבי') + ' את המילה">' +
+      '<div class="fb no" id="f5">' + (tries5 ? 'עוד לא. המילה היא: <span style="color:var(--pur)">' + esc(c.word) + '</span>. ' + G('כתוב', 'כתבי') + ' אותה ✍️' : '') + '</div>' + nav('בדיקה ←', 'ck5');
+    app.innerHTML = h; addStepBack();
+    var sn = document.getElementById('sn'); if (sn) sn.onclick = function () { st++; draw(); };
+    var dupok = document.getElementById('dupok'); if (dupok) { var ta = document.getElementById('dup'); ta.focus(); ta.oninput = function () { wrote = ta.value; };
+      dupok.onclick = function () { wrote = ta.value.trim(); if (plainOf(wrote).split(' ').filter(function (x) { return x.length > 1; }).length < 2) { document.getElementById('der').textContent = 'כותבים לפחות 2 מילים'; return; } showCmp = true; draw(); }; }
+    var dy = document.getElementById('dyes'); if (dy) dy.onclick = function () { showCmp = false; st = 4; draw(); };
+    var dn = document.getElementById('dno'); if (dn) dn.onclick = function () { showCmp = false; draw(); };
+    var w5 = document.getElementById('w5');
+    if (w5) { w5.focus(); w5.oninput = function () { typed = w5.value; }; w5.onkeydown = function (e) { if (e.key === 'Enter') document.getElementById('ck5').click(); };
+      document.getElementById('ck5').onclick = function () {
+        var a = plainOf(w5.value), ok = a && (a === plainOf(c.plain) || a === plainOf(c.word) || a === plainOf(c.k));
+        if (!ok) { tries5++; typed = ''; draw(); return; }
+        finish();
+      }; }
+    window.__mv.step = { st: st, word: c.plain };
+  }
+  function addStepBack(){ var sb = document.getElementById('sb'); if (sb) sb.onclick = function () { showCmp = false; st = Math.max(1, st - 1); draw(); }; }
+  function finish(){
+    REDRAW = null;
+    var d = day(), ok = first4 === true;
+    KID.w[c.k] = { s: 'P', c: ok ? 1 : 0, a: d, due: ok ? d + 3 : d + 1, l: d };
+    KID.days = KID.days || {}; KID.days[d] = (KID.days[d] || 0) + 1;
+    Object.keys(KID.days).forEach(function (x) { if (+x < d - 30) delete KID.days[x]; });
+    save(true);
+    wordDone(c);
+  }
+  draw();
+}
+function wordDone(c){
+  nqb.hidden = true;
+  cheer('🎉 ' + G('למדת', 'למדת') + ' מילה חדשה!', true);
+  var n = todayCount(), t = topicDoneNow(c.k);
+  app.innerHTML = '<div class="done">' + maya('כל הכבוד, ' + esc(KID.name) + '! 🎉<br>עכשיו ' + G('אתה יודע', 'את יודעת') + ' מה זה <b>' + esc(c.word) + '</b>.') +
+    '<div class="big">⭐</div><p style="font-size:22px">' + (n >= MAX_DAY ? 'זהו להיום! ' + n + ' מילים חדשות 🌟 מחר עוד אחת.' : 'היום ' + G('למדת', 'למדת') + ' ' + (n === 1 ? 'מילה אחת' : n + ' מילים') + '.') + '</p>' +
+    (t ? '<div class="today" style="text-align:center">🏅 ' + G('סיימת', 'סיימת') + ' את כל המילים בנושא <b>' + esc(t) + '</b>!<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="ct">🏅 לתעודה</button></div></div>' : '') +
+    '<div class="row" style="justify-content:center">' + (n < MAX_DAY ? '<button class="btn kid" id="mo">➕ עוד מילה</button>' : '') + '<button class="btn2" id="hm">🏠 סיימתי להיום</button></div></div>';
+  var mo = document.getElementById('mo'); if (mo) mo.onclick = function () { SES.skips = 0; nextWord(); };
+  document.getElementById('hm').onclick = kidHome;
+  var ct = document.getElementById('ct'); if (ct) ct.onclick = function () { cert(SES.subj, t, wordDoneBack(c)); };
+}
+function wordDoneBack(c){ return function () { wordDone(c); }; }
+function dayDone(){
+  nqb.hidden = true;
+  app.innerHTML = '<div class="done">' + maya('היום ' + G('למדת', 'למדת') + ' כבר ' + todayCount() + ' מילים חדשות! 🌟<br>המוח צריך לנוח. מחר מחכה לך מילה חדשה.') + '<div class="big">🌙</div>' +
+    '<div class="row" style="justify-content:center"><button class="btn" id="hm">🏠 למסך הבית</button></div></div>';
+  document.getElementById('hm').onclick = kidHome;
+}
+function subjDone(){
+  nqb.hidden = true;
+  app.innerHTML = '<div class="done">' + maya('🏆 ' + G('למדת', 'למדת') + ' את כל המילים ב' + esc(subjOf(SES.subj).name) + '!') + '<div class="big">🏆</div><div class="row" style="justify-content:center"><button class="btn" id="hm">🏠 למקצוע אחר</button></div></div>';
+  document.getElementById('hm').onclick = kidHome;
+}
+// נושא שהסתיים עכשיו (כל המילים שלו בכיתה של הילד נלמדו או ידועות)
+function topicWords(id, t){ var s = subjOf(id), tp = (s.grades[KID.g] || []).filter(function (x) { return x[0] === t; })[0]; return tp ? tp[1] : []; }
+function topicFull(id, t){ var ws = topicWords(id, t); return ws.length && ws.every(function (w) { var r = rec(w); return r && (r.s === 'P' || r.s === 'G'); }); }
+function topicDoneNow(k){
+  var s = subjOf(SES.subj), tp = (s.grades[KID.g] || []).filter(function (x) { return x[1].indexOf(k) >= 0; })[0];
+  return tp && topicFull(SES.subj, tp[0]) ? tp[0] : '';
+}
+
+// ---- 🏅 תעודה בסוף נושא ----
+function cert(id, t, back){
+  nqb.hidden = true; REDRAW = null; setBack(back || kidHome);
+  var s = subjOf(id), d = new Date();
+  app.innerHTML = '<div class="cert"><div class="t">🏅 תעודת הצטיינות · מבינים בכיתה</div><div class="n">' + esc(KID.name) + '</div>' +
+    '<div class="w">' + G('למד', 'למדה') + ' ' + G('והבין', 'והבינה') + ' את כל המילים בנושא<br><b>' + esc(String(t).replace(/^[^\sא-ת]+\s*/, '')) + '</b><br>' + esc(s.name) + ", כיתה " + esc(KID.g) + "'</div>" +
+    '<div class="s">' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + '<br>אבירם היכל - העוצמה בחינוך</div></div>' +
+    '<div class="row noprint" style="justify-content:center"><button class="btn" id="pr">🖨️ הדפסה</button><button class="btn2" id="cb">→ חזרה</button></div>';
+  document.getElementById('pr').onclick = function () { window.print(); };
+  document.getElementById('cb').onclick = BACK;
+}
+
+// ---- 👨‍👩‍👧 להורים: צ'קליסט + "השבוע לומדים בכיתה על..." ----
+var PSUB = '';
+function parentArea(){
+  nqb.hidden = true; REDRAW = null; setBack(kidHome);
+  var ss = subjects(); if (!PSUB || !ss.some(function (s) { return s.id === PSUB; })) PSUB = ss[0] && ss[0].id;
+  var s = subjOf(PSUB), sm = sums(KID);
+  var tps = s.grades[KID.g] || [], f = (KID.focus || {})[PSUB] || '';
+  app.innerHTML = '<h1>👨‍👩‍👧 ' + esc(KID.name) + ' · כיתה ' + esc(KID.g) + "'</h1>" +
+    '<p class="sub">' + sm.green + ' מילים ירוקות ✅ · ' + sm.week + ' מילים חדשות השבוע</p>' +
+    '<div class="tabs">' + ss.map(function (x) { return '<button data-p="' + esc(x.id) + '"' + (x.id === PSUB ? ' class="on"' : '') + '>' + x.icon + ' ' + esc(x.name) + '</button>'; }).join('') + '</div>' +
+    '<div class="card"><b style="font-size:22px">📚 השבוע לומדים בכיתה על...</b><p class="note" style="margin:2px 0 10px">בוחרים נושא, והמילים שלו באות ראשונות.</p>' +
+    '<select class="f" id="fc"><option value="">בלי נושא מיוחד (לפי הסדר)</option>' + tps.map(function (t) { return '<option' + (t[0] === f ? ' selected' : '') + '>' + esc(t[0]) + '</option>'; }).join('') + '</select><div class="note" id="fcok"></div></div>' +
+    '<div class="legend"><span>✅ ירוקה = נכון ביום הלימוד, אחרי 3 ימים ואחרי שבוע</span><span>🟡 בדרך לירוק</span><span>📘 ללמוד שוב</span><span>⚪ עוד לא</span></div>' +
+    tps.map(function (t) {
+      var ws = t[1], g = ws.filter(function (w) { var r = rec(w); return r && r.s === 'G'; }).length;
+      return '<div class="topic"><h3>' + esc(t[0]) + ' <small>' + g + ' מתוך ' + ws.length + ' ירוקות</small>' + (topicFull(PSUB, t[0]) ? '<button class="cert-btn" data-c="' + esc(t[0]) + '">🏅 תעודה</button>' : '') + '</h3><div class="chips">' +
+        ws.map(function (w) { var r = rec(w), st = r ? r.s : ''; return '<span class="wc ' + st + '">' + (st === 'G' ? '✅ ' : st === 'P' ? '🟡 ' : st === 'L' ? '📘 ' : '') + esc(w) + '</span>'; }).join('') + '</div></div>';
+    }).join('') +
+    '<div class="row" style="margin-top:26px"><button class="btn2" id="ed">✏️ פרטי הילד/ה (שם, כיתה)</button>' + (KIDS.length < 3 ? '<button class="btn2" id="ad">➕ ילד/ה נוסף/ת</button>' : '') + '<button class="btn2" id="dl">🗑️ הסרת הילד/ה</button></div>' +
+    '<p class="note">💌 בקרוב: סיכום במייל בכל יום שישי בבוקר, על מה ש' + esc(KID.name) + ' ' + G('למד', 'למדה') + ' השבוע.</p>';
+  [].forEach.call(app.querySelectorAll('[data-p]'), function (b) { b.onclick = function () { PSUB = b.dataset.p; parentArea(); }; });
+  [].forEach.call(app.querySelectorAll('[data-c]'), function (b) { b.onclick = function () { cert(PSUB, b.dataset.c, parentArea); }; });
+  document.getElementById('fc').onchange = function () { KID.focus = KID.focus || {}; KID.focus[PSUB] = this.value; save(); document.getElementById('fcok').textContent = this.value ? '✅ נשמר. המילים של "' + this.value + '" יבואו קודם.' : '✅ נשמר.'; };
+  document.getElementById('ed').onclick = function () { kidForm(KID); };
+  document.getElementById('dl').onclick = delKid;
+  var ad = document.getElementById('ad'); if (ad) ad.onclick = function () { kidForm(null); };
+  window.scrollTo(0, 0);
+}
+function delKid(){
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="in"><h3 style="margin:0 0 8px">להסיר את ' + esc(KID.name) + '?</h3><p style="margin:0">כל המילים שנלמדו יימחקו. אי אפשר להחזיר.</p><div class="row"><button class="btn" style="background:var(--bad)" id="dy">🗑️ כן, להסיר</button><button class="btn2" id="dn">✕ ביטול</button></div></div>';
+  document.body.appendChild(m); m.onclick = function (e) { if (e.target === m) m.remove(); };
+  document.getElementById('dn').onclick = function () { m.remove(); };
+  document.getElementById('dy').onclick = function () { var n = KID.name; KIDS = KIDS.filter(function (k) { return k !== KID; }); KID = null; localStorage.setItem('mv-kids', JSON.stringify(KIDS)); call({ a: 'mvDelKid', name: n }); m.remove(); kidsScreen(); };
+}
+
+window.__mv = { q: null, step: null, kid: function () { return KID; }, cards: CARDS, day: day };
+function start(){ loadKids().then(function (ok) { if (!ok) return; if (KIDS.length === 1) { KID = KIDS[0]; kidHome(); } else kidsScreen(); }); }
+if (hasAuth()) start(); else login();
+</script>
+</body>
+</html>
