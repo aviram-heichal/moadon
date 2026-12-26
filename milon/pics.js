@@ -1,5 +1,6 @@
 // תמונות יפות של פירות וירקות, מבחוץ ומבפנים (26.12). [קובץ, עמוד המקור, צלם, רישיון, כיתוב]
-var MILON_PICS = {"אטמוספרה":[["topofatmosphere.jpg","https://commons.wikimedia.org/wiki/File:Top_of_Atmosphere.jpg","NASA","Public domain","הפס הכחול מעל העננים, מהחלל"]],
+var MILON_PICS = {"אטום":[["atom-drawing.jpg","","","","ציור של אטום. באמת הוא קטן כל כך, שאי אפשר לראות אותו בעין"]],
+"אטמוספרה":[["topofatmosphere.jpg","https://commons.wikimedia.org/wiki/File:Top_of_Atmosphere.jpg","NASA","Public domain","הפס הכחול מעל העננים, מהחלל"]],
 "אבטיח": [
 [
 "delmarpackingwatermelon43117376454jpg.jpg",
@@ -401,9 +402,9 @@ var MILON_PICS = {"אטמוספרה":[["topofatmosphere.jpg","https://commons.wi
 // מחזיר HTML, או '' אם אין תמונה מיוחדת. המילה צריכה להיות באמת פרי/ירק (לא "תפוח" = נפוח)
 function milonPics(plain, kidDef, base){
   var a = Object.prototype.hasOwnProperty.call(MILON_PICS, plain) && MILON_PICS[plain];
-  if (!a || !/^(האוויר|פרי|ירק|עץ|צמח|אגוז|כדורים|דבר עגול עם קליפה)( |$)/.test(String(kidDef || ''))) return '';
+  if (!a || !/^(חלק קטנטן מאוד,|האוויר|פרי|ירק|עץ|צמח|אגוז|כדורים|דבר עגול עם קליפה)( |$)/.test(String(kidDef || ''))) return '';
   var q = function (s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
   return '<div class="pics' + (a.length > 1 ? ' two' : '') + '">' + a.map(function (p) {
     return '<figure><img src="' + base + p[0] + '" alt="' + q(plain + (p[4] ? ' ' + p[4] : '')) + '" onerror="this.parentNode.remove()">' + (p[4] ? '<figcaption>' + p[4] + '</figcaption>' : '') +
-      '<a href="' + q(p[1]) + '" target="_blank" rel="noopener">צילום: <bdi>' + q(p[2] || 'ויקישיתוף') + '</bdi>, <bdi>' + q(p[3]) + '</bdi></a></figure>'; }).join('') + '</div>';
+      (p[1] ? '<a href="' + q(p[1]) + '" target="_blank" rel="noopener">צילום: <bdi>' + q(p[2] || 'ויקישיתוף') + '</bdi>, <bdi>' + q(p[3]) + '</bdi></a>' : '') + '</figure>'; }).join('') + '</div>';
 }
