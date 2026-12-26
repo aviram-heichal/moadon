@@ -1,0 +1,409 @@
+// תמונות יפות של פירות וירקות, מבחוץ ומבפנים (26.12). [קובץ, עמוד המקור, צלם, רישיון, כיתוב]
+var MILON_PICS = {
+"אבטיח": [
+[
+"delmarpackingwatermelon43117376454jpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Del_Mar_Packing_Watermelon_(43117376454).jpg",
+"Willis Lam",
+"CC BY-SA 2.0",
+"מבחוץ"
+],
+[
+"watermelonseedlessjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Watermelon_seedless.jpg",
+"Scott Ehardt",
+"Public domain",
+"מבפנים"
+]
+],
+"מלון": [
+[
+"cantaloupe.jpg",
+"https://commons.wikimedia.org/wiki/File:Cucumis_melo_var._reticulatus_(photo_by_Scott_Bauer).jpg",
+"Scott Bauer, USDA",
+"Public domain",
+""
+]
+],
+"אבוקדו": [
+[
+"avocadohasssingleandhalvedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"תפוח": [
+[
+"autumngloryapplecultivarjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Autumn_glory_apple_cultivar.jpg",
+"Relspas",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"אגס": [
+[
+"fourpearsjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Four_pears.jpg",
+"Rhododendrites",
+"CC BY-SA 4.0",
+""
+]
+],
+"אפרסק": [
+[
+"autumnredpeachesjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg",
+"Jack Dykinga, USDA",
+"Public domain",
+"מבחוץ ומבפנים"
+]
+],
+"שזיף": [
+[
+"plumsafricanrosewholehalvedandslicejpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole,_halved_and_slice.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"דובדבן": [
+[
+"cherrystella444jpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg",
+"Benjamint444, edited by Fir0002",
+"CC BY-SA 3.0",
+""
+]
+],
+"תפוז": [
+[
+"orangeswholehalvedsegmentjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"לימון": [
+[
+"lemonwholeandsplitjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Lemon_-_whole_and_split.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"קלמנטינה": [
+[
+"mandarinorangescitrusreticulatajpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Mandarin_Oranges_(Citrus_Reticulata).jpg",
+"Joe Ravi",
+"CC BY-SA 3.0",
+"מבחוץ"
+],
+[
+"tangerinehalvesjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Tangerine_halves.jpg",
+"多多123",
+"CC BY 4.0",
+"מבפנים"
+]
+],
+"אשכולית": [
+[
+"grapefruitswholehalvedsegmentsjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"פומלה": [
+[
+"pomelofruitjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Pomelo_fruit.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"רימון": [
+[
+"pomegranatefruitwholeandpiecewitharilsjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"תאנה": [
+[
+"figficuscaricafruithalvedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Fig_(Ficus_carica)_fruit_halved.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבפנים"
+]
+],
+"תמר": [
+[
+"mazafatidateswholehalvedandseedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Mazafati_dates_-_whole,_halved_and_seed.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"מנגו": [
+[
+"mangossingleandhalvedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"אננס": [
+[
+"pieceofcutopenpineappleagainstpastelbackgroundbydainisgraverisonwwwsex.jpg",
+"https://commons.wikimedia.org/wiki/File:Piece_of_cut_open_pineapple_against_pastel_background_by_Dainis_Graveris_on_www.sexualalpha.com_(51098678943).jpg",
+"Dainis Graveris",
+"CC BY 2.0",
+"מבחוץ ומבפנים"
+]
+],
+"קיווי": [
+[
+"kiwiactinidiachinensis1lucviatourjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+"Luc Viatour",
+"CC BY-SA 2.5",
+"מבחוץ ומבפנים"
+]
+],
+"פפאיה": [
+[
+"papayalongitudinalsectionjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Papaya_-_longitudinal_section.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+""
+]
+],
+"ליצ'י": [
+[
+"lycheefruitsandseedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Lychee_fruits_and_seed.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"פסיפלורה": [
+[
+"passionfruitswholeandhalvedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Passion_fruits_-_whole_and_halved.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"קוקוס": [
+[
+"coconutssingleandcrackedopenjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"אפרסמון": [
+[
+"fuyupersimmonfruitsonecutopenjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Fuyu_persimmon_fruits,_one_cut_open.jpg",
+"Frank Schulenburg",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"גויאבה": [
+[
+"guavapinkfruitjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"בננה": [
+[
+"bananasinglejpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Banana-Single.jpg",
+"Evan-Amos",
+"CC BY-SA 3.0",
+""
+]
+],
+"תות": [
+[
+"gardenstrawberryfragariac397ananassasingle2jpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ"
+],
+[
+"gardenstrawberryfragariac397ananassahalvedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_halved.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבפנים"
+]
+],
+"צבר": [
+[
+"opuntiaficusindicafruit9jpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Opuntia_ficus-indica_fruit9.jpg",
+"Hippocampus",
+"CC BY 2.5",
+""
+]
+],
+"פלפל": [
+[
+"greenyellowredpepper2009jpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg",
+"Kham Tran - www.khamtran.com",
+"CC BY-SA 3.0",
+""
+]
+],
+"חציל": [
+[
+"auberginegeschnittenjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:AubergineGeschnitten.jpg",
+"Frédérique Voisin-Demery",
+"CC BY 2.0",
+"מבחוץ ומבפנים"
+]
+],
+"קישוא": [
+[
+"zucchiniwholejpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Zucchini-Whole.jpg",
+"Evan-Amos",
+"Public domain",
+""
+]
+],
+"דלעת": [
+[
+"crosssectionofpumpkinjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Cross_section_of_pumpkin.jpg",
+"Sarbjit Bahga",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"בצל": [
+[
+"mixedonionsjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+"Colin",
+"CC BY-SA 3.0",
+"מבחוץ ומבפנים"
+]
+],
+"סלק": [
+[
+"beetsbundlejpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Beets-Bundle.jpg",
+"Evan-Amos",
+"CC0",
+"מבחוץ"
+],
+[
+"rotebeteeinehaelftejpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Rote_Bete_eine_Haelfte.jpg",
+"Garitzko",
+"Public domain",
+"מבפנים"
+]
+],
+"אגוז": [
+[
+"walnutswholeandopenwithhalvedkerneljpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"שקד": [
+[
+"almondsinshellshellcrackedopenshelledblanchedjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"חרוב": [
+[
+"carobsjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Carobs.JPG",
+"ויקישיתוף",
+"CC BY-SA 2.5",
+""
+]
+],
+"אפונה": [
+[
+"peasinpodsstudiojpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Peas_in_pods_-_Studio.jpg",
+"Bill Ebbesen",
+"CC BY-SA 3.0",
+""
+]
+],
+"ביצה": [
+[
+"softboiledeggjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Soft-boiled-egg.jpg",
+"Amin",
+"CC BY-SA 4.0",
+""
+]
+],
+"שום": [
+[
+"garlicbulbsandclovesjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+],
+"בוטן": [
+[
+"peanutsarachishypogaeainshellshellcrackedopenshelledpeeledjpg.jpg",
+"https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg",
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"מבחוץ ומבפנים"
+]
+]
+};
+// מחזיר HTML, או '' אם אין תמונה מיוחדת. המילה צריכה להיות באמת פרי/ירק (לא "תפוח" = נפוח)
+function milonPics(plain, kidDef, base){
+  var a = Object.prototype.hasOwnProperty.call(MILON_PICS, plain) && MILON_PICS[plain];
+  if (!a || !/^(פרי|ירק|עץ|צמח|אגוז|כדורים|דבר עגול עם קליפה)( |$)/.test(String(kidDef || ''))) return '';
+  var q = function (s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+  return '<div class="pics' + (a.length > 1 ? ' two' : '') + '">' + a.map(function (p) {
+    return '<figure><img src="' + base + p[0] + '" alt="' + q(plain + (p[4] ? ' ' + p[4] : '')) + '" onerror="this.parentNode.remove()">' + (p[4] ? '<figcaption>' + p[4] + '</figcaption>' : '') +
+      '<a href="' + q(p[1]) + '" target="_blank" rel="noopener">צילום: <bdi>' + q(p[2] || 'ויקישיתוף') + '</bdi>, <bdi>' + q(p[3]) + '</bdi></a></figure>'; }).join('') + '</div>';
+}
