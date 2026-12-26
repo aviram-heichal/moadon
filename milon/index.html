@@ -256,7 +256,8 @@ function bindSave(){
 function bindChips(){ [].forEach.call(app.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { look(b.dataset.w); }; }); }
 
 // ---- חיפוש ----
-function look(w, n, h){
+var FORM = ''; // 26.12 מה ההורה חיפש, כשנמצאה צורה אחרת של המילה
+function look(w, n, h, x){
   ONHOME = false; updBack();
   w = String(w).replace(/[֑-ׇ]/g, '').trim();
   history.replaceState(null, '', location.pathname + '?w=' + encodeURIComponent(w) + (n ? '&n=' + encodeURIComponent(n) : '') + (MODE === 'kid' ? '&kid=1' : ''));
@@ -264,9 +265,9 @@ function look(w, n, h){
     '<p style="margin:0;color:var(--soft)" id="slow"></p></div>';
   bindSearch();
   var t = setTimeout(function () { var s = document.getElementById('slow'); if (s) s.textContent = 'אם זו מילה חדשה במילון, אנחנו כותבים לה עכשיו ערך מלא. זה לוקח עד דקה, ורק בפעם הראשונה ✍️'; }, 6000);
-  call({ a: 'dict', w: w, n: n || '', h: h || '' }).then(function (r) {
+  call({ a: 'dict', w: w, n: n || '', h: h || '', x: x ? 1 : '' }).then(function (r) {
     clearTimeout(t);
-    if (r.ok) { addRecent(r.e.plain || w); CUR = r.e; show(r.e); return; }
+    if (r.ok) { addRecent(r.e.plain || w); CUR = r.e; FORM = r.form || ''; show(r.e); return; }
     if (r.why === 'out') { localStorage.removeItem('milon-dt'); login(); return; }
     var m = r.why === 'block' ? '<h2>המילה הזו לא נמצאת במילון שלנו</h2>' : r.why === 'queued' ? '<h2>✨ את "' + esc(w) + '" עוד אין במילון</h2><p style="margin:0">הכנסנו אותה לרשימה, והיא תהיה מוכנה עד מחר בבוקר.<br>מחפשים אותה שוב מחר, ומקבלים ערך מלא.</p>' :
       r.why === 'notword' ? '<h2>לא מצאנו את "' + esc(w) + '"</h2>' + (r.suggest ? '<p>אולי התכוונתם ל:</p><button class="chip" data-w="' + esc(r.suggest) + '" style="font-size:24px">' + esc(r.suggest) + '</button>' : '<p style="margin:0">כדאי לבדוק את הכתיב ולנסות שוב.</p>') :
@@ -291,7 +292,8 @@ function show(e){
   var senses = e.others && e.others.length ? '<div class="senses"><div class="st">❓ "' + esc(e.plain) + '" יכולה להיות כמה מילים. למה התכוונתם?</div>' +
     '<button class="sense on" disabled><b>' + esc(e.word || e.plain) + '</b>' + (e.def ? '<span>' + esc(String(e.kid_def || e.def).split(/[.,:]/)[0].slice(0, 60)) + '</span>' : '') + '</button>' +
     e.others.map(function (o) { return '<button class="sense" data-sn="' + esc(o.word) + '" data-sh="' + esc(o.hint || '') + '"><b>' + esc(o.word) + '</b>' + (o.hint ? '<span>' + esc(o.hint) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';
-  var head = senses + '<div class="head"><div><div class="w">' + esc(e.word || e.plain) + '</div><div class="tags">' + tags + '</div>' + nqBtn + '</div>' + pic + '</div>';
+  var form = FORM ? '<div class="senses"><div class="st">🔎 חיפשתם "' + esc(FORM) + '". מצאנו את המילה "' + esc(e.plain) + '".</div><button class="sense" id="fx"><b>התכוונו למילה אחרת</b></button></div>' : '';
+  var head = form + senses + '<div class="head"><div><div class="w">' + esc(e.word || e.plain) + '</div><div class="tags">' + tags + '</div>' + nqBtn + '</div>' + pic + '</div>';
   var syn = e.synonyms && e.synonyms.length ? '<div class="syn">' + e.synonyms.map(function (s) { return '<button class="chip" data-w="' + esc(s.split('(')[0].trim()) + '">' + esc(s) + '</button>'; }).join('') + '</div>' : '';
   var idi = e.idioms && e.idioms.length ? '<ul>' + e.idioms.map(function (i) { return '<li><b>' + esc(i.t) + '</b>' + (i.m ? ' - ' + esc(i.m) : '') + '</li>'; }).join('') + '</ul>' : '';
   var def = e.def ? '<p>' + esc(e.def) + '</p>' + (e.more && e.more.length ? '<p style="margin-top:8px;color:var(--soft)">עוד משמעות:</p>' + list(e.more) : '') : '';
@@ -320,6 +322,7 @@ function show(e){
   bindSearch(); bindChips();
   document.getElementById('flag').onclick = function () { flag(e); }; bindFriend();
   [].forEach.call(app.querySelectorAll('[data-sn]'), function (b) { b.onclick = function () { look(e.plain, b.dataset.sn, b.dataset.sh); }; });
+  var fx = document.getElementById('fx'); if (fx) fx.onclick = function () { look(FORM, '', '', 1); };
   var nb = document.getElementById('nqb');
   if (nb) nb.onclick = function () { localStorage.setItem('milon-nq', NQ ? '0' : '1'); show(e); };
   window.scrollTo(0, 0);
