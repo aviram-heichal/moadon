@@ -13,20 +13,34 @@
 .vl{display:flex;flex-wrap:wrap;gap:8px}.vb{font:inherit;font-size:16px;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}
 .vy.on,.vg{border-color:var(--ok)}.vy.on{background:var(--ok);color:#fff}.vn.on{background:#d9534a;color:#fff;border-color:#d9534a}
 .vnote,.vin{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;background:var(--bg);color:var(--ink)}.vin{font-size:32px}
-.ved{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.vlab{font-weight:700;font-size:16px;margin:8px 0 2px}
-.vkeys,.vlet{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.vkey{font:inherit;font-size:13px;min-width:58px;padding:5px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.vkey b{display:block;font-size:24px;line-height:1.25}
-.vlb{font:inherit;font-size:30px;font-weight:700;min-width:50px;min-height:54px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.vlb.on{background:var(--gold);border-color:var(--gold);color:#14284b}
+.vsum{margin-top:8px;font-size:17px}.vsum[hidden]{display:none}.vst{color:#d9534a;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.vov{position:fixed;inset:0;z-index:999;background:rgba(10,20,45,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.vmod{background:var(--card);color:var(--ink);border-radius:18px;width:100%;max-width:860px;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.vtop,.vfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.vtop strong{font-size:21px;margin-inline-end:auto}.vfoot{border:0;border-top:1px solid var(--line)}
+.vbody{overflow-y:auto;padding:6px 16px 14px}.vstep{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;margin:14px 0 8px}.vstep b{flex:none;width:32px;height:32px;border-radius:50%;background:#14284b;color:#fff;display:grid;place-items:center}
+.vwords,.vlet,.vkeys{display:flex;flex-wrap:wrap;gap:8px}.vwb,.vlb,.vkey{font:inherit;border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;cursor:pointer}
+.vwb{font-size:25px;font-weight:700;padding:6px 14px;min-height:50px}.vwb.ch{border-color:#d9534a}.vlb{font-size:34px;font-weight:700;min-width:56px;min-height:62px;line-height:1.5}.vwb.on,.vlb.on{background:var(--gold);border-color:var(--gold);color:#14284b}.vlb.vhs.on{background:#d9534a;border-color:#d9534a;color:#fff}.vwb.on .vst{color:inherit}
+.vkeys{margin-top:10px}.vkey{width:84px;padding:4px 2px 6px;text-align:center}.vkey b{display:block;font-size:30px;line-height:1.5}.vkey span{display:block;font-size:14px;font-weight:700}.vkey i{display:block;font-style:normal;font-size:14px;color:var(--muted)}.vkey.on{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.vprev{margin-top:16px;padding:10px 14px;border-radius:12px;background:var(--gold2);font-size:19px}.vprev strong{font-size:27px;line-height:1.8}.vnl{display:block;margin-top:14px;font-size:17px;font-weight:700}.vnote{font:inherit;font-weight:400;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;background:var(--bg);color:var(--ink)}
+.vsave{background:var(--ok);border-color:var(--ok);color:#fff;font-size:19px;padding:10px 22px}
+@media(max-width:520px){.vov{padding:0}.vmod{height:100%;border-radius:0}.vkey{width:calc(25% - 6px)}.vlb{min-width:48px}}
+.vcur{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;font-size:18px}.vcur b{font-size:32px;line-height:1.4;color:#c2410c}.vnx{margin-inline-start:auto;border:2px solid var(--gold)}
 </style></head><body>
 <div class="top"><button class="vb" onclick="history.length>1?history.back():window.close()">→ חזרה</button><button class="vb" onclick="window.close();document.getElementById('msg').textContent='אפשר פשוט לסגור את הלשונית. הכל נשמר.'">✕ יציאה</button></div>
 <div class="wrap"><h1>🎧 בדיקת הקול של מאיה: זוויות</h1>
-<div class="how"><b>מה עושים:</b><br>1. לוחצים <b>▶ להשמיע הכל ברצף</b>, או ▶ ליד משפט אחד.<br>2. נשמע נכון: <b>✅ טוב</b>. לא נשמע נכון: <b>❌ לתקן</b>.<br>3. מילה לא נאמרת נכון? לוחצים על המילה עצמה, מוסיפים ניקוד, ולוחצים על האות שבה ההדגשה.<br>4. בסוף: <b>📤 שליחה</b>. הסימונים נשמרים גם אם סוגרים באמצע ופותחים שוב באותו מכשיר.</div>
+<div class="how"><b>מה עושים:</b><br>1. לוחצים <b>▶ להשמיע הכל ברצף</b>, או ▶ ליד משפט אחד.<br>2. נשמע נכון: <b>✅ טוב</b>. לא נשמע נכון: <b>❌ לתקן ניקוד</b>.<br>3. נפתח חלון: לוחצים על המילה, על כל אות ועל הניקוד שלה, ואז על האות שאומרים חזק יותר.<br>4. בסוף: <b>📤 שליחה</b>. הסימונים נשמרים גם אם סוגרים באמצע ופותחים שוב באותו מכשיר.</div>
 <div id="list"></div><button class="send" id="send">📤 שליחה</button><div id="msg"></div></div>
 <script>/* 🎧 רשימת הקלטות לאישור: השמעה, ✅/❌, הערה, ניקוד והטעמה לכל מילה. VoicePanel(el, rows, {get, set, base})  rows: [{k, t, f, h?}] */
 function VoicePanel(el, rows, st) {
-  var NQ = [['ְ', 'שווא'], ['ִ', 'חיריק'], ['ֵ', 'צירה'], ['ֶ', 'סגול'], ['ַ', 'פתח'], ['ָ', 'קמץ'], ['ֹ', 'חולם'], ['ֻ', 'קובוץ'], ['וּ', 'שורוק', 1], ['ּ', 'דגש'], ['ׁ', 'שין ימנית'], ['ׂ', 'שין שמאלית'], ['ֲ', 'חטף פתח'], ['ֱ', 'חטף סגול'], ['ֳ', 'חטף קמץ']];
+  var NQ = [['ַ', 'פתח', 'אָה'], ['ָ', 'קמץ', 'אָה'], ['ֶ', 'סגול', 'אֶה'], ['ֵ', 'צירה', 'אֶה'], ['ִ', 'חיריק', 'אִי'], ['ֹ', 'חולם', 'אוֹ'], ['ֻ', 'קובוץ', 'אוּ'], ['ְ', 'שווא', 'בלי תנועה'], ['ֲ', 'חטף פתח', 'אָה'], ['ֱ', 'חטף סגול', 'אֶה'], ['ֳ', 'חטף קמץ', 'אוֹ']];
+  // מילה -> אותיות: כל אות עם הניקוד שלה (d = נקודת שין, g = דגש, v = תנועה), וסימני פיסוק נשארים במקומם
+  function parse(w) { var a = []; (w.match(/[א-ת][\u0591-\u05C7]*|[^א-ת\u0591-\u05C7]/g) || []).forEach(function (x) { if (!/[א-ת]/.test(x[0])) { a.push({ c: x, p: 1 }); return; } a.push({ c: x[0], d: (x.match(/[\u05C1\u05C2]/) || [''])[0], g: /\u05BC/.test(x) ? '\u05BC' : '', v: (x.match(/[\u05B0-\u05BB]/) || [''])[0] }); }); return a; }
+  function one(x) { return x.p ? x.c : x.c + x.d + x.g + x.v; }
+  function join(a) { return a.map(one).join(''); }
+  function paintWord(el, w, st0) { var n = -1; parse(w).forEach(function (x) { if (!x.p) n++; el.append(mk('span', !x.p && n === st0 ? 'vst' : '', one(x))); }); }
   var au = null, cur = null, chain = false, R = [];
   function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
-  function stop() { if (au) au.pause(); au = null; if (cur) cur.pl.textContent = '▶ להשמיע', cur.box.classList.remove('now'); cur = null; }
+  function stop() { if (au) au.pause(); au = null; if (cur) cur.pl.textContent = cur.pl.classList.contains('vre') ? '▶ לשמוע שוב' : '▶ להשמיע', cur.box.classList.remove('now'); cur = null; }
   function play(i, seq) {
     if (cur === R[i] && !seq) { stop(); chain = false; return; } stop(); chain = !!seq; var r = R[i]; cur = r; r.box.classList.add('now'); r.pl.textContent = '⏹ לעצור'; if (seq) r.box.scrollIntoView({ block: 'center', behavior: 'smooth' });
     au = new Audio(st.src ? st.src(r.d.f) : st.base + r.d.f); var end = function () { var c = chain; stop(); if (c && i + 1 < R.length) setTimeout(function () { play(i + 1, true); }, 450); else { chain = false; all.textContent = '▶ להשמיע הכל ברצף'; } };
@@ -37,29 +51,52 @@ function VoicePanel(el, rows, st) {
   good.onclick = function () { rows.forEach(function (d) { var o = st.get(d.k); if (!o.v) { o.v = 'y'; st.set(d.k, o); } }); R.forEach(function (r) { r.paint(); }); count(); };
   bar.append(all, good, cnt); el.innerHTML = ''; el.append(bar);
   function count() { var n = rows.filter(function (d) { return st.get(d.k).v; }).length; cnt.textContent = 'סומנו ' + n + ' מתוך ' + rows.length; }
-  function stress(w, i) { if (i === undefined || i === null || i < 0) return w; var n = -1, o = ''; for (var j = 0; j < w.length; j++) { o += w[j]; if (/[א-ת]/.test(w[j])) { n++; if (n === i) { while (j + 1 < w.length && /[\u0591-\u05C7]/.test(w[j + 1])) o += w[++j]; o += '\u05AB'; } } } return o; }
   rows.forEach(function (d, i) {
     if (d.h) el.append(mk('h3', 'vh', d.h));
-    var r = { d: d, box: mk('div', 'vrow') }, o = st.get(d.k), txt = mk('div', 'vt'), line = mk('div', 'vl'), pl = mk('button', 'vb', '▶ להשמיע'), y = mk('button', 'vb vy', '✅ טוב'), n = mk('button', 'vb vn', '❌ לתקן'), nk = mk('button', 'vb vk', '✍️ ניקוד והדגשה'), note = mk('input', 'vnote'), ed = mk('div', 'ved'); r.pl = pl;
-    note.placeholder = 'מה לא נשמע טוב?'; note.value = o.note || ''; ed.hidden = true;
-    var W = d.t.split(' '), sel = -1;
+    var r = { d: d, box: mk('div', 'vrow') }, txt = mk('div', 'vt'), line = mk('div', 'vl'), pl = mk('button', 'vb', '▶ להשמיע'), y = mk('button', 'vb vy', '✅ טוב'), n = mk('button', 'vb vn'), sum = mk('div', 'vsum'); r.pl = pl;
+    var W = d.t.split(' ');
     function put() { st.set(d.k, st.get(d.k)); }
-    r.paint = function () { var v = st.get(d.k), w = v.w || {}; r.box.classList.toggle('ok', v.v === 'y'); r.box.classList.toggle('bad', v.v === 'n'); y.classList.toggle('on', v.v === 'y'); n.classList.toggle('on', v.v === 'n'); note.hidden = v.v !== 'n' && !v.note;
-      txt.innerHTML = ''; W.forEach(function (x, q) { var s = mk('span', 'vw' + (w[q] ? ' ch' : '') + (q === sel && !ed.hidden ? ' sel' : ''), w[q] ? stress(w[q].nq || x, w[q].st) : x); s.onclick = function () { open(q); }; txt.append(s, ' '); }); };
-    function open(q) {
-      sel = q; ed.hidden = false; ed.innerHTML = ''; var v = st.get(d.k); v.w = v.w || {}; var c = v.w[q] || {}, raw = W[q];
-      function save(k, val) { c[k] = val; v.w[q] = c; if (v.v !== 'n') v.v = 'n'; put(); r.paint(); count(); }
-      ed.append(mk('div', 'vlab', '1. ניקוד: לוחצים אחרי האות ואז על הסימן')); var t = mk('input', 'vin'); t.dir = 'rtl'; t.value = c.nq || raw; t.oninput = function () { save('nq', t.value); letters(); }; ed.append(t);
-      var K = mk('div', 'vkeys'); NQ.concat([['del', 'מחיקה']]).forEach(function (a) { var b = mk('button', 'vkey'), g = mk('b', '', a[0] === 'del' ? '⌫' : a[2] ? a[0] : 'ב' + a[0]); b.append(g, a[1]); b.onmousedown = function (e) { e.preventDefault(); };
-        b.onclick = function () { var s = t.selectionStart == null ? t.value.length : t.selectionStart, z = t.selectionEnd == null ? s : t.selectionEnd; if (a[0] === 'del') { if (s === z && s) s--; t.value = t.value.slice(0, s) + t.value.slice(z); } else { t.value = t.value.slice(0, s) + a[0] + t.value.slice(z); s += a[0].length; } t.focus(); t.setSelectionRange(s, s); save('nq', t.value); letters(); }; K.append(b); }); ed.append(K);
-      ed.append(mk('div', 'vlab', '2. הדגשה: לוחצים על האות שבה מדגישים')); var Lt = mk('div', 'vlet'); ed.append(Lt);
-      function letters() { Lt.innerHTML = ''; var m = t.value.match(/[א-ת][\u0591-\u05C7]*/g) || []; m.forEach(function (x, j) { var b = mk('button', 'vlb' + (c.st === j ? ' on' : ''), x); b.onclick = function () { save('st', c.st === j ? -1 : j); letters(); }; Lt.append(b); }); }
-      letters(); var f = mk('div', 'vl'), cl = mk('button', 'vb', '✔ סיימתי עם המילה'), un = mk('button', 'vb', '↺ לבטל את הסימון'); cl.onclick = function () { ed.hidden = true; r.paint(); }; un.onclick = function () { delete v.w[q]; put(); ed.hidden = true; r.paint(); }; f.append(cl, un); ed.append(f); r.paint();
+    r.paint = function () { var v = st.get(d.k), w = v.w || {}; r.box.classList.toggle('ok', v.v === 'y'); r.box.classList.toggle('bad', v.v === 'n'); y.classList.toggle('on', v.v === 'y'); n.classList.toggle('on', v.v === 'n'); n.textContent = v.v === 'n' ? '❌ סומן לתיקון (לפתוח)' : '❌ לתקן ניקוד';
+      txt.innerHTML = ''; W.forEach(function (x, q) { var s = mk('span', 'vw' + (w[q] ? ' ch' : '')); paintWord(s, w[q] ? w[q].nq || x : x, w[q] ? w[q].st : -1); s.onclick = function () { fix(q); }; txt.append(s, ' '); });
+      sum.hidden = !v.note; sum.textContent = v.note ? '💬 ' + v.note : ''; };
+    // חלון התיקון: 1 מילה, 2 אות + ניקוד, 3 הדגשה. בלי הקלדה ובלי סמן
+    function fix(q0) {
+      chain = false; stop(); all.textContent = '▶ להשמיע הכל ברצף';
+      var v0 = st.get(d.k), D = JSON.parse(JSON.stringify(v0.w || {})), q = q0 === undefined ? (W.length === 1 ? 0 : -1) : q0, li = 0, L = null;
+      var ov = mk('div', 'vov'), M = mk('div', 'vmod'), top = mk('div', 'vtop'), body = mk('div', 'vbody'), foot = mk('div', 'vfoot'), pl2 = mk('button', 'vb vre', '▶ לשמוע שוב'), x = mk('button', 'vb', '✕ יציאה בלי לשמור'), note = mk('input', 'vnote'), ok = mk('button', 'vb vsave', '✔ לשמור את התיקון'), clr = mk('button', 'vb', '↺ לנקות הכל');
+      note.placeholder = 'לא חובה. למשל: מהר מדי'; note.value = v0.note || ''; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'תיקון הקלטה');
+      function close() { document.removeEventListener('keydown', esc); if (cur === r) { stop(); } r.pl = pl; pl.textContent = '▶ להשמיע'; ov.remove(); }
+      function esc(e) { if (e.key === 'Escape') close(); }
+      function pick(k) { q = k; li = 0; L = parse((D[q] || {}).nq || W[q]); while (L[li] && L[li].p) li++; draw(); }
+      function keep() { var o = D[q] || {}, t = join(L); if (t !== W[q]) o.nq = t; else delete o.nq; if (o.nq || o.st >= 0) D[q] = o; else delete D[q]; draw(); }
+      function sec(num, t) { var h = mk('div', 'vstep'); h.append(mk('b', '', num), t); body.append(h); }
+      function draw() {
+        var sc = body.scrollTop; body.innerHTML = ''; sec('1', 'לוחצים על המילה שלא נשמעה טוב'); var ws = mk('div', 'vwords');
+        W.forEach(function (w, k) { var b = mk('button', 'vwb' + (k === q ? ' on' : '') + (D[k] ? ' ch' : '')); paintWord(b, D[k] ? D[k].nq || w : w, D[k] ? D[k].st : -1); b.onclick = function () { pick(k); }; ws.append(b); }); body.append(ws);
+        if (q >= 0) {
+          sec('2', 'לוחצים על אות, ואז על הניקוד שלה'); var ls = mk('div', 'vlet'); L.forEach(function (c, k) { if (c.p) return; var b = mk('button', 'vlb' + (k === li ? ' on' : ''), one(c)); b.onclick = function () { li = k; draw(); }; ls.append(b); }); body.append(ls);
+          var c = L[li], K = mk('div', 'vkeys'), hd = mk('div', 'vcur'); if (c) {
+            var ix = L.map(function (z, k) { return z.p ? -1 : k; }).filter(function (k) { return k >= 0; }), at = ix.indexOf(li); hd.append(mk('span', '', 'הניקוד של האות '), mk('b', '', one(c)), mk('span', '', ' (אות ' + (at + 1) + ' מתוך ' + ix.length + ')'));
+            var nx = mk('button', 'vb vnx', at + 1 < ix.length ? 'לאות הבאה ←' : '↺ לאות הראשונה'); nx.onclick = function () { li = ix[(at + 1) % ix.length]; draw(); }; hd.append(nx); body.append(hd);
+            function key(show, name, snd, on, f) { var b = mk('button', 'vkey' + (on ? ' on' : '')); b.append(mk('b', '', show), mk('span', '', name), mk('i', '', snd)); b.setAttribute('aria-pressed', !!on); b.onclick = function () { f(); keep(); }; K.append(b); }
+            NQ.forEach(function (a) { key(c.c + c.d + c.g + a[0], a[1], a[2], c.v === a[0], function () { c.v = c.v === a[0] ? '' : a[0]; }); });
+            key(c.c + c.d + '\u05BC' + (c.c === 'ו' ? '' : c.v), c.c === 'ו' ? 'שורוק' : 'דגש', c.c === 'ו' ? 'אוּ' : /[בכפךף]/.test(c.c) ? 'קשה' : 'נקודה', c.g, function () { c.g = c.g ? '' : '\u05BC'; if (c.c === 'ו') c.v = ''; });
+            if (c.c === 'ש') [['\u05C1', 'שין', 'שׁ'], ['\u05C2', 'שין שמאלית', 'ס']].forEach(function (a) { key('ש' + a[0] + c.g + c.v, a[1], a[2], c.d === a[0], function () { c.d = c.d === a[0] ? '' : a[0]; }); });
+            key(c.c, 'בלי ניקוד', 'למחוק', false, function () { c.v = c.g = c.d = ''; });
+          } body.append(K);
+          sec('3', 'לוחצים על האות שאומרים חזק יותר (הדגשה)'); var hs = mk('div', 'vlet'), n0 = -1; L.forEach(function (c2) { if (c2.p) return; var j = ++n0, o = D[q] || {}, b = mk('button', 'vlb vhs' + (o.st === j ? ' on' : ''), one(c2)); b.onclick = function () { var z = D[q] || {}; if (z.st === j) delete z.st; else z.st = j; D[q] = z; keep(); }; hs.append(b); }); body.append(hs);
+          var pv = mk('div', 'vprev', 'ככה מאיה תקליט: '), pw = mk('strong'); W.forEach(function (w, k) { paintWord(pw, D[k] ? D[k].nq || w : w, D[k] ? D[k].st : -1); pw.append(' '); }); pv.append(pw); body.append(pv);
+        }
+        var nl = mk('label', 'vnl', 'עוד הערה על ההקלטה:'); nl.append(note); body.append(nl); body.scrollTop = sc;
+      }
+      pl2.onclick = function () { r.pl = pl2; play(i); }; x.onclick = close; document.addEventListener('keydown', esc);
+      ok.onclick = function () { var v = st.get(d.k); v.w = D; v.note = note.value.trim(); v.v = 'n'; put(); close(); r.paint(); count(); };
+      clr.onclick = function () { var v = st.get(d.k); v.w = {}; v.note = ''; v.v = ''; put(); close(); r.paint(); count(); };
+      top.append(mk('strong', '', 'תיקון הקלטה'), pl2, x); foot.append(ok, clr); M.append(top, body, foot); ov.append(M); document.body.append(ov); if (q >= 0) pick(q); else draw(); pl2.focus();
     }
     pl.onclick = function () { play(i); all.textContent = '▶ להשמיע הכל ברצף'; };
-    y.onclick = function () { var v = st.get(d.k); v.v = v.v === 'y' ? '' : 'y'; put(); r.paint(); count(); }; n.onclick = function () { var v = st.get(d.k); v.v = v.v === 'n' ? '' : 'n'; put(); r.paint(); count(); if (v.v === 'n') note.focus(); };
-    note.oninput = function () { st.get(d.k).note = note.value; put(); }; nk.onclick = function () { if (!ed.hidden) { ed.hidden = true; r.paint(); return; } open(Math.max(0, sel)); };
-    line.append(pl, y, n, nk); r.box.append(txt, line, note, ed); el.append(r.box); R.push(r); r.paint();
+    y.onclick = function () { var v = st.get(d.k); v.v = v.v === 'y' ? '' : 'y'; put(); r.paint(); count(); }; n.onclick = function () { fix(); };
+    line.append(pl, y, n); r.box.append(txt, line, sum); el.append(r.box); R.push(r); r.paint();
   });
   count(); return { stop: function () { chain = false; stop(); } };
 }
