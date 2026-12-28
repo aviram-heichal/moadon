@@ -162,6 +162,9 @@ var P = new URLSearchParams(location.search);
 var app = document.getElementById('app');
 var MODE = P.get('kid') === '1' || localStorage.getItem('milon-mode') === 'kid' ? 'kid' : 'parent';
 var CUR = null;
+// 28.12 אבירם: גרסת מאמנים (?coach=1 מהדשבורד) = בלי "לשלוח לחבר". נזכר במכשיר
+if (P.get('coach') === '1') localStorage.setItem('milon-coach', '1');
+var COACH = localStorage.getItem('milon-coach') === '1';
 
 if (window.top !== window) document.documentElement.classList.add('emb'); // בתוך החלון שמעל השיעור
 var TS = document.getElementById('ts');
@@ -276,6 +279,7 @@ function saveBox(){
 // 23.12 אבירם: המילון = פרסומת מהלכת למועדון. "שלחו לחבר" בבית ובכל ערך
 var FRIEND_TXT = 'מצאתי משהו שיעזור לכם בשיעורי הבית 🎁\n\n"המילון הפשוט" של אבירם היכל:\nכל מילה מהשיעורים, מוסברת פעמיים.\nפעם להורה, ופעם במילים של ילד.\nעם משפטים, ניקוד ותמונה.\n\nמתנה, נכנסים מכאן:\n' + SITE;
 function friendBox(){
+  if (COACH) return '';
   return '<div class="friend"><div class="gi">🎁</div><div class="tx"><h3>מכירים הורה שזה יעזור לו?</h3>' +
     '<p>שלחו לו את המילון במתנה. לוקח שנייה.</p></div>' +
     '<button class="fbtn" data-fr="1">💬 לשלוח לחבר</button></div>';
@@ -364,7 +368,7 @@ function show(e){
       box(7, 'מאיפה המילה האנגלית הגיעה', e.en_origin ? '<p>' + esc(e.en_origin) + '</p>' : '');
   }
   app.innerHTML = topSearch('') + head.split('@@D@@').join(top) + '<div class="grid">' + body + '</div>' +
-    '<div class="flagrow"><button class="flag fsh" data-fr="1">🎁 לשלוח את המילון לחבר</button><button class="flag" id="flag">🚩 משהו אחר לא מדויק?</button></div>';
+    '<div class="flagrow">' + (COACH ? '' : '<button class="flag fsh" data-fr="1">🎁 לשלוח את המילון לחבר</button>') + '<button class="flag" id="flag">🚩 משהו אחר לא מדויק?</button></div>';
   bindSearch(); bindChips();
   document.getElementById('flag').onclick = function () { flag(e, 'משהו אחר'); };
   document.querySelectorAll('[data-df]').forEach(function (b) { b.onclick = function () { flag(e, b.getAttribute('data-df')); }; }); bindFriend();
